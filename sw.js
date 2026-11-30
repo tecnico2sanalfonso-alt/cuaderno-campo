@@ -1,6 +1,6 @@
 // Modo sin conexión. La página se pide siempre a internet primero (así las actualizaciones se ven al momento);
 // si no hay conexión, se usa la copia guardada. Iconos y manifiesto: copia guardada primero.
-var V="cdc-v5";
+var V="cdc-v6";
 var BASE=["./","index.html","manifest.webmanifest","img/icon-192.png","img/icon-512.png","img/maskable-512.png","img/apple-touch-icon.png","img/favicon-32.png"];
 self.addEventListener("install",function(e){ e.waitUntil(caches.open(V).then(function(c){ return c.addAll(BASE); })); self.skipWaiting(); });
 self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(x){return x!==V;}).map(function(x){return caches.delete(x);})); }).then(function(){ return self.clients.claim(); })); });

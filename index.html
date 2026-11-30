@@ -1004,7 +1004,7 @@ function interpretarFactura(txt){
   var fm=/(?:fecha|fec)\b[^0-9]{0,15}(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/i.exec(txt)||/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})\b/.exec(txt);
   if(fm){ var y=fm[3].length===2?"20"+fm[3]:fm[3]; R.fecha=y+"-"+("0"+fm[2]).slice(-2)+"-"+("0"+fm[1]).slice(-2); }
   var nf=/N.{0,2}\s*(?:de\s*)?factura\s*:?\s*([A-Z0-9][A-Z0-9\-\/]{3,})/i.exec(txt)||/factura\s*n.{0,2}\s*:?\s*([A-Z0-9][A-Z0-9\-\/ ]{3,})/i.exec(txt)||/\bn.{0,2}:\s*([A-Z]\s*-\s*20\d{2}\s*\/\s*\d+)/i.exec(txt);
-  if(nf) R.nfac=nf[1].replace(/\s+/g,"");
+  if(nf) R.nfac=nf[1].replace(/\s+[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}.*$/,"").replace(/\s+/g,"");
   var raw=txt.split(/\r?\n/).map(function(l){ return l.trim().split(/\s{3,}/)[0]; });
   var prov=raw.filter(function(l){ return /(COOP|S\.?\s?L\.?\b|S\.?\s?A\.?\b|SAT\b|S\.C\.|AGRO|RIUS|SUMINISTROS|VIVEROS|FITOSANITARIOS)/i.test(l)&&!/GUSCAR|cliente|venta de productos/i.test(l)&&/[A-Z]{3}/.test(l); })[0];
   R.proveedor=prov? prov.replace(/[^A-Za-zÀ-ÿ0-9.,&\-\s]+$/,"").replace(/\s+\d+$/,"").trim().slice(0,60) : "";
@@ -1014,7 +1014,7 @@ function interpretarFactura(txt){
     var up=" "+l.toUpperCase()+" ", hit=null, por="", nomFin=0;
     // a) nº de registro
     var rm=/\b(ES)[\s\-.]?0?(\d{4,5})\b/.exec(up) || /\s(\d{5})\s/.exec(up);
-    if(rm){ var reg=rm[1]==="ES"? "ES-"+("0000"+rm[2]).slice(-5) : rm[1]; if(PBR[reg]){ hit=PBR[reg]; por="nº de registro"; } }
+    if(rm){ var reg=rm[1]==="ES"? "ES-"+("0000"+rm[2]).slice(-5) : rm[1]; if(!PBR[reg]&&rm[1]==="ES"&&PBR[String(+rm[2])]) reg=String(+rm[2]); if(PBR[reg]){ hit=PBR[reg]; por="nº de registro"; } }
     // b) nombre comercial
     var n=" "+nt(l).replace(/[.,]/g," ").replace(/\s+/g," ")+" ", best=null;
     n.trim().split(" ").forEach(function(tok){ (idx[tok]||[]).forEach(function(c){ var pos=n.indexOf(" "+c.n+" "); if(pos>=0&&(!best||c.n.length>best.n.length||(c.n.length===best.n.length&&c.p.rank<best.p.rank))) best={p:c.p,n:c.n,pos:pos}; }); });
@@ -1274,7 +1274,7 @@ function recolCard(fs){
   var vs=[]; fs.forEach(function(f){ if(f.var&&vs.indexOf(f.var)<0) vs.push(f.var); }); if(!vs.length) return "";
   var y=(T&&T.fecha||iso(new Date())).slice(0,4);
   return '<div class="sec"><h3>Inicio de recolección previsto</h3><div class="card"><p class="mini" style="margin-top:0">Se usa para avisar si el plazo de seguridad de algún producto llega a la recolección. Viene rellenado con la fecha habitual de cada variedad; cámbiela si en sus fincas se cosecha antes.</p><div class="form">'+
-    vs.map(function(v){ var e=varCfg(v)||[]; var val=e[1]? y+"-"+e[1] : ""; return '<label class="f">'+esc(v)+(e[1]?'':' *')+'<input type="date" data-recol="'+esc(v)+'" value="'+val+'"'+(e[1]?'':' style="background:#FFF3CC;border-color:#E2691B"')+'></label>'; }).join("")+
+    vs.map(function(v){ var e=varCfg(v)||[], fT=(T&&T.fecha)||iso(new Date()); var val=e[1]? ((y+"-"+e[1])<fT? (+y+1)+"-"+e[1] : y+"-"+e[1]) : ""; return '<label class="f">'+esc(v)+(e[1]?'':' *')+'<input type="date" data-recol="'+esc(v)+'" value="'+val+'"'+(e[1]?'':' style="background:#FFF3CC;border-color:#E2691B"')+'></label>'; }).join("")+
   '</div></div></div>';
 }
 function cerrar(){ $("#sheet").classList.remove("open"); }
