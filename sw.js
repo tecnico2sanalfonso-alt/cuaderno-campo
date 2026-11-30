@@ -1,5 +1,16 @@
-// Copia local para que la app funcione sin conexión. Cambie la versión al publicar una actualización.
-var V="cdc-v4";
-self.addEventListener("install",function(e){ e.waitUntil(caches.open(V).then(function(c){ return c.addAll(["./","index.html","manifest.webmanifest","img/icon-192.png","img/icon-512.png","img/maskable-512.png","img/apple-touch-icon.png","img/favicon-32.png"]); })); self.skipWaiting(); });
-self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(x){return x!==V;}).map(function(x){return caches.delete(x);})); })); self.clients.claim(); });
-self.addEventListener("fetch",function(e){ if(e.request.method!=="GET") return; e.respondWith(caches.match(e.request).then(function(r){ return r||fetch(e.request).then(function(n){ if(n.ok&&new URL(e.request.url).origin===location.origin){ var c=n.clone(); caches.open(V).then(function(ca){ca.put(e.request,c);}); } return n; }); })); });
+// Modo sin conexión. La página se pide siempre a internet primero (así las actualizaciones se ven al momento);
+// si no hay conexión, se usa la copia guardada. Iconos y manifiesto: copia guardada primero.
+var V="cdc-v5";
+var BASE=["./","index.html","manifest.webmanifest","img/icon-192.png","img/icon-512.png","img/maskable-512.png","img/apple-touch-icon.png","img/favicon-32.png"];
+self.addEventListener("install",function(e){ e.waitUntil(caches.open(V).then(function(c){ return c.addAll(BASE); })); self.skipWaiting(); });
+self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(x){return x!==V;}).map(function(x){return caches.delete(x);})); }).then(function(){ return self.clients.claim(); })); });
+self.addEventListener("fetch",function(e){
+  var r=e.request; if(r.method!=="GET") return;
+  var u=new URL(r.url); if(u.origin!==location.origin) return;
+  var pagina=r.mode==="navigate"||/\/(index\.html)?$/.test(u.pathname)||/\.(webmanifest|js)$/.test(u.pathname);
+  if(pagina){
+    e.respondWith(fetch(r,{cache:"no-store"}).then(function(n){ if(n.ok){ var c=n.clone(); caches.open(V).then(function(ca){ ca.put(r,c); }); } return n; }).catch(function(){ return caches.match(r).then(function(x){ return x||caches.match("index.html"); }); }));
+  } else {
+    e.respondWith(caches.match(r).then(function(x){ return x||fetch(r).then(function(n){ if(n.ok){ var c=n.clone(); caches.open(V).then(function(ca){ ca.put(r,c); }); } return n; }); }));
+  }
+});
