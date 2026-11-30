@@ -1,0 +1,17 @@
+CUADERNO DE EXPLOTACIÓN AGRÍCOLA · SAN ALFONSO COOP. V.
+Aplicación web sin IA. Todos los cálculos y la lectura de facturas se hacen en el propio dispositivo.
+
+PUBLICAR (igual que la app de solicitudes, GitHub Pages)
+1. Suba el contenido de esta carpeta a un repositorio (p. ej. cuaderno-campo-2027) en la cuenta tecnico2sanalfonso-alt.
+2. Settings > Pages > Branch: main / root.
+3. Dirección: https://tecnico2sanalfonso-alt.github.io/<repositorio>/
+4. En el móvil: abrir la dirección > "Añadir a pantalla de inicio".
+
+ACTUALIZAR
+Sustituya index.html y cambie V="cdc-v1" por "cdc-v2" en sw.js para que los móviles descarguen la versión nueva.
+
+DATOS
+- El parcelario va cifrado por socio: sólo se abre con su DNI.
+- Lo que rellena cada socio se guarda en su dispositivo. Botón "Copia de seguridad" en el paso 5.
+- La lectura de facturas (OCR) descarga la primera vez sus librerías de cdn.jsdelivr.net; necesita conexión ese momento.
+- También puede usarse sin publicar: abrir index.html directamente en Chrome o Edge.
