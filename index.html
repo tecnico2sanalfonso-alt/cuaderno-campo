@@ -190,6 +190,29 @@ header.top .logosa{height:40px;width:auto;display:block}
 ol.pasos{text-align:left;margin:6px 0 4px;padding-left:20px;line-height:1.7}
 @media (max-width:640px){ #bInst{height:34px;padding:0 12px;font-size:13px} }
 
+#bDudas{position:fixed;right:16px;bottom:84px;z-index:15;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 8px;border:0;border-radius:24px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+#bDudas .q{width:32px;height:32px;border-radius:16px;background:#fff;color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:800}
+#bDudas:hover{background:var(--accent-t)}
+.dchat{padding-bottom:60vh}
+.dmsg{scroll-margin-top:110px}
+#dLog{display:flex;flex-direction:column;gap:10px}
+.dmsg{max-width:88%;padding:11px 14px;border-radius:12px;font-size:16px;line-height:1.5}
+.dmsg.app{align-self:flex-start;background:#fff;border:1px solid var(--line);border-top-left-radius:3px}
+.dmsg.yo{align-self:flex-end;background:var(--green);color:#fff;border-top-right-radius:3px}
+.dmsg .btn{margin-top:10px}
+.dchips{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.dchip{text-align:left;font:inherit;font-size:15px;padding:9px 12px;border:1px solid #c9dbd0;background:var(--green-soft);color:var(--green);border-radius:8px;cursor:pointer}
+.dchip:hover{border-color:var(--green)}
+.dall details{border-top:1px solid var(--line);padding:8px 0}
+.dall summary{cursor:pointer;font-weight:600;font-size:15px}
+.dform{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.drow{display:flex;gap:8px;width:100%}
+.drow input{flex:1;min-width:0;height:46px;border:1px solid #b9c2bd;border-radius:3px;padding:0 12px;font-size:16px}
+.drow input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 2px rgba(31,90,67,.15)}
+.drow .btn{height:46px}
+@media (max-width:640px){ #bDudas{bottom:80px;right:10px;height:44px;padding:0 14px 0 6px} }
+@media print{ #bDudas{display:none} }
+
 </style>
 </head>
 <body>
@@ -1512,6 +1535,172 @@ function exportPdf(btn){
       : '<ol class="pasos"><li>Abra el menú del navegador (⋮ arriba a la derecha).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
     $("#panel").innerHTML='<div class="phead"><div class="top"><h2 style="flex:1">Instalar la app</h2><button class="ibtn" id="xClose">Cerrar</button></div><div class="sub">Quedará un icono en el móvil y se abrirá como una aplicación, también sin conexión.</div></div><div class="pbody"><div class="card" style="text-align:center"><img src="'+LOGOS.cuaderno+'" alt="" style="width:96px;height:auto;margin:4px auto 10px;display:block">'+txt+'</div></div>';
     $("#sheet").classList.add("open"); $("#xClose").onclick=cerrar;
+  };
+})();
+/* ---------- Dudas (preguntas preparadas, sin IA) ---------- */
+/* ---------- Dudas: preguntas y respuestas (sin IA) ----------
+   Cada entrada: p = paso (gen, socio, prod, fincas, trat, cuaderno, norma), q = pregunta,
+   k = palabras clave y sinónimos (ayudan a encontrarla), a = respuesta, ir = paso al que lleva (opcional). */
+var FAQ=[
+/* ===== General ===== */
+{p:"gen",q:"¿Para qué sirve esta aplicación?",k:"para que sirve que es esto aplicacion app",a:"Sirve para llevar el cuaderno de campo de su explotación: apunta qué productos ha echado, en qué fincas, qué día y cuánto. Al final le saca el cuaderno oficial en Word, listo para firmar. Además le avisa si una dosis o un plazo no cumplen lo que dice la etiqueta."},
+{p:"gen",q:"¿Cómo se usa? ¿Por dónde empiezo?",k:"empezar empiezo como funciona usar pasos orden",a:"Vaya en orden por los 5 pasos de arriba: 1 Socio (sus datos), 2 Productos (lo que tiene comprado), 3 Fincas (las que ha tratado), 4 Tratamiento (fecha y cantidades) y 5 Cuaderno (descargar). El paso 1 se rellena una vez por campaña. Cada vez que trate, repita los pasos 3 y 4. Abajo siempre hay un botón verde para pasar al paso siguiente."},
+{p:"gen",q:"¿Me cuesta dinero? ¿Tengo que registrarme?",k:"pagar pago dinero gratis cuesta cobrar cuenta registrarme registro contraseña usuario",a:"No cuesta nada y no hace falta crear ninguna cuenta ni contraseña. Se entra escribiendo el DNI del titular de la explotación."},
+{p:"gen",q:"¿Necesito internet para usarla?",k:"internet conexion cobertura datos wifi sin conexion offline campo",a:"Solo la primera vez que la abre. Después funciona también sin cobertura, por ejemplo en el campo. La única parte que necesita internet la primera vez que la usa es la de leer facturas."},
+{p:"gen",q:"¿Usa inteligencia artificial? ¿Mis datos van a internet?",k:"inteligencia artificial ia chatgpt claude internet nube servidor enviar datos",a:"No usa inteligencia artificial. Todo se calcula en su propio móvil u ordenador y lo que usted escribe no se envía a ningún sitio. Este apartado de dudas tampoco es una IA: son respuestas preparadas por la cooperativa."},
+{p:"gen",q:"¿Quién puede ver mis datos?",k:"quien ve mis datos privacidad seguro seguridad cooperativa vecino",a:"Lo que usted rellena se queda guardado en su móvil u ordenador. Nadie más lo ve, a no ser que usted le pase la copia de seguridad (por ejemplo, al técnico). Sus fincas vienen dentro de la app cifradas: solo se abren escribiendo su DNI."},
+{p:"gen",q:"¿Cómo la instalo en el móvil?",k:"instalar descargar icono pantalla inicio movil escritorio acceso directo",a:"Pulse el botón naranja «Instalar app» de arriba. En Android y en el ordenador basta con aceptar. En iPhone: abra la página en Safari, toque el botón Compartir (el cuadrado con una flecha hacia arriba) y elija «Añadir a pantalla de inicio». Le quedará un icono como el de cualquier otra aplicación."},
+{p:"gen",q:"No me sale el botón de «Instalar app»",k:"no sale boton instalar no aparece",a:"Si no le sale es porque ya la tiene instalada, o porque su navegador no lo permite. En ese caso, abra el menú del navegador (los tres puntos de arriba a la derecha) y busque «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone tiene que usar Safari."},
+{p:"gen",q:"La letra es muy pequeña, no la veo bien",k:"letra pequeña grande ver leer zoom tamaño gafas",a:"En el móvil puede separar dos dedos sobre la pantalla para ampliar. En el ordenador, mantenga pulsada la tecla Control y pulse la tecla + (más) las veces que quiera; con Control y – (menos) vuelve a hacerla pequeña."},
+{p:"gen",q:"Me he equivocado, ¿cómo vuelvo atrás?",k:"volver atras equivocado error retroceder anterior paso",a:"Toque arriba el número del paso al que quiere volver. Lo que ya tenía escrito no se pierde. Un tratamiento ya guardado se puede cambiar en el paso 5 con el botón «Editar»."},
+{p:"gen",q:"¿Se guarda solo o tengo que darle a guardar?",k:"guardar guarda solo automatico perder cerrar apagar",a:"Los datos del socio, los productos y las fincas se guardan solos mientras escribe. El tratamiento se guarda cuando pulsa «Guardar tratamiento» en el paso 4. Puede cerrar la app y, al volver a entrar con su DNI, lo encontrará todo."},
+{p:"gen",q:"¿Se me puede borrar todo?",k:"borrar perder datos desaparecer limpiar historial cache",a:"Se borraría si limpia los datos del navegador o si cambia de móvil. Para no perder nada, en el paso 5 pulse de vez en cuando «Guardar copia de seguridad» y guarde ese archivo (o envíeselo al técnico)."},
+{p:"gen",q:"He cambiado de móvil, ¿cómo recupero lo que tenía?",k:"cambiar movil nuevo telefono recuperar pasar otro dispositivo ordenador",a:"En el móvil antiguo, paso 5: «Guardar copia de seguridad». Pásese ese archivo al móvil nuevo (por WhatsApp o por correo, por ejemplo). En el nuevo, entre con su DNI, vaya al paso 5 y pulse «Abrir copia» para elegir ese archivo.",ir:"cuaderno"},
+{p:"gen",q:"¿Puedo llevar el cuaderno de otro socio, por ejemplo mi hermano?",k:"otro socio hermano familiar varios socios cambiar titular padre hijo",a:"Sí. En el paso 1 pulse «Cambiar de socio» y escriba el DNI del otro titular. Cada socio tiene su cuaderno aparte en el mismo móvil y no se mezclan.",ir:"socio"},
+{p:"gen",q:"¿Puedo usarla en el ordenador?",k:"ordenador pc portatil tablet",a:"Sí, es la misma app y funciona en móvil, tablet y ordenador. Los datos de un aparato no pasan solos al otro: use la copia de seguridad del paso 5 para pasarlos."},
+{p:"gen",q:"La app ha cambiado o tiene algo nuevo",k:"actualizar actualizacion version nueva cambiado distinta",a:"La cooperativa la mejora de vez en cuando. Se actualiza sola al abrirla con internet y sus datos no se pierden."},
+{p:"gen",q:"Algo no funciona o la pantalla se ha quedado en blanco",k:"no funciona falla error blanco colgado bloqueado no va",a:"Cierre la app del todo y vuelva a abrirla. En el ordenador, pulse la tecla F5 para recargar. Si sigue igual, llame al técnico de su cooperativa y dígale en qué paso estaba."},
+{p:"gen",q:"¿A quién llamo si tengo un problema?",k:"llamar telefono ayuda tecnico contacto problema cooperativa",a:"Al técnico de su cooperativa. En San Alfonso: Javier Tiburcio o Javier Ferrer. Dígale en qué paso estaba y qué le salía en la pantalla."},
+
+/* ===== Paso 1 · Socio ===== */
+{p:"socio",q:"Pongo mi DNI y no me encuentra",k:"dni no encuentra no sale error buscar nif letra",a:"Escríbalo con la letra final y sin puntos ni guiones, por ejemplo 12345678Z. Tiene que ser el DNI del titular de la explotación, que es como figura en la cooperativa. Si aun así no sale, puede que no esté en el parcelario de este año: avise al técnico.",ir:"socio"},
+{p:"socio",q:"La explotación está a nombre de una sociedad",k:"sociedad empresa cif sl cb comunidad bienes",a:"Escriba el CIF de la sociedad en lugar del DNI, igual: letras y números juntos, sin guiones."},
+{p:"socio",q:"Mis datos de teléfono o domicilio están mal",k:"datos mal telefono domicilio direccion correo corregir cambiar",a:"En el paso 1 puede cambiarlos directamente encima. Se guardan solos. Si quiere que también se corrijan en la cooperativa, avise en la oficina.",ir:"socio"},
+{p:"socio",q:"¿Qué es el SIEX o el REGEPA y dónde lo encuentro?",k:"siex regepa rea registro explotacion numero codigo",a:"Es el número de registro de su explotación agraria. Lo tiene en los papeles de la PAC o se lo pueden decir en la cooperativa. Si no lo sabe, déjelo en blanco: saldrá en amarillo como PENDIENTE en el cuaderno y el técnico lo completa."},
+{p:"socio",q:"¿Qué pongo en «personas que aplican»?",k:"aplicador personas aplican quien trata tratador",a:"Ponga a quien echa los tratamientos: usted mismo, un familiar o un trabajador. De cada uno hace falta el nombre, el DNI, el número de su carné de fitosanitarios (ROPO) y qué tipo de carné tiene."},
+{p:"socio",q:"¿Qué es el ROPO o el carné de fitosanitarios?",k:"ropo carne carnet fitosanitarios aplicador basico cualificado numero se encuentro",a:"Es el carné que le dieron tras hacer el curso de aplicador de fitosanitarios. El número viene en el propio carné. Si no lo encuentra, se puede consultar en la web del ROPO del Ministerio, o pregunte en la cooperativa."},
+{p:"socio",q:"No tengo carné de fitosanitarios",k:"no tengo carne sin carne caducado",a:"Para echar productos fitosanitarios hace falta el carné. Si los tratamientos se los hace la cooperativa o una empresa, ponga los datos de esa empresa o persona como aplicador. Consulte con el técnico cómo sacarse el carné."},
+{p:"socio",q:"¿Qué es un «equipo de aplicación»?",k:"equipo aplicacion maquina atomizador cuba pulverizador mochila",a:"Es la máquina con la que trata: atomizador, cuba con pistolas, mochila… Ponga la marca, el modelo, su número del ROMA y la fecha de la última revisión (ITEAF)."},
+{p:"socio",q:"¿Qué es el número ROMA y la ITEAF?",k:"roma iteaf inspeccion revision itv maquina numero",a:"El ROMA es el registro de maquinaria agrícola: su máquina tiene un número que sale en su tarjeta. La ITEAF es la revisión obligatoria de los equipos de tratamiento, como la ITV de los coches. La fecha está en el certificado de la revisión."},
+{p:"socio",q:"Me trata la maquinaria de Agroal",k:"agroal maquina equipo cooperativa tratan servicio",a:"Pulse «+ Equipo de Agroal» en el apartado 1.3 y marque los equipos que le tratan. Sus datos de ROMA y revisión se ponen solos.",ir:"socio"},
+{p:"socio",q:"¿Qué cooperativa marco en «Asesoramiento»?",k:"asesoramiento asesor cooperativa marcar logo tecnico",a:"Toque el logo de la cooperativa cuyo técnico le aconseja los tratamientos: San Alfonso, Agroal o Cofru. Después elija el técnico en la lista; su número de asesor sale solo."},
+{p:"socio",q:"Tengo un asesor por mi cuenta",k:"asesor propio particular privado ingeniero",a:"Toque la tarjeta «Asesor propio» y escriba el nombre de la entidad o del asesor y su número de ROPO de asesor."},
+{p:"socio",q:"¿Qué pongo en «riego», «captación de agua» y «zonas específicas»?",k:"riego goteo captacion agua pozo consumo humano zonas especificas natura proteccion",a:"Riego: cómo riega (goteo, a manta, aspersión o secano). Captación: si en sus fincas o a menos de 50 metros hay un pozo o toma de agua para beber; lo normal es «No». Zonas específicas: si las fincas están en un espacio protegido (Red Natura o similar); lo normal es «No». Si duda, pregunte al técnico."},
+{p:"socio",q:"Me sale abajo «Falta…» y no me deja seguir",k:"falta no deja seguir boton gris obligatorio",a:"Ese mensaje le dice qué dato obligatorio queda por rellenar. Complételo y el botón verde se activará."},
+
+/* ===== Paso 2 · Productos ===== */
+{p:"prod",q:"¿Qué tengo que poner en «Productos»?",k:"productos que pongo disponibles comprados",a:"Los productos que tiene comprados para tratar o abonar, con la cantidad. Después, al hacer cada tratamiento, solo le saldrán estos, y la app irá restando lo que gaste.",ir:"prod"},
+{p:"prod",q:"¿Cómo meto una factura?",k:"factura facturas albaran adjuntar foto pdf subir meter leer pongo poner",a:"Pulse «Adjuntar facturas» y elija una foto o un PDF de la factura (puede ser más de una). La app lee los productos y las cantidades. Revise lo que ha leído, quite la marca de lo que no quiera y pulse «Añadir los marcados».",ir:"prod"},
+{p:"prod",q:"¿Cómo hago bien la foto de la factura?",k:"foto factura bien hacer camara luz borrosa",a:"Ponga la factura sobre la mesa, con buena luz y sin sombras. Que salga entera, derecha y que se lean bien las letras. Mejor una foto por cada hoja."},
+{p:"prod",q:"La factura tarda mucho o no lee nada",k:"tarda lento no lee nada factura error",a:"La primera vez tarda más porque se descarga el lector (necesita internet). Cada hoja tarda unos segundos. Si no lee nada, la foto está borrosa o con poca luz: repítala o ponga el producto a mano con el buscador."},
+{p:"prod",q:"Ha leído mal el nombre o la cantidad",k:"leido mal cantidad equivocada nombre distinto corregir",a:"Antes de añadir, en la ventana de revisión puede corregir la cantidad y la unidad. Si el aviso dice que el nombre de la factura no coincide con el del número de registro, compruebe el envase."},
+{p:"prod",q:"Me dice que la factura ya está añadida",k:"repetida duplicada ya añadida dos veces",a:"Es un aviso para que no la cuente dos veces. Si de verdad es otra compra igual, añádala; si no, quítele la marca."},
+{p:"prod",q:"No tengo la factura, ¿cómo pongo el producto?",k:"sin factura no tengo factura a mano buscar escribir",a:"Use el buscador: escriba el nombre que pone en el envase, toque el producto y ponga cuántos kilos o litros tiene.",ir:"prod"},
+{p:"prod",q:"¿Cómo busco un producto?",k:"buscar buscador encontrar producto nombre",a:"Escriba en el buscador el nombre comercial (el grande del envase), la materia activa o el número de registro. Basta con las primeras letras. Si marca «por plaga» puede buscar por la plaga, por ejemplo «cotonet» o «mosca»."},
+{p:"prod",q:"¿Qué es la materia activa?",k:"materia activa sustancia ingrediente composicion",a:"Es la sustancia que hace efecto. Viene en el envase debajo del nombre, por ejemplo «abamectina 1,8 %». Productos de marcas distintas pueden llevar la misma materia activa."},
+{p:"prod",q:"¿Dónde está el número de registro?",k:"numero registro donde envase etiqueta es-",a:"En la etiqueta del envase pone «Nº de registro» o «Inscrito en el Registro Oficial de Productos Fitosanitarios con el nº…». Son 5 cifras o «ES-» y cifras."},
+{p:"prod",q:"Me sale «No cítricos» o en rojo",k:"no citricos rojo no autorizado prohibido",a:"Quiere decir que ese producto no está autorizado para cítricos. No lo use en sus naranjos o mandarinos. Si lo compró para otro cultivo, puede ignorarlo."},
+{p:"prod",q:"Me sale «Cancelado»",k:"cancelado retirado caducado anulado plazo gracia",a:"El producto ha sido retirado del Registro. Si sale con fecha, aún se puede usar hasta ese día. Pasado ese día, no se puede aplicar."},
+{p:"prod",q:"¿Cómo pongo un abono?",k:"abono fertilizante nitrato quelato abonado",a:"Pulse «+ Fertilizante», escriba el nombre y la cantidad. Los abonos también van al cuaderno.",ir:"prod"},
+{p:"prod",q:"¿En qué unidades pongo la cantidad?",k:"unidades kilos litros kg l gramos cantidad",a:"En kilos (kg) si es polvo o granulado y en litros (L) si es líquido. Ponga lo que compró en total, por ejemplo 2 envases de 5 litros = 10 L."},
+{p:"prod",q:"Me he equivocado al añadir una compra",k:"borrar compra quitar equivocado eliminar producto",a:"Abajo del paso 2 toque «Ver o borrar compras» y quite la que esté mal. Después vuelva a añadirla bien.",ir:"prod"},
+{p:"prod",q:"Tengo producto de la campaña pasada",k:"sobrante campaña pasada año anterior quedaba almacen",a:"Añádalo como si fuera una compra, con la cantidad que le queda. Si no tiene la factura, use el buscador."},
+
+/* ===== Paso 3 · Fincas ===== */
+{p:"fincas",q:"¿Qué fincas tengo que marcar?",k:"marcar fincas cuales seleccionar",a:"Solo las que ha tratado con ese tratamiento. Si ha tratado todas, pulse «Marcar las filtradas». La app suma las hectáreas sola.",ir:"fincas"},
+{p:"fincas",q:"No me sale una de mis fincas",k:"no sale finca falta parcela no aparece",a:"Salen las fincas que tiene declaradas en la cooperativa esta campaña. Si falta alguna o hay alguna que ya no lleva, avise al técnico para que la actualice."},
+{p:"fincas",q:"¿Qué es el número de finca (PA…)?",k:"numero finca paleta pa26 codigo",a:"Es el número con que la cooperativa conoce su finca, el de la paleta. Una misma finca puede tener varios trozos (recintos SIGPAC)."},
+{p:"fincas",q:"¿Qué es el SIGPAC?",k:"sigpac poligono parcela recinto catastro",a:"Es la identificación oficial de cada trozo de tierra: municipio, polígono, parcela y recinto. Es lo que se usa para la PAC. La app ya la trae puesta."},
+{p:"fincas",q:"¿Cómo busco una finca rápido?",k:"buscar filtrar filtro variedad partida termino",a:"Arriba puede escribir el número de finca, o elegir la variedad, la partida o el término. Así solo le salen esas, y con «Marcar las filtradas» las marca todas de golpe."},
+{p:"fincas",q:"He tratado lo mismo que la última vez",k:"mismas fincas ultima vez anterior repetir",a:"Pulse «Las del último tratamiento» y se marcarán las mismas fincas.",ir:"fincas"},
+{p:"fincas",q:"Me pide la variedad de una finca",k:"variedad pide indique sin variedad",a:"Esa finca no tiene la variedad apuntada. Elíjala de la lista: hace falta para saber qué productos están autorizados."},
+{p:"fincas",q:"Mi variedad no está en la lista",k:"variedad no esta otra variedad nueva falta",a:"Elija al final de la lista «Otra variedad», escriba el nombre y si es naranjo, mandarino, limonero… Si sabe cuándo empieza a cogerse, póngalo. Se queda guardada para la próxima vez."},
+{p:"fincas",q:"Solo he tratado una parte de la finca",k:"parte finca mitad trozo superficie menos",a:"Marque la finca igualmente. En el paso 4 ponga la cantidad de producto que gastó de verdad y en «Observaciones» escriba qué parte trató."},
+{p:"fincas",q:"La superficie de una finca está mal",k:"superficie mal hectareas metros medida",a:"La superficie viene de la cooperativa. Si no es correcta, avise al técnico para que la corrijan; aquí no se cambia."},
+
+/* ===== Paso 4 · Tratamiento ===== */
+{p:"trat",q:"¿Qué fecha pongo?",k:"fecha dia cuando que fecha",a:"El día en que echó el tratamiento de verdad. Si fueron varios días, ponga el primero y explíquelo en «Observaciones».",ir:"trat"},
+{p:"trat",q:"Se me olvidó apuntarlo y ya han pasado días",k:"olvide olvidado pasado dias tarde atrasado",a:"Póngalo ahora con la fecha real en que lo hizo. No ponga otra fecha: el cuaderno tiene que reflejar lo que pasó de verdad. Si al poner la fecha real sale algún aviso, coméntelo con el técnico."},
+{p:"trat",q:"¿Qué es el «volumen de caldo»?",k:"caldo volumen agua litros hectarea cuba mojar",a:"Son los litros de agua con el producto que echa por hectárea. Si no lo sabe: cuántas cubas ha echado × litros de la cuba, dividido entre las hectáreas tratadas. Viene puesto el que tiene su máquina."},
+{p:"trat",q:"¿Cómo añado un producto al tratamiento?",k:"añadir producto tratamiento elegir lista",a:"En «Añadir un producto disponible» elija el producto. Si tiene varios usos, elija la plaga que quería combatir. La app le propone la cantidad.",ir:"trat"},
+{p:"trat",q:"He echado dos productos juntos en la cuba",k:"mezcla dos productos juntos cuba mezclar varios",a:"Añada los dos en el mismo tratamiento, uno detrás de otro. Cada uno con su cantidad."},
+{p:"trat",q:"¿Qué cantidad pongo?",k:"cantidad cuanto poner kilos litros gastado dosis recomendada",a:"Los kilos o litros de producto que gastó en total en esas fincas. La app le pone una cantidad recomendada según la etiqueta y las hectáreas, pero cámbiela si echó otra."},
+{p:"trat",q:"¿De dónde sale la «dosis recomendada»?",k:"dosis recomendada sale calcula de donde",a:"De la etiqueta oficial del producto: coge la dosis media autorizada para esa plaga y la multiplica por las hectáreas marcadas. Si tiene menos producto en su inventario, se lo avisa."},
+{p:"trat",q:"¿Qué significan los colores de los avisos?",k:"colores verde amarillo rojo aviso significa",a:"Verde: todo correcto según la etiqueta. Amarillo: algo a revisar (por ejemplo, dosis por debajo de la mínima). Rojo: algo que no cumple (dosis por encima de la máxima, producto no autorizado o plazo de seguridad que no se cumple). Con avisos en rojo, consulte con el técnico."},
+{p:"trat",q:"¿Qué es el plazo de seguridad?",k:"plazo seguridad dias recolectar coger fruta",a:"Son los días que tienen que pasar desde que trata hasta que se puede coger la fruta. La app le dice hasta qué día no puede recolectar."},
+{p:"trat",q:"¿Para qué me pide el inicio de recolección?",k:"inicio recoleccion cosecha fecha variedad coger",a:"Para avisarle si el plazo de seguridad de un producto llega a la cosecha. Viene puesta la fecha normal de cada variedad; cámbiela si en sus fincas se coge antes."},
+{p:"trat",q:"Me dice que he pasado el número de aplicaciones",k:"numero aplicaciones maximo veces intervalo",a:"La etiqueta solo permite echar ese producto un número de veces por campaña, o dejar unos días entre una vez y otra. Si se pasa, el aviso sale en rojo: hable con el técnico antes de volver a usarlo."},
+{p:"trat",q:"No me sale en la lista el producto que he echado",k:"no sale producto lista falta",a:"Solo salen los productos del paso 2. Vuelva al paso 2 y añádalo, o pulse «+ Otro producto que no está en la lista»."},
+{p:"trat",q:"¿Cómo apunto un riego o un abonado?",k:"riego agua abonado fertirrigacion abono",a:"En el tratamiento, añada el abono de su lista de productos, o pulse «+ Agua de riego» si solo quiere apuntar el riego."},
+{p:"trat",q:"¿Qué pongo en «Eficacia»?",k:"eficacia buena regular mala resultado",a:"Cómo le ha ido el tratamiento: Buena, Regular o Mala. Si no lo sabe aún, puede ponerlo más tarde con «Editar» en el paso 5."},
+{p:"trat",q:"¿Qué pongo en «Observaciones»?",k:"observaciones notas comentario",a:"Lo que quiera aclarar: que trató solo una parte, que llovió después, que lo hizo en dos días… No es obligatorio."},
+{p:"trat",q:"No me deja guardar el tratamiento",k:"no deja guardar boton gris falta",a:"Abajo le dice qué falta: normalmente la fecha, el aplicador, el equipo o la cantidad de algún producto. Rellénelo y el botón «Guardar tratamiento» se activará."},
+
+/* ===== Paso 5 · Cuaderno ===== */
+{p:"cuaderno",q:"¿Cómo cambio un tratamiento ya guardado?",k:"cambiar editar modificar tratamiento guardado",a:"En el paso 5, en ese tratamiento, pulse «Editar». Haga el cambio y vuelva a guardar.",ir:"cuaderno"},
+{p:"cuaderno",q:"He hecho el mismo tratamiento otro día",k:"repetir mismo tratamiento otro dia copiar igual",a:"Pulse «Repetir en otra fecha» en ese tratamiento: se copian las fincas y los productos y solo tiene que cambiar la fecha y las cantidades."},
+{p:"cuaderno",q:"¿Cómo borro un tratamiento?",k:"borrar eliminar tratamiento quitar",a:"En el paso 5, pulse «Borrar» en ese tratamiento. Los productos vuelven a su inventario."},
+{p:"cuaderno",q:"¿Cómo saco el cuaderno para imprimirlo o firmarlo?",k:"sacar imprimir firmar descargar word cuaderno oficial",a:"En el paso 5, pulse «Cuaderno oficial (Word)». Se descarga el modelo oficial ya rellenado. Puede imprimirlo y firmarlo, o llevárselo al técnico.",ir:"cuaderno"},
+{p:"cuaderno",q:"¿Qué diferencia hay entre el Word, el PDF y el Excel?",k:"word pdf excel diferencia cual",a:"El Word es el cuaderno oficial y se puede corregir. El PDF es una copia para ver o imprimir, que no se cambia. El Excel es una lista de los tratamientos, por si la quiere ordenar o sumar."},
+{p:"cuaderno",q:"No encuentro el archivo que he descargado",k:"no encuentro archivo descargado descargas donde",a:"Está en la carpeta «Descargas» de su móvil u ordenador. En el móvil, abra la aplicación «Archivos» o «Mis archivos» y entre en «Descargas»."},
+{p:"cuaderno",q:"Me sale algo en amarillo que pone PENDIENTE",k:"amarillo pendiente falta obligatorio",a:"Es un dato obligatorio que no ha rellenado. Arriba de los botones de descarga le dice cuál es. Puede rellenarlo en su paso, o dejarlo y que lo complete el técnico."},
+{p:"cuaderno",q:"¿Qué es la «copia de seguridad»?",k:"copia seguridad json archivo guardar",a:"Es un archivo con todo lo que ha rellenado. Sirve para no perderlo, para pasarlo a otro móvil o para enviárselo al técnico. Guárdela de vez en cuando con «Guardar copia de seguridad»."},
+{p:"cuaderno",q:"¿Cómo le paso el cuaderno al técnico?",k:"pasar enviar tecnico mandar whatsapp correo",a:"Pulse «Guardar copia de seguridad» y envíele ese archivo por WhatsApp o por correo. El técnico lo abre en su ordenador con «Abrir copia» y ve lo mismo que usted."},
+{p:"cuaderno",q:"El técnico me ha devuelto la copia corregida",k:"tecnico devuelto copia corregida abrir",a:"Guarde el archivo en el móvil, entre en el paso 5 y pulse «Abrir copia» para elegirlo. Tenga en cuenta que lo que tenía se cambia por lo de la copia.",ir:"cuaderno"},
+{p:"cuaderno",q:"En el inventario me sale un número en rojo",k:"inventario rojo negativo menos queda",a:"Quiere decir que ha apuntado más producto gastado del que tenía comprado. Falta por añadir alguna compra en el paso 2 o hay una cantidad mal en un tratamiento."},
+
+/* ===== Normativa ===== */
+{p:"norma",q:"¿Es obligatorio llevar el cuaderno de campo?",k:"obligatorio ley normativa tengo que",a:"Sí. Todo agricultor que use productos fitosanitarios tiene que apuntar los tratamientos en el cuaderno de explotación, y desde el 1 de enero de 2027 en formato digital."},
+{p:"norma",q:"¿Cuánto tiempo tengo que guardar el cuaderno?",k:"cuanto tiempo guardar años conservar",a:"Al menos 3 años. Guarde el Word o el PDF de cada campaña y la copia de seguridad."},
+{p:"norma",q:"¿Y si viene una inspección?",k:"inspeccion inspector control conselleria guardia civil seprona",a:"Enseñe el cuaderno (el Word impreso o en el móvil) y las facturas de los productos. Lo importante es que lo apuntado sea cierto y coincida con lo que ha comprado."},
+{p:"norma",q:"¿Tengo que apuntar también los abonos?",k:"apuntar abonos fertilizantes obligatorio",a:"Sí, conviene apuntarlos: el cuaderno oficial tiene un apartado para la fertilización. Hágalo igual que un tratamiento."},
+{p:"norma",q:"¿Esto sustituye a lo que me pide la cooperativa?",k:"sustituye cooperativa papel otro cuaderno",a:"Este cuaderno es el oficial del Ministerio. Si la cooperativa o una certificación de calidad le piden otros papeles, pregunte al técnico si le sirve este."}
+];
+var FAQ_PASO={gen:"General",socio:"Paso 1 · Socio",prod:"Paso 2 · Productos",fincas:"Paso 3 · Fincas",trat:"Paso 4 · Tratamiento",cuaderno:"Paso 5 · Cuaderno",norma:"Normativa"};
+
+(function(){
+  var btn=document.createElement("button"); btn.type="button"; btn.id="bDudas"; btn.innerHTML='<span class="q">?</span><span class="t">Dudas</span>'; btn.setAttribute("aria-label","Dudas sobre la app"); document.body.appendChild(btn);
+  setInterval(function(){ var bar=document.querySelector(".bar"); var h=(bar&&getComputedStyle(bar).display!=="none")?bar.offsetHeight:0; var v=(h+12)+"px"; if(btn.style.bottom!==v) btn.style.bottom=v; },500);
+  var STOP={"el":1,"la":1,"los":1,"las":1,"un":1,"una":1,"de":1,"del":1,"y":1,"o":1,"a":1,"en":1,"que":1,"me":1,"mi":1,"mis":1,"se":1,"lo":1,"le":1,"es":1,"por":1,"para":1,"con":1,"no":0,"como":1,"si":1,"al":1,"su":1,"sus":1,"ya":1,"hay":1,"pero":1,"muy":1,"esto":1,"esta":1,"este":1,"eso":1,"tengo":1,"puedo":1,"hago":1,"pongo":0,"sale":0};
+  function norm(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ ]+/g," "); }
+  function toks(t){ return norm(t).split(/\s+/).filter(function(w){ return w.length>1&&!STOP[w]; }); }
+  var DF={}; FAQ.forEach(function(f,i){ f.i=i; f.tq=toks(f.q); f.tk=toks(f.k); var u={}; f.tq.concat(f.tk).forEach(function(w){u[w]=1;}); Object.keys(u).forEach(function(w){ DF[w]=(DF[w]||0)+1; }); });
+  function idf(v){ return Math.log(1+FAQ.length/(DF[v]||1)); }
+  function casa(w,v){ if(w===v) return 1; var n=Math.min(w.length,v.length); if(n>=4&&(w.slice(0,Math.max(4,n-1))===v.slice(0,Math.max(4,n-1)))) return .8; return 0; }
+  function puntua(q){
+    var T=toks(q); if(!T.length) return [];
+    return FAQ.map(function(f){ var sc=0; T.forEach(function(w){ var b=0; f.tq.forEach(function(v){ b=Math.max(b,casa(w,v)*1.15*idf(v)); }); f.tk.forEach(function(v){ b=Math.max(b,casa(w,v)*idf(v)); }); sc+=b; }); if(f.p===STEP) sc*=1.15; return {f:f,s:sc/(2.2*Math.sqrt(T.length+1))}; }).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});
+  }
+  function chips(L){ return '<div class="dchips">'+L.map(function(f){ return '<button type="button" class="dchip" data-fq="'+f.i+'">'+esc(f.q)+'</button>'; }).join("")+'</div>'; }
+  function burbuja(quien,html){ var d=document.createElement("div"); d.className="dmsg "+quien; d.innerHTML=html; $("#dLog").appendChild(d); if(quien==="yo"||$("#dLog").children.length===1) d.scrollIntoView({block:"start"}); return d; }
+  function responde(f){
+    burbuja("yo",esc(f.q));
+    var pasoN={socio:1,prod:2,fincas:3,trat:4,cuaderno:5}[f.ir];
+    var h=esc(f.a)+(f.ir&&f.ir!==STEP&&S&&S.dni?'<div><button type="button" class="btn sm" data-dir="'+f.ir+'">Ir al paso '+pasoN+'</button></div>':"");
+    burbuja("app",h); enlazar();
+  }
+  function pregunta(txt){
+    txt=txt.trim(); if(!txt) return;
+    var nt0=norm(txt).trim();
+    if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches)\b/.test(nt0)&&toks(txt).length<=3){ burbuja("yo",esc(txt)); burbuja("app","Buenas. Dígame su duda sobre la app, por ejemplo «cómo meto una factura», y le contesto."); return; }
+    if(/^(gracias|muchas gracias|vale|ok|perfecto|de acuerdo)\b/.test(nt0)&&toks(txt).length<=3){ burbuja("yo",esc(txt)); burbuja("app","De nada. Si tiene otra duda, escríbala aquí."); return; }
+    var R=puntua(txt);
+    if(R.length&&R[0].s>=0.55&&(!R[1]||R[0].s>R[1].s*1.12)){ var f=R[0].f; burbuja("yo",esc(txt)); var pasoN={socio:1,prod:2,fincas:3,trat:4,cuaderno:5}[f.ir]; burbuja("app",'<b>'+esc(f.q)+'</b><br>'+esc(f.a)+(f.ir&&f.ir!==STEP&&S&&S.dni?'<div><button type="button" class="btn sm" data-dir="'+f.ir+'">Ir al paso '+pasoN+'</button></div>':"")); enlazar(); return; }
+    burbuja("yo",esc(txt));
+    if(R.length&&R[0].s>=0.3) burbuja("app",'¿Se refiere a alguna de estas?'+chips(R.slice(0,4).map(function(x){return x.f;})));
+    else burbuja("app",'No he encontrado una respuesta para eso. Pruebe a escribirlo con otras palabras, toque «Ver todas las preguntas» o llame al técnico de su cooperativa.');
+    enlazar();
+  }
+  function enlazar(){
+    $$("#dLog [data-fq]").forEach(function(b){ b.onclick=function(){ responde(FAQ[+b.getAttribute("data-fq")]); }; });
+    $$("#dLog [data-dir]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-dir"); cerrar(); if(pasoOK(k)) ir(k); else toast("Primero complete los pasos anteriores"); }; });
+  }
+  function todas(){
+    var h='<div class="dall">'+Object.keys(FAQ_PASO).map(function(k){ var L=FAQ.filter(function(f){return f.p===k;}); return '<details'+(k===STEP?" open":"")+'><summary>'+FAQ_PASO[k]+' <span class="mini">('+L.length+')</span></summary>'+chips(L)+'</details>'; }).join("")+'</div>';
+    burbuja("app",'Estas son todas las preguntas, por pasos. Toque la que le interese:'+h); enlazar();
+  }
+  btn.onclick=function(){
+    var aqui=FAQ.filter(function(f){return f.p===STEP;}), gen=FAQ.filter(function(f){return f.p==="gen";});
+    var sug=(aqui.length?aqui.slice(0,6):gen.slice(0,6));
+    $("#panel").innerHTML='<div class="phead"><div class="top"><h2 style="flex:1">Dudas sobre la app</h2><button class="ibtn" id="xClose">Cerrar</button></div><div class="sub">Respuestas preparadas por la cooperativa. No es una inteligencia artificial.</div></div>'+
+      '<div class="pbody dchat"><div id="dLog"></div></div>'+
+      '<div class="dform"><button type="button" class="btn ghost sm" id="dAll">Ver todas las preguntas</button><div class="drow"><input id="dIn" placeholder="Escriba aquí su duda" autocomplete="off" enterkeyhint="send"><button type="button" class="btn" id="dGo">Preguntar</button></div></div>';
+    $("#sheet").classList.add("open"); $("#xClose").onclick=cerrar;
+    burbuja("app",'Hola. Escriba su duda con sus palabras, por ejemplo «no me encuentra el DNI» o «qué es el caldo», o toque una de estas preguntas'+(aqui.length?' sobre <b>'+FAQ_PASO[STEP]+'</b>':'')+':'+chips(sug));
+    enlazar();
+    $("#dGo").onclick=function(){ var v=$("#dIn").value; $("#dIn").value=""; pregunta(v); };
+    $("#dIn").onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); $("#dGo").click(); } };
+    $("#dAll").onclick=todas;
   };
 })();
 $("#logoSA").innerHTML='<img class="logoimg" src="'+LOGOS.cuaderno+'" alt="Cuaderno de Campo">'; $("#logoSA2").innerHTML='<img class="logosa" src="'+LOGOS.sanalfonso+'" alt="San Alfonso Coop. V.">';
