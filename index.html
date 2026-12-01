@@ -474,6 +474,24 @@ a.bar-pend{color:#a24a0e;font-weight:800;text-decoration:none}a.bar-pend:hover{t
 .chkcit{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:#1f5a43!important;background:#edf5f0;border:1px solid #bcd9c8;border-radius:6px;padding:6px 10px;cursor:pointer}
 .chkcit input{width:17px;height:17px;accent-color:#1f5a43}
 @media (max-width:640px){ #bSave{min-width:0;padding:4px 8px} #bSave .tx{display:none} #bSave .st{display:none} .step .cnt{top:2px;right:2px} .pend li{flex-wrap:wrap} .pend li .btn{margin-left:auto} }
+
+/* v5 · alternativa espaciada */
+.split{border-color:#1f5a43}
+.split-h{font-size:16.5px}
+.split-sep{margin:0 0 12px;padding:8px 12px;background:#fff;border:1px solid #bcd9c8;border-radius:6px;font-size:14px;color:#17201b}
+.split-n{display:flex;gap:10px;align-items:center;font-weight:600}
+.split-n .tag{margin-left:6px;vertical-align:middle}
+.split-num{flex:none;width:26px;height:26px;border-radius:50%;background:#1f5a43;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.split-f{font-weight:600}
+.split-f input{height:32px;border:1px solid #9aa7a0;border-radius:6px;padding:0 6px;font:inherit;font-size:14px;margin-left:4px}
+.split-k{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important}
+.split-av{margin:8px 0 0;font-size:13px;padding:6px 8px;border-radius:6px}
+.split-av.ok{background:#edf5f0;color:#1f5a43;font-weight:700}
+.split-av.warn{background:#fdf5e6;color:#8a5300}
+.split-av.err{background:#fdf0ef;color:#b3261e;font-weight:700}
+.split-c li span{display:block;line-height:1.55}
+.split-c li span b{display:inline!important;font-size:14px;color:#17201b}
+.prog-n{margin:8px 0 0;font-size:13px;color:#1f4f7a;background:#eef4fa;border-radius:6px;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -1200,17 +1218,27 @@ function planDivision(t,mz){
   var G=[]; ids.forEach(function(i){ var g=G.filter(function(g){ return g.every(function(j){ return !mz.adj[i][j]; }); })[0]; if(g) g.push(i); else G.push([i]); });
   if(G.length<2) return null;
   G.forEach(function(g){ g.sort(function(a,b){return a-b;}); }); G.sort(function(a,b){return a[0]-b[0];});
-  var ha=fincasDe(t.fincas).reduce(function(a,f){return a+haF(f);},0), cal0=numES(t.caldo)||CFG.caldo, dias=0;
-  mz.conf.forEach(function(k){ if(k.c.dias) dias=Math.max(dias,k.c.dias); });
+  var ha=fincasDe(t.fincas).reduce(function(a,f){return a+haF(f);},0), cal0=numES(t.caldo)||CFG.caldo, dl=0, quien="";
+  mz.conf.forEach(function(k){ if(k.c.dias&&k.c.dias>dl){ dl=k.c.dias; quien=(t.prods[k.a].tipo==="fito"&&reglas(PBR[t.prods[k.a].r]||{}).diasAceite)?t.prods[k.a].nombre:t.prods[k.b].nombre; } });
+  var gap=Math.max(dl,SEP_DEF), cap=capEquipo(t), base=t.fecha||iso(new Date());
   return G.map(function(g,n){
     var R=null; g.forEach(function(i){ var r=rangoItem(t.prods[i],t); if(r) R=cruza(R,r); });
     var cal=R? Math.min(Math.max(cal0,R.min),R.max) : cal0;
     var prods=g.map(function(i){ var x=JSON.parse(JSON.stringify(t.prods[i])), p=x.tipo==="fito"&&PBR[x.r];
       if(p&&p.u&&p.u[x.uso]){ var rc=recomendada(p,x.uso,cal,true); if(rc){ x.cant=String(rc.cant).replace(".",","); x.unid=rc.u; x.rec=rc.txt; } }
       return x; });
-    return {caldo:cal,R:R,prods:prods,fecha:t.fecha&&n>0&&dias? iso(addDays(new Date(t.fecha+"T00:00:00"),dias*n)) : t.fecha,litros:cal*ha,ha:ha};
+    var minF=n>0? iso(addDays(new Date(base+"T00:00:00"),(dl||1)*n)) : base, def=n>0? iso(addDays(new Date(base+"T00:00:00"),gap*n)) : base;
+    var f=n>0&&PLANF[t.id+"|"+n]&&PLANF[t.id+"|"+n]>=minF? PLANF[t.id+"|"+n] : def;
+    var litros=cal*ha, cubas=cap? Math.max(1,Math.ceil(litros/cap-1e-9)) : 0, llenas=cap? Math.floor(litros/cap+1e-9) : 0, resto=cap? Math.round(litros-llenas*cap) : 0;
+    // comprobación del tratamiento alternativo con su fecha (plazo de seguridad, nº de aplicaciones…)
+    var tmp={id:"plan-"+n,fecha:f,fincas:t.fincas,caldo:String(cal),prods:prods}, av=[];
+    prods.forEach(function(x){ comprobar(tmp,x).forEach(function(c){ if(c.n==="err"||c.n==="warn") av.push({n:c.n,t:x.nombre+": "+(c.h? c.h.replace(/[¡!]/g,"")+" · "+(c.sol||c.t) : c.t)}); }); });
+    return {caldo:cal,R:R,prods:prods,fecha:f,min:minF,litros:litros,ha:ha,cap:cap,cubas:cubas,llenas:llenas,resto:resto,av:av,gap:gap,dl:dl,quien:quien};
   });
 }
+var SEP_DEF=7, PLANF={};
+// capacidad de la cuba del equipo elegido (de su descripción: "2000 L", "2*1000 L"…)
+function capEquipo(t){ var e=S.eq[+t.eq]; if(!e||!e.desc) return 0; var d=String(e.desc).replace(/\./g,""), m=/(\d+)\s*[x*×]\s*(\d{3,5})\s*(?:l|litros)\b/i.exec(d); if(m) return (+m[1])*(+m[2]); m=/(\d{3,5})\s*(?:l|litros)\b/i.exec(d); return m? +m[1] : 0; }
 
 /* ---------- Inventario ---------- */
 function inventario(){
@@ -1257,6 +1285,7 @@ function tareas(soloSocio){
   var sv=S.fincas.filter(function(f){return !f.var||!espF(f);}).length; if(sv) add(sv+" finca(s) sin variedad o especie","fincas",null,{sinVar:1});
   S.trat.forEach(function(t){ var nc=0; t.prods.forEach(function(x){ nc+=comprobar(t,x).filter(function(c){return c.n==="err";}).length; }); nc+=mezcla(t).checks.filter(function(c){return c.n==="err";}).length;
     if(nc) add("Tratamiento del "+fdate(t.fecha)+": NO CUMPLE ("+nc+")","trat",".cump",{trat:t.id,grave:1});
+    if(t.prog){ if(t.fecha<=iso(new Date())) add("Tratamiento programado para el "+fdate(t.fecha)+": confírmelo si ya lo ha aplicado","trat","#tEf",{trat:t.id,aplicar:1}); return; }
     if(!t.efic) add("Tratamiento del "+fdate(t.fecha)+": falta la eficacia","trat","#tEf",{trat:t.id});
     t.prods.forEach(function(x){ if(x.tipo==="fito"&&!x.plaga) add("Tratamiento del "+fdate(t.fecha)+": falta la plaga de "+x.nombre,"trat",null,{trat:t.id}); }); });
   return L;
@@ -1270,7 +1299,7 @@ function enlazarTareas(L){ $$("[data-tarea]").forEach(function(b){ b.onclick=fun
 function resaltar(el){ if(!el) return; el.scrollIntoView({behavior:"smooth",block:"center"}); var w=el.closest("label.f")||el; w.classList.add("resalta"); setTimeout(function(){ w.classList.remove("resalta"); },2600); if(el.focus&&/INPUT|SELECT|TEXTAREA/.test(el.tagName)) setTimeout(function(){ try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } },350); }
 function irTarea(t){
   if(t.nuevo){ if(t.nuevo==="apl") S.apl.push({nombre:"",dni:"",ropo:"",carne:"",asesor:false}); else S.eq.push({desc:"",roma:"",fadq:"",finsp:"",caldo:CFG.caldo}); guardar(); ir("socio"); var i=(t.nuevo==="apl"?S.apl:S.eq).length-1; setTimeout(function(){ resaltar($('[data-k="'+(t.nuevo==="apl"?"a.":"e.")+i+(t.nuevo==="apl"?".nombre":".desc")+'"]')); },120); return; }
-  if(t.trat){ var tr=S.trat.filter(function(x){return x.id===t.trat;})[0]; if(!tr) return; T=JSON.parse(JSON.stringify(tr)); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); setTimeout(function(){ resaltar(t.foco?$(t.foco):$("#tProds")); },150); return; }
+  if(t.trat){ var tr=S.trat.filter(function(x){return x.id===t.trat;})[0]; if(!tr) return; T=JSON.parse(JSON.stringify(tr)); if(t.aplicar) delete T.prog; SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); setTimeout(function(){ resaltar(t.foco?$(t.foco):$("#tProds")); },150); return; }
   if(t.sinVar){ ir("fincas"); setTimeout(function(){ resaltar($("[data-var]")||$("#fList")); },150); return; }
   ir(t.paso); setTimeout(function(){ var el=null; if(t.foco) t.foco.split(", ").some(function(q){ el=$(q); return !!el; }); resaltar(el); },120);
 }
@@ -1677,9 +1706,15 @@ function pintarProds(){
   if(nErr){
     pan='<div class="cump bad" role="alert"><div class="cump-h"><span class="cump-ic" aria-hidden="true">!</span><div><div class="cump-t">NO CUMPLE</div><div class="cump-st">'+nErr+' incumplimiento'+(nErr>1?"s":"")+' en este tratamiento. Corríjalos antes de aplicar.</div></div></div>';
     pan+=errM.concat(todos).map(function(c){ return '<div class="nc-it">'+(c.prod?'<div class="nc-p">'+esc(c.prod)+'</div>':'')+chkHTML([c])+'</div>'; }).join("");
-    if(plan){ pan+='<div class="split"><div class="split-h">SOLUCIÓN: HACER '+plan.length+' TRATAMIENTOS SEPARADOS</div><p class="split-s">Cálculo para '+fmt(plan[0].ha,2)+' ha con la dosis recomendada de cada producto y un caldo que cumple su etiqueta.</p><div class="split-g">'+
-      plan.map(function(g,n){ return '<div class="split-c"><div class="split-n">Tratamiento '+(n+1)+(g.fecha?' · '+fdate(g.fecha):'')+'</div><div class="split-k"><div><span>Caldo</span><b>'+fmt(g.caldo,0)+' L/ha</b></div><div><span>Caldo total</span><b>'+fmt(g.litros,0)+' L</b></div></div><ul>'+g.prods.map(function(x){ return '<li><b>'+esc(x.nombre)+'</b><span>'+(x.cant?fmt(numES(x.cant),2)+' '+esc(x.unid):'cantidad a indicar')+(x.rec?' · '+esc(x.rec.replace(/^[^(]*\(/,"(")):'')+'</span></li>'; }).join("")+'</ul></div>'; }).join("")+
-      '</div>'+(plan.some(function(g,n){return n&&g.fecha!==T.fecha;})?'<p class="split-s"><b>Fechas separadas por la separación mínima que exige la ficha.</b></p>':'')+'<button type="button" class="btn danger" id="bDiv">Dividir en '+plan.length+' tratamientos</button></div>'; }
+    if(plan){ var P0=plan[1]||plan[0];
+      pan+='<div class="split"><div class="split-h">NO SE PUEDEN APLICAR JUNTOS · LE PROPONEMOS ESTA ALTERNATIVA</div>'+
+        '<p class="split-s">Los mismos productos, <b>por separado y espaciados en el tiempo</b>, con la dosis y el caldo que permite la etiqueta de cada uno. Cálculo para '+fmt(plan[0].ha,2)+' ha.</p>'+
+        '<p class="split-sep">'+(P0.dl? '⏱ Separación mínima entre tratamientos: <b>'+P0.dl+' días</b>, la exige la ficha de '+esc(P0.quien)+'.' : '⏱ Separación propuesta: <b>'+P0.gap+' días</b>. La ficha no fija un plazo; es una separación prudente para que los productos no coincidan sobre la planta. Puede cambiar la fecha.')+'</p><div class="split-g">'+
+      plan.map(function(g,n){ return '<div class="split-c"><div class="split-n"><span class="split-num">'+(n+1)+'</span><div>'+(n===0? 'Tratamiento 1 · <b>'+fdate(g.fecha)+'</b><span class="tag t-ok">Ahora</span>' : 'Tratamiento '+(n+1)+' · <label class="split-f">a partir del <input type="date" data-pf="'+n+'" value="'+g.fecha+'" min="'+g.min+'"></label><span class="tag t-info">Programado</span>')+'</div></div>'+
+        '<div class="split-k"><div><span>Caldo</span><b>'+fmt(g.caldo,0)+' L/ha</b></div><div><span>Caldo total</span><b>'+fmt(g.litros,0)+' L</b></div>'+(g.cubas?'<div><span>Cubas de '+fmt(g.cap,0)+' L</span><b>'+(g.llenas?g.llenas+' llena'+(g.llenas>1?'s':''):'')+(g.llenas&&g.resto>=50?' + ':'')+(g.resto>=50?'1 de '+fmt(g.resto,0)+' L':'')+'</b></div>':'')+'</div><ul>'+
+        g.prods.map(function(x){ var q=numES(x.cant)||0; return '<li><b>'+esc(x.nombre)+'</b><span>Total: <b>'+(q?fmt(q,2)+' '+esc(x.unid):'a indicar')+'</b>'+(q&&g.ha?' · '+fmt(q/g.ha,3)+' '+esc(x.unid)+'/ha':'')+(q&&g.cap&&g.litros?'<br>Por cuba llena: <b>'+fmt(q*g.cap/g.litros,q*g.cap/g.litros>=10?1:2)+' '+esc(x.unid)+'</b>'+(g.resto>=50?' · en la de '+fmt(g.resto,0)+' L: <b>'+fmt(q*g.resto/g.litros,q*g.resto/g.litros>=10?1:2)+' '+esc(x.unid)+'</b>':''):'')+'</span></li>'; }).join("")+'</ul>'+
+        (g.av.length? g.av.map(function(a){ return '<p class="split-av '+a.n+'">'+esc(a.t)+'</p>'; }).join("") : '<p class="split-av ok">✓ Cumple la etiqueta en esta fecha.</p>')+'</div>'; }).join("")+
+      '</div><button type="button" class="btn" id="bDiv">Aplicar esta alternativa</button><p class="split-s" style="margin-top:8px">El tratamiento 1 queda en esta pantalla para guardarlo. '+(plan.length>2?'Los demás quedan':'El tratamiento 2 queda')+' en el cuaderno como <b>programado</b>: confírmelo cuando lo aplique.</p></div>'; }
     pan+='</div>';
   } else if(fito&&T.prods.every(function(x){return numES(x.cant)>0;})) pan='<div class="cump good"><div class="cump-h"><span class="cump-ic" aria-hidden="true">✓</span><div><div class="cump-t">CUMPLE</div><div class="cump-st">Dosis, caldo'+(mz.items.length>1?', mezcla':'')+' y plazos dentro de lo autorizado'+(mz.R&&mz.items.length>1?'. Caldo válido para todos los productos: '+(mz.R.min?fmt(mz.R.min,0)+'–':'hasta ')+fmt(mz.R.max,0)+' L/ha':'')+'.</div></div></div></div>';
   if(warnM.length) pan+=chkHTML(warnM);
@@ -1687,6 +1722,7 @@ function pintarProds(){
   $$("[data-quita]").forEach(function(b){ b.onclick=function(){ T.prods.splice(+b.getAttribute("data-quita"),1); pintarProds(); }; });
   $$("[data-fix]").forEach(function(b){ b.onclick=function(){ aplicarFix(FIXES[+b.getAttribute("data-fix")]); }; });
   if($("#bDiv")) $("#bDiv").onclick=function(){ dividir(plan); };
+  $$("[data-pf]").forEach(function(i){ i.onchange=function(){ if(i.value&&i.value<i.min){ i.value=i.min; toast("No antes del "+fdate(i.min)+": lo impide la separación mínima"); } PLANF[T.id+"|"+i.getAttribute("data-pf")]=i.value; pintarProds(); }; });
   var bind=function(attr,key){ $$("["+attr+"]").forEach(function(el){ el.addEventListener(el.tagName==="SELECT"?"change":"input",function(){ T.prods[+el.getAttribute(attr)][key]=el.value; if(el.tagName==="SELECT"||attr==="data-pc"||attr==="data-pk") refrescarChecks(); }); }); };
   bind("data-pc","cant"); bind("data-pu","unid"); bind("data-pn","nombre"); bind("data-pb","compra"); bind("data-pk","npk");
   var ok=T.fecha&&T.prods.length&&T.prods.every(function(x){return numES(x.cant)>0&&(x.tipo!=="otro"||x.nombre);});
@@ -1707,9 +1743,9 @@ function dividir(plan){
   if(!plan) return;
   var agua=T.prods.filter(function(x){return x.tipo==="agua";}), base=JSON.parse(JSON.stringify(T));
   T.prods=plan[0].prods.concat(agua); T.caldo=String(plan[0].caldo); T.fecha=plan[0].fecha;
-  plan.slice(1).forEach(function(g){ var o=JSON.parse(JSON.stringify(base)); o.id=uid(); o.prods=g.prods.map(function(x){ x.id=uid(); return x; }); o.caldo=String(g.caldo); o.fecha=g.fecha; S.trat.push(o); });
+  plan.slice(1).forEach(function(g){ var o=JSON.parse(JSON.stringify(base)); o.id=uid(); o.prods=g.prods.map(function(x){ x.id=uid(); return x; }); o.caldo=String(g.caldo); o.fecha=g.fecha; o.prog=true; delete o.efic; S.trat.push(o); });
   S.trat.sort(function(a,b){ return a.fecha<b.fecha?-1:1; }); guardar();
-  VIEWS.trat(); window.scrollTo(0,0); toast((plan.length-1)+" tratamiento(s) más guardado(s) en el cuaderno. Revise y guarde este.");
+  VIEWS.trat(); window.scrollTo(0,0); toast("Tratamiento 2 programado para el "+fdate(plan[1].fecha)+". Ahora revise y guarde este.");
 }
 var _rt=null; function refrescarChecks(){ clearTimeout(_rt); _rt=setTimeout(function(){ var a=document.activeElement, id=a&&a.getAttribute&&(a.getAttribute("data-pc")||a.getAttribute("data-pb")), at=a&&a.getAttribute&&(a.hasAttribute("data-pc")?"data-pc":"data-pb"), pos=a&&a.selectionStart; pintarProds(); if(id!=null){ var el=document.querySelector("["+at+'="'+id+'"]'); if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} } } },350); }
 function necesita(x){
@@ -1847,7 +1883,7 @@ function enlazarRegFert(){
 function sigTxt(f){ var g=String(f.sigpac).split(":"); return g.length>=7? "Prov "+g[0]+" · Mun "+g[1]+" · Pol "+g[4]+" · Parc "+g[5]+" · Rec "+g[6] : f.sigpac; }
 function anotaciones(){
   var A=[];
-  S.trat.forEach(function(t){ var fs=fincasDe(t.fincas), ha=haDe(t.fincas), ap=S.apl[+t.apl]||{}, eq=S.eq[+t.eq]||{};
+  S.trat.forEach(function(t){ if(t.prog) return; var fs=fincasDe(t.fincas), ha=haDe(t.fincas), ap=S.apl[+t.apl]||{}, eq=S.eq[+t.eq]||{};
     t.prods.forEach(function(x){ if(x.tipo==="agua") return; var fito=x.tipo==="fito", q=numES(x.cant)||0;
       A.push({key:t.id+"|"+x.id,fecha:t.fecha,tipo:fito?"Tratamiento fitosanitario":"Fertilización",fs:fs,campos:fito? [
         ["Fecha",fdate(t.fecha)],["Parcelas (SIGPAC)",null],["Cultivo",cultTxt(fs)],["Superficie tratada",fmt(ha,4)+" ha"],["Problema fitosanitario",x.plaga||""],
@@ -1920,9 +1956,9 @@ VIEWS.cuaderno=function(){
     t.prods.forEach(function(x){ chs=chs.concat(comprobar(t,x).map(function(c){ return c.h? Object.assign({},c,{t:x.nombre+": "+c.t,fix:null}) : c; })); });
     chs=chs.concat(mezcla(t).checks.map(function(c){ return Object.assign({},c,{fix:null}); }));
     var nv=nivel(chs), ap=S.apl[+t.apl];
-    h+='<div class="card"><div class="hd row"><div style="flex:1"><div style="font-weight:700;font-size:17px">'+fdate(t.fecha)+' · '+fs.length+' fincas · '+fmt(ha,2)+' ha</div><div class="mini">'+esc(fs.slice(0,6).map(function(f){return f.nf;}).join(", "))+(fs.length>6?"…":"")+(ap?' · '+esc(ap.nombre):'')+'</div></div><span class="tag '+(nv==="err"?"t-err":nv==="warn"?"t-warn":"t-ok")+'">'+(nv==="err"?"NO CUMPLE":nv==="warn"?"Revisar":"Cumple")+'</span></div><div class="list">'+
+    h+='<div class="card"><div class="hd row"><div style="flex:1"><div style="font-weight:700;font-size:17px">'+fdate(t.fecha)+' · '+fs.length+' fincas · '+fmt(ha,2)+' ha</div><div class="mini">'+esc(fs.slice(0,6).map(function(f){return f.nf;}).join(", "))+(fs.length>6?"…":"")+(ap?' · '+esc(ap.nombre):'')+'</div></div>'+(t.prog?'<span class="tag t-info">Programado</span> ':'')+'<span class="tag '+(nv==="err"?"t-err":nv==="warn"?"t-warn":"t-ok")+'">'+(nv==="err"?"NO CUMPLE":nv==="warn"?"Revisar":"Cumple")+'</span></div><div class="list">'+
       t.prods.map(function(x){ return '<div class="it"><div class="grow"><div class="t1">'+esc(x.nombre)+'</div><div class="t2">'+(x.tipo==="fito"?"Nº "+esc(x.r)+" · "+esc(x.plaga||""):({fert:"Fertilizante",agua:"Agua de riego",otro:"Otro"})[x.tipo])+'</div></div><b>'+fmt(numES(x.cant),2)+' '+esc(x.unid)+'</b></div>'; }).join("")+
-      '</div>'+(nv==="err"?chkHTML(chs.filter(function(c){return c.n==="err";})):'')+(nv==="warn"?'<details><summary class="mini" style="cursor:pointer;margin-top:6px">Ver avisos</summary>'+chkHTML(chs.filter(function(c){return c.n==="warn";}))+'</details>':'')+'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-ed="'+t.id+'">Editar</button><button class="btn ghost sm" data-rep="'+t.id+'">Repetir en otra fecha</button><span style="flex:1"></span><button class="btn ghost sm" data-bor="'+t.id+'">Borrar</button></div></div>';
+      '</div>'+(nv==="err"?chkHTML(chs.filter(function(c){return c.n==="err";})):'')+(nv==="warn"?'<details><summary class="mini" style="cursor:pointer;margin-top:6px">Ver avisos</summary>'+chkHTML(chs.filter(function(c){return c.n==="warn";}))+'</details>':'')+(t.prog?'<p class="prog-n">Programado: aún no cuenta en el cuaderno oficial ni en el CUE. Cuando lo aplique, pulse «Ya lo he aplicado».</p>':'')+'<div class="row" style="margin-top:8px">'+(t.prog?'<button class="btn sm" data-aplic="'+t.id+'">Ya lo he aplicado</button>':'')+'<button class="btn ghost sm" data-ed="'+t.id+'">Editar</button><button class="btn ghost sm" data-rep="'+t.id+'">Repetir en otra fecha</button><span style="flex:1"></span><button class="btn ghost sm" data-bor="'+t.id+'">Borrar</button></div></div>';
   });
   h+=regFertHTML();
   var inv=inventario(), ks=Object.keys(inv).filter(function(k){return inv[k].comprado>0;});
@@ -1936,13 +1972,14 @@ VIEWS.cuaderno=function(){
   $("#view").innerHTML=h;
   enlazarRegFert(); enlazarCueGuia();
   if($("#aSoc")) $("#aSoc").onclick=function(e){ e.preventDefault(); ir("socio"); };
+  $$("[data-aplic]").forEach(function(b){ b.onclick=function(){ var t=S.trat.filter(function(x){return x.id===b.getAttribute("data-aplic");})[0]; T=JSON.parse(JSON.stringify(t)); delete T.prog; if(T.fecha>iso(new Date())) T.fecha=iso(new Date()); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); setTimeout(function(){ toast("Indique la fecha real y la eficacia, y guarde"); resaltar($("#tFecha")); },200); }; });
   $$("[data-ed]").forEach(function(b){ b.onclick=function(){ var t=S.trat.filter(function(x){return x.id===b.getAttribute("data-ed");})[0]; T=JSON.parse(JSON.stringify(t)); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); }; });
   $$("[data-rep]").forEach(function(b){ b.onclick=function(){ var t=S.trat.filter(function(x){return x.id===b.getAttribute("data-rep");})[0]; T=JSON.parse(JSON.stringify(t)); T.id=uid(); T.fecha=iso(new Date()); T.prods.forEach(function(x){x.id=uid(); x.compra="";}); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); }; });
   $$("[data-bor]").forEach(function(b){ b.onclick=function(){ if(b.textContent!=="Confirmar"){ b.textContent="Confirmar"; b.style.color="#B3261E"; return; } var id=b.getAttribute("data-bor"); S.trat=S.trat.filter(function(x){return x.id!==id;}); S.compras=S.compras.filter(function(c){return c.trat!==id;}); guardar(); VIEWS.cuaderno(); }; });
   $("#bJson").onclick=function(){ descargar("Copia_cuaderno_"+S.dni+"_"+S.tit.campana.replace("/","-")+".json",JSON.stringify(S,null,1),"application/json"); };
   $("#bWord").onclick=function(){ exportWord(this); }; $("#bPdf").onclick=function(){ exportPdf(this); };
   $("#bCsv").onclick=function(){ var rows=[["Fecha","Nº finca","Término","SIGPAC","Variedad","Superficie ha","Tipo","Producto","Nº registro","Plaga","Cantidad","Unidad","Caldo L/ha","Aplicador","Equipo"]];
-    S.trat.forEach(function(t){ fincasDe(t.fincas).forEach(function(f){ t.prods.forEach(function(x){ rows.push([fdate(t.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),x.tipo,x.nombre,x.r||"",x.plaga||"",fmt(numES(x.cant),3),x.unid,t.caldo,(S.apl[+t.apl]||{}).nombre||"",(S.eq[+t.eq]||{}).desc||""]); }); }); });
+    S.trat.forEach(function(t){ if(t.prog) return; fincasDe(t.fincas).forEach(function(f){ t.prods.forEach(function(x){ rows.push([fdate(t.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),x.tipo,x.nombre,x.r||"",x.plaga||"",fmt(numES(x.cant),3),x.unid,t.caldo,(S.apl[+t.apl]||{}).nombre||"",(S.eq[+t.eq]||{}).desc||""]); }); }); });
     S.abon.forEach(function(a){ fincasDe(a.fincas).forEach(function(f){ rows.push([fdate(a.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),"abonado · "+a.metodo,a.nombre+(a.npk?" ("+a.npk+")":""),"","",fmt(numES(a.cant),3),a.unid,"","",""]); }); });
     S.lab.forEach(function(l){ fincasDe(l.fincas).forEach(function(f){ rows.push([fdate(l.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),"labor",l.tipo+(l.obs?" · "+l.obs:""),"","",l.m3?fmt(numES(l.m3),0):"",l.m3?"m3":"","","",""]); }); });
     descargar("Tratamientos_"+S.dni+".csv","﻿"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c); return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\r\n"),"text/csv"); };
@@ -1979,7 +2016,7 @@ function filasOficiales(){
   var sinC=S.tit.capt==="NO";
   O.amb=keys.map(function(k){ var e=k.split("|"); return [idsTxt(g[k]),e[0],e[1],S.tit.capt,sinC?"-":"",sinC?"-":"",sinC?"-":"",S.tit.zonas,S.tit.zonas]; });
   O.trat=[]; O.fert=[];
-  S.trat.forEach(function(tr){
+  S.trat.forEach(function(tr){ if(tr.prog) return;
     var fin=fincasDe(tr.fincas), grupos={}, gk=[], haT=fin.reduce(function(a,f){return a+haF(f);},0);
     fin.forEach(function(f){ var k=espF(f)+"|"+f.var; if(!grupos[k]){ grupos[k]=[]; gk.push(k); } grupos[k].push(f); });
     tr.prods.forEach(function(x){
@@ -2011,7 +2048,7 @@ function pendientes(){
   if(!S.tit.capt) out.push("Puntos de captación de agua (2.2)");
   if(S.tit.capt==="SI") out.push("Datos de los puntos de captación (2.2)");
   if(!S.tit.zonas) out.push("Parcelas en zonas específicas (2.2)");
-  var ne=S.trat.filter(function(x){return !x.efic;}).length; if(ne) out.push(ne+" tratamiento(s) sin eficacia");
+  var ne=S.trat.filter(function(x){return !x.efic&&!x.prog;}).length; if(ne) out.push(ne+" tratamiento(s) sin eficacia");
   O.trat.forEach(function(r,i){ if(!r[5]) out.push("Tratamiento del "+r[3]+": plaga"); });
   out.push("Registro de cosecha comercializada (apartado 5)");
   return out;
