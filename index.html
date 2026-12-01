@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* Sin socio identificado en la entrada de San Alfonso: se va a la entrada */(function(){var o=null;try{o=JSON.parse(localStorage.getItem("sa-socio")||"null");}catch(e){}if(!o||!o.dni)location.replace("/");})();</script>
 <script>/* captura temprana del permiso de instalación del navegador */window.__bip=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;try{document.dispatchEvent(new Event("sa-bip"));}catch(x){}});addEventListener("appinstalled",function(){window.__bip=null;});
 /* Android: dentro de WhatsApp, Facebook, Instagram… se abre en Chrome, que sí permite instalar */window.__saIntent=function(u){var ua=navigator.userAgent;if(!/Android/i.test(ua)||!/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\//i.test(ua))return false;var x=new URL(u||"/?instalar=1",location.href);location.href="intent://"+x.host+x.pathname+x.search+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(x.href)+";end";return true;};</script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -1188,6 +1189,7 @@ function inventario(){
   return inv;
 }
 
+function socioSA(){ try{ return JSON.parse(localStorage.getItem("sa-socio")||"null"); }catch(e){ return null; } }
 /* ---------- Pasos ---------- */
 var PASOS=[["socio","1","Socio"],["prod","2","Productos"],["fincas","3","Fincas"],["trat","4","Tratamiento"],["cuaderno","5","Cuaderno"]];
 function faltasSocio(){
@@ -1227,12 +1229,15 @@ VIEWS.socio=function(){
       buscarSocio(d).then(function(o){
         if(!o&&!loc){ $("#dniMsg").innerHTML='<b style="color:#B3261E">No aparece en el parcelario.</b> Revise el DNI o llame a Miguel Traver (663 816 140).'; return; }
         S=migrar(loc||blank()); S.dni=(o&&o.dni)||d;
+        var SA=socioSA(); if(SA&&SA.coop&&!S.ase.coop&&CFG.coops[SA.coop]){ S.ase.coop=SA.coop; var LA=CFG.coops[SA.coop].asesores||[]; if(LA.length===1){ S.ase.asesor=LA[0].nombre; S.ase.ropo=LA[0].ropo; } }
         if(o){ S.socio={n:o.n,ns:o.ns,tel:o.tel||"",mail:o.mail||"",dom:o.dom||""}; if(o.siex&&o.siex.length&&!S.tit.siex) S.tit.siex=o.siex.join(", "); fusionarFincas(o.f); }
         guardar(); pintarPasos(); VIEWS.socio();
       }).catch(function(e){ $("#dniMsg").textContent="Error al leer el parcelario: "+e.message; });
     };
     $("#bDni").onclick=go; $("#iDni").addEventListener("keydown",function(e){ if(e.key==="Enter") go(); }); $("#iDni").focus();
     if($("#aUlt")) $("#aUlt").onclick=function(e){ e.preventDefault(); $("#iDni").value=ult; go(); };
+    // socio identificado en la entrada de San Alfonso: se busca solo
+    var SA=socioSA(); if(SA&&!window.__saAuto){ window.__saAuto=1; $("#iDni").value=SA.dni; go(); }
     return;
   }
   var s=S.socio, ha=S.fincas.reduce(function(a,f){return a+haF(f);},0), F=faltasSocio();
@@ -1265,7 +1270,7 @@ VIEWS.socio=function(){
   enlazarCampos();
   if($("#selAse")) $("#selAse").onchange=function(){ var a=(CFG.coops[S.ase.coop].asesores||[])[+this.value]; S.ase.asesor=a?a.nombre:""; S.ase.ropo=a?a.ropo:""; guardar(); var y=window.scrollY; VIEWS.socio(); window.scrollTo(0,y); };
   $$("[data-coopc]").forEach(function(r){ r.onclick=function(){ var v=r.getAttribute("data-coopc"); if(S.ase.coop!==v){ S.ase.asesor=""; S.ase.ropo=""; var L=(CFG.coops[v]||{}).asesores||[]; if(L.length===1){ S.ase.asesor=L[0].nombre; S.ase.ropo=L[0].ropo; } } S.ase.coop=v; guardar(); var y=window.scrollY; VIEWS.socio(); window.scrollTo(0,y); }; });
-  $("#bOtro").onclick=function(){ S=null; SEL={}; T=null; pintarPasos(); VIEWS.socio(); };
+  $("#bOtro").onclick=function(){ location.href="/?cambiar=1"; };
   $$("[data-add]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-add"); if(k==="apl") S.apl.push({nombre:"",dni:"",ropo:"",carne:"",asesor:false}); else S.eq.push({desc:"",roma:"",fadq:"",finsp:"",caldo:CFG.caldo}); guardar(); VIEWS.socio(); }; });
   $$("[data-eqcoop]").forEach(function(b){ b.onclick=function(){ elegirEquiposCoop(b.getAttribute("data-eqcoop")); }; });
   $$("[data-del]").forEach(function(b){ b.onclick=function(){ S[b.getAttribute("data-del")].splice(+b.getAttribute("data-i"),1); guardar(); VIEWS.socio(); }; });
