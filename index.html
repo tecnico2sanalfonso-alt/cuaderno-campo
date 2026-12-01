@@ -213,6 +213,137 @@ ol.pasos{text-align:left;margin:6px 0 4px;padding-left:20px;line-height:1.7}
 @media (max-width:640px){ #bDudas{bottom:80px;right:10px;height:44px;padding:0 14px 0 6px} }
 @media print{ #bDudas{display:none} }
 
+/* ===== v2 · Interfaz técnica (dic. 2026) ===== */
+:root{--ink:#17201b;--muted:#5b655f;--line:#dde3df;--line-2:#eef1ef;--bg:#f4f6f5;--card:#fff;
+  --green:#1f5a43;--green-2:#2a6e53;--green-soft:#edf5f0;--orange:#d9681a;
+  --red:#b3261e;--red-2:#8f1d17;--red-soft:#fdf0ef;--red-line:#f1c9c6;
+  --amber:#8a5300;--amber-soft:#fdf5e6;--blue:#1f4f7a;--blue-soft:#eef4fa;
+  --sh:0 1px 2px rgba(16,32,24,.05),0 2px 8px rgba(16,32,24,.04)}
+html,body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
+::selection{background:#cfe3d7}
+
+/* cabecera */
+header.top{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+header.top .wrap{padding:10px 20px;gap:16px}
+header.top .logoimg{height:46px}
+header.top h1{font-size:16.5px;font-weight:650;letter-spacing:-.005em}
+header.top p{font-size:12.5px}
+header.top .meta{font-size:11.5px}
+
+/* pasos */
+.stepsbar{margin-top:16px}
+.steps{border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:var(--sh);overflow:hidden}
+.step{padding:12px 14px;font-size:13.5px;border-right:1px solid var(--line-2);border-bottom:3px solid transparent;transition:background .15s ease}
+.step:hover:not(:disabled){background:#f8faf9}
+.step b{width:24px;height:24px;border-radius:50%;font-size:12px}
+.step.on{border-bottom-color:var(--green)}
+
+/* estructura */
+main{padding:20px 20px 120px}
+h2.t{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:2px 2px 4px}
+p.s{font-size:14px;color:var(--muted);margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:18px 20px}
+.sec h3{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:650;margin:22px 2px 10px}
+label.f{font-size:12.5px;font-weight:600;color:var(--muted)}
+label.f input,label.f select,label.f textarea{border-radius:6px;border-color:#c5cec9;background:#fff;font-variant-numeric:tabular-nums}
+.btn{border-radius:6px;font-weight:600;transition:background .15s ease,border-color .15s ease}
+.btn.ghost{border-color:#c5cec9}
+.btn.danger{background:var(--red);color:#fff}.btn.danger:hover{background:var(--red-2)}
+.btn:focus-visible,.step:focus-visible,summary:focus-visible{outline:3px solid #9cc6b0;outline-offset:2px}
+.tag{border-radius:4px;font-size:11.5px;letter-spacing:.02em;padding:3px 8px}
+.t-err{background:var(--red);color:#fff}
+.alert{border-radius:6px}
+.bar{box-shadow:0 -4px 16px rgba(16,32,24,.06)}
+.bar-err{color:var(--red);font-weight:800;letter-spacing:.02em}
+.fin{border-radius:8px;transition:border-color .15s ease,background .15s ease}
+.fin:hover{border-color:#b8c4be}
+
+/* producto dentro del tratamiento */
+.prod{border:1px solid var(--line);border-left:4px solid #c5cec9;border-radius:8px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
+.prod.s-ok{border-left-color:var(--green)}
+.prod.s-warn{border-left-color:#e0a12e}
+.prod.s-err{border-left-color:var(--red);border-color:var(--red-line);border-left-color:var(--red)}
+.prod .hd{align-items:center;gap:10px}
+.prod .pn{font-weight:700;font-size:16px}
+.chk{border-radius:6px;font-size:13.5px;padding:7px 10px;margin-top:6px}
+details.cond{margin-top:8px;font-size:13px;color:var(--muted)}
+details.cond summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details.cond p{margin:6px 0 0;padding:8px 10px;background:var(--blue-soft);border-radius:6px;color:#173f60}
+
+/* aviso de incumplimiento (rojo, muy visible) */
+.chk.err.nc{background:var(--red-soft);border:1px solid var(--red-line);border-left:5px solid var(--red);color:#5c140f;padding:10px 12px;margin-top:8px}
+.nc-h{font-weight:850;font-size:15.5px;color:var(--red);text-transform:uppercase;letter-spacing:.01em;line-height:1.25}
+.nc-t{margin-top:3px}
+.nc-s{margin-top:8px;display:inline-block;background:#fff;border:2px solid var(--green);color:var(--green);font-weight:800;padding:6px 10px;border-radius:6px;text-transform:none}
+.chk.nc .fixb{display:flex;margin-top:8px;background:var(--green)}
+.chk.warn.nc{border-left:5px solid #e0a12e}
+.chk.warn.nc .nc-h{color:var(--amber)}
+
+/* panel de cumplimiento del tratamiento */
+.cump{border-radius:10px;margin:0 0 16px;overflow:hidden;box-shadow:var(--sh)}
+.cump-h{display:flex;align-items:center;gap:14px;padding:14px 18px;color:#fff}
+.cump-ic{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:900;font-size:22px}
+.cump-t{font-size:22px;font-weight:900;letter-spacing:.04em;line-height:1.1}
+.cump-st{font-size:13.5px;opacity:.95;margin-top:2px}
+.cump.bad{border:2px solid var(--red);background:#fff}
+.cump.bad .cump-h{background:var(--red);animation:pulso 1.6s ease-out 1}
+.cump.good{border:1px solid #bcd9c8}
+.cump.good .cump-h{background:var(--green)}
+@keyframes pulso{0%{box-shadow:inset 0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:inset 0 0 0 14px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.cump.bad .cump-h{animation:none}}
+.nc-it{padding:4px 16px 0}
+.nc-it:last-of-type{padding-bottom:4px}
+.nc-p{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 -2px}
+.cump.bad>.nc-it:last-child{padding-bottom:14px}
+
+/* propuesta de división */
+.split{margin:14px 16px 16px;border:2px solid var(--green);border-radius:8px;padding:14px 16px;background:var(--green-soft)}
+.split-h{font-weight:900;color:var(--green);font-size:16px;letter-spacing:.02em}
+.split-s{margin:4px 0 10px;font-size:13.5px;color:#2d4a3c}
+.split-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
+.split-c{background:#fff;border:1px solid #bcd9c8;border-radius:8px;padding:12px 14px}
+.split-n{font-weight:800;font-size:14px;color:var(--ink);margin-bottom:8px}
+.split-k{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.split-k div{background:var(--green-soft);border-radius:6px;padding:6px 8px}
+.split-k span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.split-k b{font-size:16px}
+.split-c ul{list-style:none;margin:0;padding:0}
+.split-c li{padding:6px 0;border-top:1px solid var(--line-2);font-size:13.5px}
+.split-c li b{display:block;font-size:14px}
+.split-c li span{color:var(--muted)}
+.split .btn{background:var(--green)}
+
+/* obligación del CUE */
+.cue{display:flex;gap:14px;align-items:flex-start;border-radius:10px;padding:16px 18px;margin:0 0 12px;box-shadow:var(--sh)}
+.cue-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff}
+.cue-b{flex:1;min-width:0}
+.cue-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cue-t{font-size:18px;font-weight:900;line-height:1.2;margin:3px 0 6px;letter-spacing:.01em}
+.cue-s{font-size:14px}
+.cue-n{font-size:13px;margin-top:8px;opacity:.9}
+.cue-no{background:var(--green-soft);border:2px solid var(--green);color:#173b2c}
+.cue-no .cue-ic{background:var(--green)}.cue-no .cue-k,.cue-no .cue-t{color:var(--green)}
+.cue-si{background:#fff6ee;border:2px solid var(--orange);color:#4a2a0c}
+.cue-si .cue-ic{background:var(--orange)}.cue-si .cue-k,.cue-si .cue-t{color:#a24a0e}
+.cue-btn{margin-top:12px;background:var(--orange);text-decoration:none;height:auto;min-height:42px;padding:8px 16px}
+.cue-btn:hover{background:#b9560f}
+
+@media (max-width:640px){
+  main{padding:14px 12px 120px}
+  .card{padding:14px}
+  .cump-t{font-size:19px}
+  .nc-it{padding:4px 12px 0}
+  .split{margin:12px}
+  .prod{padding:12px}
+  .prod .hd{flex-wrap:wrap}
+  .cue{padding:14px;gap:10px}
+  .cue-t{font-size:16px}
+  .bar .in .grow{font-size:13px}
+}
+label.btn{display:inline-flex!important;align-items:center;cursor:pointer}
+a.bar-err{text-decoration:none}a.bar-err:hover{text-decoration:underline}
+.cump{scroll-margin-top:16px}
+
 </style>
 </head>
 <body>
@@ -668,13 +799,13 @@ var $=function(s){return document.querySelector(s);}, $$=function(s){return Arra
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 function nt(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9%\/.,]+/g," ").trim();}
 function numES(s){s=String(s==null?"":s).trim(); if(!s) return NaN; if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,""); return parseFloat(s.replace(",","."));}
-function fmt(x,d){ if(x==null||isNaN(x)) return "-"; return x.toLocaleString("es-ES",{maximumFractionDigits:d==null?2:d}); }
+function fmt(x,d){ if(x==null||isNaN(x)) return "-"; return x.toLocaleString("es-ES",{maximumFractionDigits:d==null?2:d}).replace(/^(-?\d)(\d{3})(?=,|$)/,"$1.$2"); }
 function fdate(iso){ if(!iso) return ""; var p=String(iso).slice(0,10).split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : iso; }
 function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
 function addMonths(iso,n){ var d=new Date(iso+"T00:00:00"); d.setMonth(d.getMonth()+n); return d.toISOString().slice(0,10); }
 function iso(d){ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
 function uid(){ return Math.random().toString(36).slice(2,9); }
-function toast(t){ var e=document.createElement("div"); e.textContent=t; e.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#183A2B;color:#F5F3EC;padding:10px 16px;border-radius:12px;z-index:50;font-size:14px;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.25)"; document.body.appendChild(e); setTimeout(function(){ e.remove(); },2600); }
+function toast(t){ var v=document.getElementById("toast"); if(v) v.remove(); var e=document.createElement("div"); e.id="toast"; e.setAttribute("role","status"); e.textContent=t; e.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#183A2B;color:#F5F3EC;padding:10px 16px;border-radius:8px;z-index:50;font-size:14px;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.25)"; document.body.appendChild(e); setTimeout(function(){ e.remove(); },3200); }
 
 /* ---------- Datos fijos ---------- */
 var DEF_VAR={ // especie e inicio orientativo de recolección (mm-dd). Editable en Ajustes.
@@ -766,8 +897,13 @@ function parseDosis(t){
   var u=m[3].toLowerCase().replace(/\s+/g,"").replace("100l","hl").replace("cm3","cc");
   var a=numES(m[1]), b=m[2]?numES(m[2]):a; return {min:Math.min(a,b),max:Math.max(a,b),unit:u};
 }
-function caldoRango(t){ var n=(String(t||"").match(/\d{1,3}(?:\.\d{3})+|\d+/g)||[]).map(numES).filter(function(v){return v>=50;}); if(!n.length) return null; return {min:Math.min.apply(null,n),max:Math.max.apply(null,n)}; }
-function maxHaCondic(t){ var m=/(?:no sobrepasar|dosis m[aá]xima)[^0-9]{0,60}(\d+(?:[.,]\d+)?)\s*(l|kg)\s*\/\s*ha/i.exec(String(t||"")); return m? {v:numES(m[1]),u:m[2].toLowerCase()} : null; }
+// Volumen de caldo de la etiqueta (uso profesional). Se descarta el uso no profesional (l/100 m2) para no tomar "100" como mínimo.
+function caldoRango(t){ t=String(t||"").split(/uso no profesional/i)[0].replace(/\d+(?:[.,]\d+)?\s*(?:-|–|a)?\s*\d*(?:[.,]\d+)?\s*(?:ml|l|cc)?\s*\/\s*\d*\s*m2/gi," ").replace(/\/\s*100\s*m2/gi," ");
+  var n=(t.match(/\d{1,3}(?:\.\d{3})+|\d+/g)||[]).map(numES).filter(function(v){return v>=50;}); if(!n.length) return null; return {min:Math.min.apply(null,n),max:Math.max.apply(null,n),unico:n.length===1}; }
+function maxHaCondic(t){ t=String(t||"");
+  var m=/(?:no sobrepasar|dosis m[aá]xima)[^0-9]{0,60}(\d+(?:[.,]\d+)?)\s*(l|kg)\s*\/\s*ha/i.exec(t); if(m) return {v:numES(m[1]),u:m[2].toLowerCase()};
+  m=/aplicaci[oó]n(?:es)? de (\d+(?:[.,]\d+)?)\s*(g|kg|ml|l)\s*(?:de\s*)?p\.?\s*f\.?\s*\/\s*ha/i.exec(t); if(m){ var u=m[2].toLowerCase(), v=numES(m[1]); if(u==="g"||u==="ml") v=v/1000; return {v:v,u:(u==="ml"||u==="l")?"l":"kg"}; }
+  return null; }
 function liquido(p){ return /P\/V|\[(SC|EC|SL|EW|OD|SE|CS|ME|DC|EO|AL|UL|ZC|FS)\]/i.test(p.f); }
 function porHa(d,caldo,p){
   var u=d.unit, k, U;
@@ -783,17 +919,28 @@ function psDe(p,cultivo){ var best=null, c=nt(cultivo); Object.keys(p.ps||{}).fo
 
 /* ---------- Fincas ---------- */
 function haF(f){ return (f.m2||0)/10000; }
+
+/* ---------- Obligación del CUE según la superficie de cítricos ---------- */
+// Hasta 5,00 ha de cítricos: CUE digital voluntario. Más de 5 ha: CUE obligatorio en el siguiente periodo PAC (disp. final octava).
+// Todos: registro electrónico de tratamientos fitosanitarios desde el 1/1/2027. Plataforma oficial de la Comunitat Valenciana: SgaCex.
+var CUE_URL="https://sinapa.gva.es/SgaCex";
+function haCitricos(){ return S.fincas.filter(function(f){ var e=espF(f); return !e||CITR.indexOf(e)>=0; }).reduce(function(a,f){return a+haF(f);},0); }
+function cueHTML(){
+  var ha=Math.round(haCitricos()*100)/100;
+  if(ha<=5) return '<div class="cue cue-no"><div class="cue-ic" aria-hidden="true">✓</div><div class="cue-b"><div class="cue-k">Hasta 5,00 ha de cítricos · CUE digital voluntario</div><div class="cue-t">¡NO ES OBLIGATORIO SUBIR EL CUE A NINGUNA PLATAFORMA!</div><div class="cue-s">Este socio tiene <b>'+fmt(ha,2)+' ha</b> de cítricos en el parcelario de la cooperativa. Puede llevar el resto del cuaderno en papel si no tiene otra obligación sectorial.</div><div class="cue-n">Desde el 1 de enero de 2027 los <b>tratamientos fitosanitarios</b> sí deben registrarse en formato electrónico.</div></div></div>';
+  return '<div class="cue cue-si"><div class="cue-ic" aria-hidden="true">!</div><div class="cue-b"><div class="cue-k">Más de 5,00 ha de cítricos · CUE obligatorio en el siguiente periodo PAC</div><div class="cue-t">DEBE SUBIR EL CUE CUMPLIMENTADO</div><div class="cue-s">Este socio tiene <b>'+fmt(ha,2)+' ha</b> de cítricos en el parcelario de la cooperativa. Está en el supuesto de obligatoriedad del CUE (disposición final octava) y desde el 1 de enero de 2027 debe registrar electrónicamente los tratamientos fitosanitarios.</div><a class="btn cue-btn" href="'+CUE_URL+'" target="_blank" rel="noopener">Subir el CUE en SgaCex (Generalitat Valenciana) ↗</a><div class="cue-n">Acceso con CIP, Cl@ve o certificado digital.</div></div></div>';
+}
 function fincaById(id){ return S.fincas.filter(function(f){return f.id===id;})[0]; }
 function fincasDe(ids){ return ids.map(fincaById).filter(Boolean); }
 
 /* ---------- Comprobaciones de un producto dentro de un tratamiento ---------- */
 function comprobar(t,pr){
-  var out=[], add=function(n,x){ out.push({n:n,t:x}); };
+  var out=[], add=function(n,x,o){ out.push(Object.assign({n:n,t:x},o||{})); };
   if(pr.tipo!=="fito") return out;
   var p=PBR[pr.r]; if(!p){ add("err","No está en el Registro de Productos Fitosanitarios."); return out; }
-  if(p.e==="Suspendido") add("err","Autorización suspendida.");
-  else if(p.e==="Cancelado"){ var uso=p.lv? addMonths(p.lv,12):""; if(p.lv&&t.fecha<=uso) add("warn","Cancelado: venta hasta "+fdate(p.lv)+", uso como máximo hasta "+fdate(uso)+" (confirme en la resolución)."); else add("err","Cancelado y fuera de periodo de gracia en la fecha de aplicación."); }
-  if(!p.cit){ add("err","No autorizado en cítricos."); return out; }
+  if(p.e==="Suspendido") add("err","La autorización de este producto está suspendida.",{h:"¡PRODUCTO SUSPENDIDO!",sol:"NO SE PUEDE APLICAR. Sustitúyalo por otro producto vigente."});
+  else if(p.e==="Cancelado"){ var uso=p.lv? addMonths(p.lv,12):""; if(p.lv&&t.fecha<=uso) add("warn","Cancelado: venta hasta "+fdate(p.lv)+", uso como máximo hasta "+fdate(uso)+" (confirme en la resolución)."); else add("err","Cancelado y fuera del periodo de gracia en la fecha de aplicación.",{h:"¡PRODUCTO CANCELADO!",sol:"NO SE PUEDE APLICAR. Sustitúyalo por otro producto vigente."}); }
+  if(!p.cit){ add("err","No tiene ningún uso autorizado en cítricos.",{h:"¡PRODUCTO NO AUTORIZADO EN CÍTRICOS!",sol:"NO SE PUEDE APLICAR en cítricos. Elija un producto autorizado para esta plaga."}); return out; }
   var fs=fincasDe(t.fincas), grupos={};
   fs.forEach(function(f){ var e=espF(f)||"Cítricos"; (grupos[e]=grupos[e]||[]).push(f); });
   var caldo=numES(t.caldo)||0, haTot=fs.reduce(function(a,f){return a+haF(f);},0), cant=numES(pr.cant)||0;
@@ -802,19 +949,28 @@ function comprobar(t,pr){
     if(!x){ add("err",etq+"sin uso autorizado en "+esp.toLowerCase()+"."); return; }
     var u=x.u, d=parseDosis(u[2]);
     if(d&&haTot>0&&cant>0){ var ph=porHa(d,caldo||(caldoRango(u[5])||{max:1000}).max,p), dh=cant/haTot;
-      if(ph){ if(dh>ph.max*1.005) add("err",etq+"dosis "+fmt(dh,3)+" "+ph.u+"/ha por encima de la autorizada ("+fmt(ph.min,3)+(ph.max!==ph.min?"–"+fmt(ph.max,3):"")+" "+ph.u+"/ha"+(d.unit==="%"||/\/hl$/.test(d.unit)?" con "+fmt(caldo,0)+" L/ha":"")+")."); else if(dh<ph.min*0.995) add("warn",etq+"dosis "+fmt(dh,3)+" "+ph.u+"/ha por debajo de la mínima ("+fmt(ph.min,3)+"). Legal, pero menos eficaz y favorece resistencias."); else add("ok",etq+"dosis "+fmt(dh,3)+" "+ph.u+"/ha dentro de lo autorizado."); }
-      var mh=maxHaCondic(u[6]); if(mh&&dh>mh.v*1.0001) add("err",etq+"supera la dosis máxima de "+fmt(mh.v,3)+" "+mh.u+"/ha del condicionamiento.");
+      var mh=maxHaCondic(u[6]), tope=ph? (mh&&mh.v<ph.max? mh.v : ph.max) : (mh? mh.v : null), conCaldo=(d.unit==="%"||/\/hl$/.test(d.unit))?" con "+fmt(caldo,0)+" L/ha de caldo":"";
+      if(ph){ if(dh>ph.max*1.005) add("err",etq+"ha puesto "+fmt(cant,2)+" "+ph.u+" para "+fmt(haTot,2)+" ha = "+fmt(dh,3)+" "+ph.u+"/ha. Etiqueta: "+u[2]+conCaldo+".",{h:"¡NO CUMPLE LA DOSIS!",
+            sol:"DOSIS MÁXIMA: "+fmt(tope,3)+" "+ph.u+"/ha → para "+fmt(haTot,2)+" ha, como máximo "+fmt(tope*haTot,2)+" "+ph.u+" de producto.",fix:{k:"cant",id:pr.id,v:Math.floor(tope*haTot*100)/100,txt:"Poner "+fmt(Math.floor(tope*haTot*100)/100,2)+" "+ph.u}});
+        else if(dh<ph.min*0.995) add("warn",etq+"dosis "+fmt(dh,3)+" "+ph.u+"/ha por debajo de la mínima ("+fmt(ph.min,3)+"). Legal, pero menos eficaz y favorece resistencias.");
+        else add("ok",etq+"dosis "+fmt(dh,3)+" "+ph.u+"/ha dentro de lo autorizado."); }
+      if(mh&&dh>mh.v*1.0001&&!(ph&&dh>ph.max*1.005)) add("err",etq+"ha puesto "+fmt(dh,3)+" "+mh.u+"/ha y el condicionamiento de la etiqueta limita a "+fmt(mh.v,3)+" "+mh.u+"/ha por aplicación.",{h:"¡NO CUMPLE LA DOSIS MÁXIMA POR HECTÁREA!",
+            sol:"DOSIS MÁXIMA: "+fmt(mh.v,3)+" "+mh.u+"/ha → para "+fmt(haTot,2)+" ha, como máximo "+fmt(mh.v*haTot,2)+" "+mh.u.toUpperCase()+".",fix:{k:"cant",id:pr.id,v:Math.floor(mh.v*haTot*100)/100,txt:"Poner "+fmt(Math.floor(mh.v*haTot*100)/100,2)+" "+mh.u.toUpperCase()}});
     } else if(!d) add("info",etq+"dosis «"+(u[2]||"ver nota")+"»: compruébela con la etiqueta.");
-    var cr=caldoRango(u[5]); if(cr&&caldo&&(caldo<cr.min||caldo>cr.max)) add("warn",etq+"caldo "+fmt(caldo,0)+" L/ha fuera del rango de etiqueta ("+u[5]+").");
+    var cr=caldoRango(u[5]);
+    if(cr&&caldo&&caldo>cr.max) add("err",etq+"ha puesto "+fmt(caldo,0)+" L/ha de caldo. Etiqueta: "+u[5]+".",{h:"¡NO CUMPLE EL CALDO DE CULTIVO!",sol:"CALDO DE CULTIVO MÁXIMO: "+fmt(cr.max,0)+" L/ha"+(cr.unico?"":" (autorizado de "+fmt(cr.min,0)+" a "+fmt(cr.max,0)+" L/ha)")+".",fix:{k:"caldo",v:cr.max,txt:"Bajar el caldo a "+fmt(cr.max,0)+" L/ha"}});
+    else if(cr&&caldo&&caldo<cr.min&&!cr.unico) add("err",etq+"ha puesto "+fmt(caldo,0)+" L/ha de caldo. Etiqueta: "+u[5]+".",{h:"¡NO CUMPLE EL CALDO DE CULTIVO!",sol:"CALDO DE CULTIVO MÍNIMO: "+fmt(cr.min,0)+" L/ha (autorizado de "+fmt(cr.min,0)+" a "+fmt(cr.max,0)+" L/ha).",fix:{k:"caldo",v:cr.min,txt:"Subir el caldo a "+fmt(cr.min,0)+" L/ha"}});
+    else if(cr&&caldo&&caldo<cr.min) add("info",etq+"volumen de caldo de referencia en la etiqueta: "+u[5]+". Con menos caldo, mantenga la misma dosis por hectárea.");
     // nº aplicaciones e intervalo en las mismas fincas
     var ids=g.map(function(f){return f.id;}), mx=parseInt((/(\d+)/.exec(u[3]||"")||[])[1]||0,10), iv=parseInt((/(\d+)/.exec(u[4]||"")||[])[1]||0,10), n=0, cerca=null;
     S.trat.forEach(function(o){ if(!o.fecha) return; if(!o.fincas.some(function(id){return ids.indexOf(id)>=0;})) return; if(!o.prods.some(function(q){return q.r===pr.r;})) return; n++; if(o.id!==t.id){ var dd=Math.abs((new Date(t.fecha)-new Date(o.fecha))/864e5); if(cerca==null||dd<cerca) cerca=dd; } });
     if(T&&T.id===t.id&&S.trat.indexOf(t)<0) n++;
-    if(mx) add(n>mx?"err":"ok",etq+n+" aplicación(es) en la campaña en estas fincas; máximo "+mx+".");
-    if(iv&&cerca!=null) add(cerca<iv?"err":"ok",etq+Math.round(cerca)+" días desde la aplicación anterior; intervalo mínimo "+iv+" días.");
+    if(mx) add(n>mx?"err":"ok",etq+n+" aplicación(es) en la campaña en estas fincas; máximo "+mx+".",n>mx?{h:"¡NO CUMPLE EL Nº MÁXIMO DE APLICACIONES!",sol:"MÁXIMO "+mx+" APLICACIÓN(ES) POR CAMPAÑA. Use otro producto con distinta materia activa."}:null);
+    if(iv&&cerca!=null) add(cerca<iv?"err":"ok",etq+Math.round(cerca)+" días desde la aplicación anterior; intervalo mínimo "+iv+" días.",cerca<iv?{h:"¡NO CUMPLE EL INTERVALO ENTRE APLICACIONES!",sol:"INTERVALO MÍNIMO: "+iv+" DÍAS entre aplicaciones de este producto."}:null);
     // plazo de seguridad frente a recolección prevista
     var ps=psDe(p,esp);
-    if(ps!=null&&t.fecha){ var lib=addDays(new Date(t.fecha+"T00:00:00"),parseInt(ps,10)||0), pis=[];
+    if(ps!=null&&t.fecha&&isNaN(parseInt(ps,10))) add("info",etq+"plazo de seguridad: "+(/^np$/i.test(String(ps).trim())?"no procede":ps)+".");
+    else if(ps!=null&&t.fecha){ var lib=addDays(new Date(t.fecha+"T00:00:00"),parseInt(ps,10)||0), pis=[];
       g.forEach(function(f){ var e=varCfg(f.var); if(!e||!e[1]) return; var fa=new Date(t.fecha+"T00:00:00"), y=fa.getFullYear(), ini=new Date(y+"-"+e[1]+"T00:00:00"); if(ini<fa) ini=new Date((y+1)+"-"+e[1]+"T00:00:00"); if(lib>ini&&pis.indexOf(f.var)<0) pis.push(f.var); });
       add(pis.length?"warn":"info",etq+"plazo de seguridad "+ps+" días: no recolectar antes del "+fdate(iso(lib))+(pis.length?". Coincide con el inicio de recolección de "+pis.join(", ")+".":"."));
     }
@@ -827,7 +983,101 @@ function comprobar(t,pr){
   return out;
 }
 function nivel(ch){ return ch.some(function(c){return c.n==="err";})?"err":ch.some(function(c){return c.n==="warn";})?"warn":"ok"; }
-function chkHTML(ch){ return ch.map(function(c){ return '<div class="chk '+c.n+'">'+esc(c.t)+'</div>'; }).join(""); }
+var FIXES=[];
+function chkHTML(ch){ return ch.map(function(c){
+  if(c.h) return '<div class="chk '+c.n+' nc"><div class="nc-h">'+esc(c.h)+'</div><div class="nc-t">'+esc(c.t)+'</div>'+(c.sol?'<div class="nc-s">'+esc(c.sol)+'</div>':'')+(c.fix&&T?'<button type="button" class="btn sm fixb" data-fix="'+(FIXES.push(c.fix)-1)+'">'+esc(c.fix.txt)+'</button>':'')+'</div>';
+  return '<div class="chk '+c.n+'">'+esc(c.t)+'</div>'; }).join(""); }
+
+/* ---------- Mezclas en cuba: incompatibilidades de las fichas y caldo común ---------- */
+var G4=/ACETAMIPRID|IMIDACLOPRID|TIAMETOXAM|THIAMETOXAM|CLOTIANIDIN|SULFOXAFLOR|FLUPIRADIFURON|FLUPYRADIFURON|TIACLOPRID/i;
+function reglas(p){
+  if(p._rg) return p._rg; var t=[p.inc,p.cg,p.otr,p.adv].filter(Boolean).join(" "), r={};
+  var m=/no se (?:usar|utilizar)[aá] en combinaci[oó]n con otros productos(?: qu[ií]micos)?(?:\s*salvo con (?:el preparado )?([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ0-9\-]{2,30}))?/i.exec(t);
+  if(m){ r.solo=true; if(m[1]) r.salvo=nt(m[1]); }
+  if(/no mezclar con aceites/i.test(t)) r.noAceite=true;
+  if(/reacci[oó]n alcalina/i.test(t)) r.noAlcal=true;
+  if(/correctores de ph,? mojantes,? ni abonos foliares/i.test(t)) r.noFoliar=true;
+  if(/fertilizantes que contengan nitr[oó]geno/i.test(t)) r.noFertN=true;
+  if(/no mezclar (?:el producto )?con fungicidas/i.test(t)) r.noFung=true;
+  if(/dos insecticidas del grupo 4/i.test(t)) r.g4=true;
+  if(/viabilidad de las esporas/i.test(t)) r.esporas=true;
+  m=/no aplicar aceites minerales durante los (\d+) d[ií]as/i.exec(t); if(m) r.diasAceite=+m[1];
+  var L=[]; (t.match(/no (?:se debe |deber[aá] )?mezclar(?:se)? con [^.;]{3,90}/gi)||[]).forEach(function(s){ nt(s.replace(/^.*?mezclar(?:se)? con /i,"")).split(" ").forEach(function(w){ if(w.length>=5&&!/^(aceit|produ|formu|otros|reacc|alcal|fungi|ferti|recom|pued|resul|fitot|nitro|conte|alter|viabi|espor|tempe|elevad|trata|efect|demas)/.test(w)&&L.indexOf(w)<0) L.push(w); }); });
+  r.nombres=L; p._rg=r; return r;
+}
+function esAceite(p){ return /ACEITE/i.test(p.f); }
+function esFung(p){ var c=p.cg||""; return /fungicida/i.test(c.slice(0,300))&&!/insecticida|acaricida/i.test(c.slice(0,120)); }
+function esAlcal(p){ return /POLISULFURO|CALDO BORDEL|CUPROC[AÁ]LCIC|HIDR[OÓ]XIDO C[AÁ]LCIC/i.test(p.f); }
+function nPrim(npk){ var m=/^\s*(\d+(?:[.,]\d+)?)/.exec(String(npk||"")); return m?numES(m[1]):null; }
+// motivo por el que el item a no puede ir en la misma cuba que b (o null)
+function choque(a,b){
+  if(a.tipo==="agua"||b.tipo==="agua") return null;
+  var pa=a.tipo==="fito"&&PBR[a.r], pb=b.tipo==="fito"&&PBR[b.r]; if(!pa) return null;
+  var r=reglas(pa), nb=b.nombre||"";
+  if(r.solo&&!(r.salvo&&nt(nb).indexOf(r.salvo)>=0)) return {g:"err",t:"la ficha de "+pa.n+" dice: «el preparado no se usará en combinación con otros productos»."};
+  if(pb){
+    if(r.diasAceite&&esAceite(pb)) return {g:"err",t:"la ficha de "+pa.n+" dice: no aplicar aceites minerales "+r.diasAceite+" días antes ni después del azufre.",dias:r.diasAceite};
+    if(r.noAceite&&esAceite(pb)) return {g:"err",t:"la ficha de "+pa.n+" dice: no mezclar con aceites, y "+pb.n+" es un aceite."};
+    if(r.noAlcal&&esAlcal(pb)) return {g:"err",t:"la ficha de "+pa.n+" dice: no mezclar con productos de reacción alcalina ("+pb.n+")."};
+    if(r.noFung&&esFung(pb)) return {g:"err",t:"la ficha de "+pa.n+" dice: no mezclar con fungicidas, y "+pb.n+" es fungicida."};
+    if(r.g4&&G4.test(pa.f)&&G4.test(pb.f)) return {g:"err",t:"la ficha de "+pa.n+" dice: no mezclar dos insecticidas del Grupo 4 (neonicotinoides) en la cuba."};
+    var ma=nt(pb.ma||pb.f); for(var i=0;i<r.nombres.length;i++) if(ma.indexOf(r.nombres[i])>=0) return {g:"err",t:"la ficha de "+pa.n+" dice que no se debe mezclar con "+r.nombres[i]+" ("+pb.n+")."};
+    if(r.esporas) return {g:"warn",t:pa.n+" es un producto biológico y la ficha pide no mezclarlo con productos no recomendados (puede matar las esporas). Confirme con el técnico que "+pb.n+" es compatible."};
+  } else {
+    if(r.noFoliar) return {g:"err",t:"la ficha de "+pa.n+" dice: no aplicar en mezcla con correctores de pH, mojantes ni abonos foliares ("+nb+")."};
+    if(r.noFertN&&b.tipo==="fert"){ var n=nPrim(b.npk); if(n==null||n>0) return {g:n==null?"warn":"err",t:"la ficha de "+pa.n+" dice: no mezclar con fertilizantes que contengan nitrógeno"+(n==null?". Indique la riqueza N-P-K de "+nb+" para comprobarlo.":" ("+nb+" lleva "+fmt(n,1)+" % de N).")}; }
+  }
+  return null;
+}
+// caldo autorizado (L/ha) de un fitosanitario para las especies tratadas
+function rangoItem(x,t){
+  var p=x.tipo==="fito"&&PBR[x.r]; if(!p||!p.cit) return null;
+  var esps={}, R=null; fincasDe(t.fincas).forEach(function(f){ esps[espF(f)||"Cítricos"]=1; });
+  Object.keys(esps).forEach(function(e){ var us=usosDe(p,e), z=us.filter(function(q){return q.i===x.uso;})[0]||us[0], cr=z&&caldoRango(z.u[5]); if(!cr) return; var lo=cr.unico?0:cr.min; R=R?{min:Math.max(R.min,lo),max:Math.min(R.max,cr.max)}:{min:lo,max:cr.max}; });
+  return R;
+}
+function cruza(R,r){ return R? {min:Math.max(R.min,r.min),max:Math.min(R.max,r.max)} : {min:r.min,max:r.max}; }
+function mezcla(t){
+  var it=t.prods.map(function(x,i){return {x:x,i:i};}).filter(function(o){return o.x.tipo!=="agua";}), conf=[], checks=[], adj={};
+  it.forEach(function(o){ adj[o.i]={}; });
+  for(var a=0;a<it.length;a++) for(var b=a+1;b<it.length;b++){
+    var A=it[a].x, B=it[b].x, c=choque(A,B)||choque(B,A);
+    if(!c){ var ra=rangoItem(A,t), rb=rangoItem(B,t); if(ra&&rb&&Math.max(ra.min,rb.min)>Math.min(ra.max,rb.max)) c={g:"err",caldo:true,t:"no hay un volumen de caldo que valga para los dos: "+A.nombre+" admite "+(ra.min?fmt(ra.min,0)+"–":"hasta ")+fmt(ra.max,0)+" L/ha y "+B.nombre+" "+(rb.min?fmt(rb.min,0)+"–":"hasta ")+fmt(rb.max,0)+" L/ha."}; }
+    var pA=A.tipo==="fito"&&PBR[A.r], pB=B.tipo==="fito"&&PBR[B.r];
+    if(c&&pA&&pB){ var d1=reglas(pA).diasAceite&&esAceite(pB)?reglas(pA).diasAceite:0, d2=reglas(pB).diasAceite&&esAceite(pA)?reglas(pB).diasAceite:0;
+      if((d1||d2)&&!c.dias) c=Object.assign({},c,{dias:Math.max(d1,d2),t:c.t+" Además, entre azufre y aceite deben pasar al menos "+Math.max(d1,d2)+" días."}); }
+    if(c){ conf.push({a:it[a].i,b:it[b].i,c:c}); if(c.g==="err"){ adj[it[a].i][it[b].i]=1; adj[it[b].i][it[a].i]=1; } }
+  }
+  conf.forEach(function(k){ var A=t.prods[k.a].nombre, B=t.prods[k.b].nombre;
+    checks.push({n:k.c.g,mezcla:true,h:k.c.caldo?"¡NO CUMPLE EL CALDO DE CULTIVO: NO PUEDEN IR JUNTOS!":k.c.g==="err"?"¡INCOMPATIBLES: NO SE PUEDEN MEZCLAR EN LA MISMA CUBA!":"MEZCLA A CONFIRMAR",t:A+" + "+B+": "+k.c.t,sol:k.c.g==="err"?"SOLUCIÓN: aplicarlos en tratamientos separados. Abajo tiene calculado cada tratamiento.":""}); });
+  var R=null; it.forEach(function(o){ var r=rangoItem(o.x,t); if(r) R=cruza(R,r); });
+  // azufre y aceite: separación mínima con otros tratamientos de las mismas fincas
+  t.prods.forEach(function(x){ var p=x.tipo==="fito"&&PBR[x.r]; if(!p||!t.fecha) return; var r=reglas(p);
+    S.trat.forEach(function(o){ if(o.id===t.id||!o.fecha) return; if(!o.fincas.some(function(id){return t.fincas.indexOf(id)>=0;})) return;
+      var dd=Math.round(Math.abs((new Date(t.fecha)-new Date(o.fecha))/864e5));
+      o.prods.forEach(function(y){ var q=y.tipo==="fito"&&PBR[y.r]; if(!q) return; var dias=(r.diasAceite&&esAceite(q))? r.diasAceite : (reglas(q).diasAceite&&esAceite(p))? reglas(q).diasAceite : 0;
+        if(dias&&dd<dias){ var ok=iso(addDays(new Date(o.fecha+"T00:00:00"),dias)), desp=t.fecha>=o.fecha;
+          checks.push({n:"err",h:"¡NO CUMPLE LA SEPARACIÓN ENTRE AZUFRE Y ACEITE!",t:p.n+" y "+q.n+" (aplicado el "+fdate(o.fecha)+" en estas fincas): solo hay "+dd+" días entre los dos.",sol:"SEPARACIÓN MÍNIMA: "+dias+" DÍAS."+(desp?" No aplicar antes del "+fdate(ok)+".":""),fix:desp?{k:"fecha",v:ok,txt:"Cambiar la fecha al "+fdate(ok)}:null}); } }); }); });
+  return {conf:conf,checks:checks,adj:adj,R:R,items:it};
+}
+// reparte los productos en el menor nº de tratamientos sin incompatibilidades ni choque de caldo, y recalcula cada uno
+function planDivision(t,mz){
+  var ids=mz.items.map(function(o){return o.i;}); if(!mz.conf.some(function(k){return k.c.g==="err";})) return null;
+  ids.sort(function(a,b){ return (Object.keys(mz.adj[b]).length-Object.keys(mz.adj[a]).length)||(a-b); });
+  var G=[]; ids.forEach(function(i){ var g=G.filter(function(g){ return g.every(function(j){ return !mz.adj[i][j]; }); })[0]; if(g) g.push(i); else G.push([i]); });
+  if(G.length<2) return null;
+  G.forEach(function(g){ g.sort(function(a,b){return a-b;}); }); G.sort(function(a,b){return a[0]-b[0];});
+  var ha=fincasDe(t.fincas).reduce(function(a,f){return a+haF(f);},0), cal0=numES(t.caldo)||CFG.caldo, dias=0;
+  mz.conf.forEach(function(k){ if(k.c.dias) dias=Math.max(dias,k.c.dias); });
+  return G.map(function(g,n){
+    var R=null; g.forEach(function(i){ var r=rangoItem(t.prods[i],t); if(r) R=cruza(R,r); });
+    var cal=R? Math.min(Math.max(cal0,R.min),R.max) : cal0;
+    var prods=g.map(function(i){ var x=JSON.parse(JSON.stringify(t.prods[i])), p=x.tipo==="fito"&&PBR[x.r];
+      if(p&&p.u&&p.u[x.uso]){ var rc=recomendada(p,x.uso,cal,true); if(rc){ x.cant=String(rc.cant).replace(".",","); x.unid=rc.u; x.rec=rc.txt; } }
+      return x; });
+    return {caldo:cal,R:R,prods:prods,fecha:t.fecha&&n>0&&dias? iso(addDays(new Date(t.fecha+"T00:00:00"),dias*n)) : t.fecha,litros:cal*ha,ha:ha};
+  });
+}
 
 /* ---------- Inventario ---------- */
 function inventario(){
@@ -887,7 +1137,7 @@ VIEWS.socio=function(){
   }
   var s=S.socio, ha=S.fincas.reduce(function(a,f){return a+haF(f);},0), F=faltasSocio();
   h+='<p class="s">Se rellenan una vez por campaña. Lo marcado con * es obligatorio en el cuaderno oficial.</p>';
-  h+='<div class="card"><dl class="dl"><dt>Titular</dt><dd><b>'+esc(s.n)+'</b></dd><dt>DNI/CIF</dt><dd>'+esc(S.dni)+'</dd><dt>Nº socio</dt><dd>'+esc(s.ns)+'</dd><dt>Fincas</dt><dd>'+S.fincas.length+' recintos · '+fmt(ha,2)+' ha</dd></dl><div class="row" style="margin-top:10px"><button class="btn ghost sm" id="bOtro">Cambiar de socio</button></div></div>';
+  h+='<div class="card"><dl class="dl"><dt>Titular</dt><dd><b>'+esc(s.n)+'</b></dd><dt>DNI/CIF</dt><dd>'+esc(S.dni)+'</dd><dt>Nº socio</dt><dd>'+esc(s.ns)+'</dd><dt>Fincas</dt><dd>'+S.fincas.length+' recintos · '+fmt(ha,2)+' ha</dd></dl><div class="row" style="margin-top:10px"><button class="btn ghost sm" id="bOtro">Cambiar de socio</button></div></div>'+cueHTML();
   h+='<div class="sec"><h3>1.1 Datos generales</h3><div class="card"><div class="form">'+
     campo("Teléfono","s.tel",s.tel)+campo("Correo","s.mail",s.mail)+'<div class="full">'+campo("Domicilio *","s.dom",s.dom)+'</div>'+
     campo("Código SIEX / REA de la explotación","t.siex",S.tit.siex)+campo("Nº REGEPA (si es distinto)","t.regepa",S.tit.regepa)+campo("Campaña","t.campana",S.tit.campana)+'</div></div></div>';
@@ -1223,20 +1473,52 @@ VIEWS.trat=function(){
   pintarProds();
 };
 function pintarProds(){
-  var hh="";
+  var hh="", todos=[]; FIXES=[];
   T.prods.forEach(function(x,i){
-    if(x.tipo==="fito"){ var p=PBR[x.r], ch=comprobar(T,x), nv=nivel(ch);
-      hh+='<div class="prod"><div class="hd"><div class="grow"><div class="t1" style="font-weight:700">'+esc(x.nombre)+' <span class="tag '+(nv==="err"?"t-err":nv==="warn"?"t-warn":"t-ok")+'">'+(nv==="err"?"No conforme":nv==="warn"?"Revisar":"Conforme")+'</span></div><div class="mini">Nº '+esc(x.r)+' · '+esc(x.plaga||"")+'</div></div><button class="btn ghost sm" data-quita="'+i+'">Quitar</button></div><div class="form" style="margin-top:8px"><label class="f">Cantidad aplicada<span class="unit"><input data-pc="'+i+'" inputmode="decimal" value="'+esc(x.cant)+'"><select data-pu="'+i+'"><option'+(x.unid==="kg"?" selected":"")+'>kg</option><option'+(x.unid==="L"?" selected":"")+'>L</option></select></span></label><div class="mini" style="align-self:end">'+(x.rec?'Recomendado: <b>'+esc(x.rec)+'</b>':'')+'</div></div>'+necesita(x)+chkHTML(ch)+'</div>'; }
-    else hh+='<div class="prod"><div class="hd"><div class="grow"><span class="tag t-mut">'+({fert:"Fertilizante",agua:"Agua de riego",otro:"Otro"})[x.tipo]+'</span></div><button class="btn ghost sm" data-quita="'+i+'">Quitar</button></div><div class="form" style="margin-top:8px"><label class="f full">Producto<input data-pn="'+i+'" value="'+esc(x.nombre)+'"></label><label class="f">Cantidad<span class="unit"><input data-pc="'+i+'" inputmode="decimal" value="'+esc(x.cant)+'"><select data-pu="'+i+'">'+["kg","L","m3","t"].map(function(u){return '<option'+(x.unid===u?" selected":"")+'>'+u+'</option>';}).join("")+'</select></span></label>'+(x.tipo==="fert"?'<label class="f">Riqueza N-P-K<input data-pk="'+i+'" value="'+esc(x.npk||"")+'" placeholder="Ej. 15-5-30"></label>':'')+'</div></div>';
+    if(x.tipo==="fito"){ var p=PBR[x.r], ch=comprobar(T,x), nv=nivel(ch); todos=todos.concat(ch.filter(function(c){return c.n==="err";}).map(function(c){ return Object.assign({prod:x.nombre},c); }));
+      hh+='<div class="prod s-'+nv+'"><div class="hd"><div class="grow"><div class="pn">'+esc(x.nombre)+'</div><div class="mini">Nº '+esc(x.r)+(x.plaga?' · '+esc(x.plaga):'')+'</div></div><span class="tag '+(nv==="err"?"t-err":nv==="warn"?"t-warn":"t-ok")+'">'+(nv==="err"?"NO CUMPLE":nv==="warn"?"Revisar":"Cumple")+'</span><button class="btn ghost sm" data-quita="'+i+'" aria-label="Quitar '+esc(x.nombre)+'">Quitar</button></div><div class="form" style="margin-top:10px"><label class="f">Cantidad aplicada (total)<span class="unit"><input data-pc="'+i+'" inputmode="decimal" value="'+esc(x.cant)+'"><select data-pu="'+i+'"><option'+(x.unid==="kg"?" selected":"")+'>kg</option><option'+(x.unid==="L"?" selected":"")+'>L</option></select></span></label><div class="mini" style="align-self:end">'+(x.rec?'Recomendado: <b>'+esc(x.rec)+'</b>':'')+'</div></div>'+necesita(x)+chkHTML(ch.filter(function(c){return !/^([^:]+: )?condicionamiento:/.test(c.t);}))+(function(){ var cc=ch.filter(function(c){return /^([^:]+: )?condicionamiento:/.test(c.t);}); return cc.length?'<details class="cond"><summary>Condicionamientos de la etiqueta</summary>'+cc.map(function(c){return '<p>'+esc(c.t.replace(/condicionamiento: /,""))+'</p>';}).join("")+'</details>':''; })()+'</div>'; }
+    else hh+='<div class="prod"><div class="hd"><div class="grow"><span class="tag t-mut">'+({fert:"Fertilizante",agua:"Agua de riego",otro:"Otro"})[x.tipo]+'</span></div><button class="btn ghost sm" data-quita="'+i+'">Quitar</button></div><div class="form" style="margin-top:10px"><label class="f full">Producto<input data-pn="'+i+'" value="'+esc(x.nombre)+'"></label><label class="f">Cantidad<span class="unit"><input data-pc="'+i+'" inputmode="decimal" value="'+esc(x.cant)+'"><select data-pu="'+i+'">'+["kg","L","m3","t"].map(function(u){return '<option'+(x.unid===u?" selected":"")+'>'+u+'</option>';}).join("")+'</select></span></label>'+(x.tipo==="fert"?'<label class="f">Riqueza N-P-K<input data-pk="'+i+'" value="'+esc(x.npk||"")+'" placeholder="Ej. 15-5-30"></label>':'')+'</div></div>';
   });
   if(!T.prods.length) hh='<p class="hint">Busque y añada los productos aplicados en estas fincas.</p>';
-  $("#tProds").innerHTML=hh;
+  // panel de cumplimiento del tratamiento completo (dosis, caldo, mezcla)
+  var mz=mezcla(T), plan=planDivision(T,mz), errM=mz.checks.filter(function(c){return c.n==="err";}), warnM=mz.checks.filter(function(c){return c.n!=="err";});
+  var nErr=todos.length+errM.length, fito=T.prods.some(function(x){return x.tipo==="fito";}), pan="";
+  if(nErr){
+    pan='<div class="cump bad" role="alert"><div class="cump-h"><span class="cump-ic" aria-hidden="true">!</span><div><div class="cump-t">NO CUMPLE</div><div class="cump-st">'+nErr+' incumplimiento'+(nErr>1?"s":"")+' en este tratamiento. Corríjalos antes de aplicar.</div></div></div>';
+    pan+=errM.concat(todos).map(function(c){ return '<div class="nc-it">'+(c.prod?'<div class="nc-p">'+esc(c.prod)+'</div>':'')+chkHTML([c])+'</div>'; }).join("");
+    if(plan){ pan+='<div class="split"><div class="split-h">SOLUCIÓN: HACER '+plan.length+' TRATAMIENTOS SEPARADOS</div><p class="split-s">Cálculo para '+fmt(plan[0].ha,2)+' ha con la dosis recomendada de cada producto y un caldo que cumple su etiqueta.</p><div class="split-g">'+
+      plan.map(function(g,n){ return '<div class="split-c"><div class="split-n">Tratamiento '+(n+1)+(g.fecha?' · '+fdate(g.fecha):'')+'</div><div class="split-k"><div><span>Caldo</span><b>'+fmt(g.caldo,0)+' L/ha</b></div><div><span>Caldo total</span><b>'+fmt(g.litros,0)+' L</b></div></div><ul>'+g.prods.map(function(x){ return '<li><b>'+esc(x.nombre)+'</b><span>'+(x.cant?fmt(numES(x.cant),2)+' '+esc(x.unid):'cantidad a indicar')+(x.rec?' · '+esc(x.rec.replace(/^[^(]*\(/,"(")):'')+'</span></li>'; }).join("")+'</ul></div>'; }).join("")+
+      '</div>'+(plan.some(function(g,n){return n&&g.fecha!==T.fecha;})?'<p class="split-s"><b>Fechas separadas por la separación mínima que exige la ficha.</b></p>':'')+'<button type="button" class="btn danger" id="bDiv">Dividir en '+plan.length+' tratamientos</button></div>'; }
+    pan+='</div>';
+  } else if(fito&&T.prods.every(function(x){return numES(x.cant)>0;})) pan='<div class="cump good"><div class="cump-h"><span class="cump-ic" aria-hidden="true">✓</span><div><div class="cump-t">CUMPLE</div><div class="cump-st">Dosis, caldo'+(mz.items.length>1?', mezcla':'')+' y plazos dentro de lo autorizado'+(mz.R&&mz.items.length>1?'. Caldo válido para todos los productos: '+(mz.R.min?fmt(mz.R.min,0)+'–':'hasta ')+fmt(mz.R.max,0)+' L/ha':'')+'.</div></div></div></div>';
+  if(warnM.length) pan+=chkHTML(warnM);
+  $("#tProds").innerHTML=pan+hh;
   $$("[data-quita]").forEach(function(b){ b.onclick=function(){ T.prods.splice(+b.getAttribute("data-quita"),1); pintarProds(); }; });
-  var bind=function(attr,key){ $$("["+attr+"]").forEach(function(el){ el.addEventListener(el.tagName==="SELECT"?"change":"input",function(){ T.prods[+el.getAttribute(attr)][key]=el.value; if(el.tagName==="SELECT"||attr==="data-pc") refrescarChecks(); }); }); };
+  $$("[data-fix]").forEach(function(b){ b.onclick=function(){ aplicarFix(FIXES[+b.getAttribute("data-fix")]); }; });
+  if($("#bDiv")) $("#bDiv").onclick=function(){ dividir(plan); };
+  var bind=function(attr,key){ $$("["+attr+"]").forEach(function(el){ el.addEventListener(el.tagName==="SELECT"?"change":"input",function(){ T.prods[+el.getAttribute(attr)][key]=el.value; if(el.tagName==="SELECT"||attr==="data-pc"||attr==="data-pk") refrescarChecks(); }); }); };
   bind("data-pc","cant"); bind("data-pu","unid"); bind("data-pn","nombre"); bind("data-pb","compra"); bind("data-pk","npk");
   var ok=T.fecha&&T.prods.length&&T.prods.every(function(x){return numES(x.cant)>0&&(x.tipo!=="otro"||x.nombre);});
-  barra('<span class="grow">'+T.prods.length+' producto(s)</span><button class="btn acc" id="bGuar"'+(ok?"":" disabled")+'>Guardar tratamiento</button>');
-  $("#bGuar").onclick=guardarTrat;
+  barra('<span class="grow">'+(nErr?'<a href="#" class="bar-err" id="aNC">NO CUMPLE · '+nErr+' incumplimiento'+(nErr>1?"s":"")+' · ver</a>':T.prods.length+' producto(s)')+'</span><button class="btn '+(nErr?"danger":"acc")+'" id="bGuar"'+(ok?"":" disabled")+'>'+(nErr?"Guardar con incumplimientos":"Guardar tratamiento")+'</button>');
+  if($("#aNC")) $("#aNC").onclick=function(e){ e.preventDefault(); var c=document.querySelector(".cump"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); };
+  $("#bGuar").onclick=function(){ if(nErr&&!this.dataset.ok){ this.dataset.ok=1; this.textContent="Pulse otra vez para guardar sin corregir"; var b=this; setTimeout(function(){ if(b.isConnected){ delete b.dataset.ok; b.textContent="Guardar con incumplimientos"; } },5000); return; } guardarTrat(); };
+}
+function aplicarFix(f){
+  if(!f) return;
+  if(f.k==="cant"){ var x=T.prods.filter(function(z){return z.id===f.id;})[0]; if(x) x.cant=String(f.v).replace(".",","); }
+  if(f.k==="fecha"){ T.fecha=f.v; if($("#tFecha")) $("#tFecha").value=f.v; }
+  if(f.k==="caldo"){ T.caldo=String(f.v); if($("#tCaldo")) $("#tCaldo").value=f.v;
+    // con dosis en % o por hectolitro, la cantidad depende del caldo: se recalcula
+    T.prods.forEach(function(x){ var p=x.tipo==="fito"&&PBR[x.r]; if(!p||!p.u||!p.u[x.uso]) return; var d=parseDosis(p.u[x.uso][2]); if(d&&(d.unit==="%"||/\/hl$/.test(d.unit))){ var rc=recomendada(p,x.uso); if(rc){ x.cant=String(rc.cant).replace(".",","); x.unid=rc.u; x.rec=rc.txt; } } }); }
+  pintarProds(); toast("Corregido");
+}
+function dividir(plan){
+  if(!plan) return;
+  var agua=T.prods.filter(function(x){return x.tipo==="agua";}), base=JSON.parse(JSON.stringify(T));
+  T.prods=plan[0].prods.concat(agua); T.caldo=String(plan[0].caldo); T.fecha=plan[0].fecha;
+  plan.slice(1).forEach(function(g){ var o=JSON.parse(JSON.stringify(base)); o.id=uid(); o.prods=g.prods.map(function(x){ x.id=uid(); return x; }); o.caldo=String(g.caldo); o.fecha=g.fecha; S.trat.push(o); });
+  S.trat.sort(function(a,b){ return a.fecha<b.fecha?-1:1; }); guardar();
+  VIEWS.trat(); window.scrollTo(0,0); toast((plan.length-1)+" tratamiento(s) más guardado(s) en el cuaderno. Revise y guarde este.");
 }
 var _rt=null; function refrescarChecks(){ clearTimeout(_rt); _rt=setTimeout(function(){ var a=document.activeElement, id=a&&a.getAttribute&&(a.getAttribute("data-pc")||a.getAttribute("data-pb")), at=a&&a.getAttribute&&(a.hasAttribute("data-pc")?"data-pc":"data-pb"), pos=a&&a.selectionStart; pintarProds(); if(id!=null){ var el=document.querySelector("["+at+'="'+id+'"]'); if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} } } },350); }
 function necesita(x){
@@ -1250,13 +1532,13 @@ function necesita(x){
 }
 // Dosis recomendada: punto medio del rango de etiqueta para las ha del tratamiento, sin pasar la máxima del condicionamiento
 // y sin superar lo disponible (si no llega, se propone lo disponible y se avisa)
-function recomendada(p,usoIdx){
+function recomendada(p,usoIdx,cal,sinInv){
   if(!p||!p.u||!p.u[usoIdx]) return null;
   var u=p.u[usoIdx], d=parseDosis(u[2]); if(!d) return null;
   var fs=fincasDe(T.fincas), ha=fs.reduce(function(a,f){return a+haF(f);},0); if(!(ha>0)) return null;
-  var caldo=numES(T.caldo)||(caldoRango(u[5])||{max:1000}).max, ph=porHa(d,caldo,p); if(!ph) return null;
+  var caldo=(cal!=null?cal:numES(T.caldo))||(caldoRango(u[5])||{max:1000}).max, ph=porHa(d,caldo,p); if(!ph) return null;
   var porha=(ph.min+ph.max)/2, mh=maxHaCondic(u[6]); if(mh&&porha>mh.v) porha=mh.v;
-  var total=porha*ha, inv=inventario()["r:"+p.r], disp=inv? inv.comprado-inv.aplicado : null, aviso="";
+  var total=porha*ha, inv=sinInv?null:inventario()["r:"+p.r], disp=inv? inv.comprado-inv.aplicado : null, aviso="";
   if(disp!=null&&disp<total){ if(disp>=ph.min*ha){ total=disp; } else { aviso="Solo quedan "+fmt(Math.max(disp,0),2)+" "+ph.u+": no llega a la dosis mínima para "+fmt(ha,2)+" ha"; total=Math.max(disp,0); } }
   var dec=total>=10?1:total>=1?2:3, k=Math.pow(10,dec), r=Math.round(total*k)/k, lo=ph.min*ha, hi=ph.max*ha;
   if(!aviso&&hi-lo>2/k){ if(r<lo) r=Math.ceil(lo*k)/k; if(r>hi) r=Math.floor(hi*k)/k; }
@@ -1311,15 +1593,17 @@ VIEWS.cuaderno=function(){
   if(!S.trat.length) h+='<p class="hint">Aún no hay tratamientos. Elija fincas y añada el primero.</p>';
   S.trat.slice().reverse().forEach(function(t){
     var fs=fincasDe(t.fincas), ha=fs.reduce(function(a,f){return a+haF(f);},0), chs=[];
-    t.prods.forEach(function(x){ chs=chs.concat(comprobar(t,x)); });
+    t.prods.forEach(function(x){ chs=chs.concat(comprobar(t,x).map(function(c){ return c.h? Object.assign({},c,{t:x.nombre+": "+c.t,fix:null}) : c; })); });
+    chs=chs.concat(mezcla(t).checks.map(function(c){ return Object.assign({},c,{fix:null}); }));
     var nv=nivel(chs), ap=S.apl[+t.apl];
-    h+='<div class="card"><div class="hd row"><div style="flex:1"><div style="font-weight:700;font-size:17px">'+fdate(t.fecha)+' · '+fs.length+' fincas · '+fmt(ha,2)+' ha</div><div class="mini">'+esc(fs.slice(0,6).map(function(f){return f.nf;}).join(", "))+(fs.length>6?"…":"")+(ap?' · '+esc(ap.nombre):'')+'</div></div><span class="tag '+(nv==="err"?"t-err":nv==="warn"?"t-warn":"t-ok")+'">'+(nv==="err"?"No conforme":nv==="warn"?"Revisar":"Conforme")+'</span></div><div class="list">'+
+    h+='<div class="card"><div class="hd row"><div style="flex:1"><div style="font-weight:700;font-size:17px">'+fdate(t.fecha)+' · '+fs.length+' fincas · '+fmt(ha,2)+' ha</div><div class="mini">'+esc(fs.slice(0,6).map(function(f){return f.nf;}).join(", "))+(fs.length>6?"…":"")+(ap?' · '+esc(ap.nombre):'')+'</div></div><span class="tag '+(nv==="err"?"t-err":nv==="warn"?"t-warn":"t-ok")+'">'+(nv==="err"?"NO CUMPLE":nv==="warn"?"Revisar":"Cumple")+'</span></div><div class="list">'+
       t.prods.map(function(x){ return '<div class="it"><div class="grow"><div class="t1">'+esc(x.nombre)+'</div><div class="t2">'+(x.tipo==="fito"?"Nº "+esc(x.r)+" · "+esc(x.plaga||""):({fert:"Fertilizante",agua:"Agua de riego",otro:"Otro"})[x.tipo])+'</div></div><b>'+fmt(numES(x.cant),2)+' '+esc(x.unid)+'</b></div>'; }).join("")+
-      '</div>'+(nv!=="ok"?'<details><summary class="mini" style="cursor:pointer;margin-top:6px">Ver avisos</summary>'+chkHTML(chs.filter(function(c){return c.n!=="ok"&&c.n!=="info";}))+'</details>':'')+'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-ed="'+t.id+'">Editar</button><button class="btn ghost sm" data-rep="'+t.id+'">Repetir en otra fecha</button><span style="flex:1"></span><button class="btn ghost sm" data-bor="'+t.id+'">Borrar</button></div></div>';
+      '</div>'+(nv==="err"?chkHTML(chs.filter(function(c){return c.n==="err";})):'')+(nv==="warn"?'<details><summary class="mini" style="cursor:pointer;margin-top:6px">Ver avisos</summary>'+chkHTML(chs.filter(function(c){return c.n==="warn";}))+'</details>':'')+'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-ed="'+t.id+'">Editar</button><button class="btn ghost sm" data-rep="'+t.id+'">Repetir en otra fecha</button><span style="flex:1"></span><button class="btn ghost sm" data-bor="'+t.id+'">Borrar</button></div></div>';
   });
   var inv=inventario(), ks=Object.keys(inv).filter(function(k){return inv[k].comprado>0;});
   if(ks.length) h+='<div class="sec"><h3>Inventario del socio</h3><div class="card list">'+ks.map(function(k){ var x=inv[k], q=x.comprado-x.aplicado; return '<div class="it"><div class="grow"><div class="t1">'+esc(x.nombre)+'</div><div class="t2">Comprado '+fmt(x.comprado,2)+' · aplicado '+fmt(x.aplicado,2)+'</div></div><b style="color:'+(q<0?"#B3261E":"inherit")+'">'+fmt(q,2)+' '+esc(x.unid)+'</b></div>'; }).join("")+'</div></div>';
   var PE=pendientes();
+  h+='<div class="sec"><h3>Obligación del CUE</h3>'+cueHTML()+'</div>';
   h+='<div class="sec"><h3>Descargar el cuaderno</h3><div class="card">'+(PE.length?'<div class="alert a-warn" style="margin-top:0"><b>'+PE.length+' dato(s) obligatorio(s) sin rellenar</b>Saldrán en amarillo como PENDIENTE en el Word y en el PDF: '+esc(PE.slice(0,8).join("; "))+(PE.length>8?"…":"")+'</div>':'<div class="alert a-ok" style="margin-top:0"><b>Datos obligatorios completos</b></div>')+
     '<div class="row"><button class="btn acc" id="bWord">Cuaderno oficial (Word)</button><button class="btn" id="bPdf">Copia en PDF</button><button class="btn ghost" id="bCsv">Tratamientos en Excel</button></div></div></div>';
   h+='<div class="sec"><h3>Copia de seguridad</h3><div class="card"><p class="mini" style="margin-top:0">Los datos se guardan en este móvil u ordenador. La copia de seguridad es un archivo con todo lo que ha rellenado: sirve para pasarlo a otro dispositivo o enviárselo al técnico, que lo abre aquí con «Abrir copia».</p><div class="row"><button class="btn ghost sm" id="bJson">Guardar copia de seguridad</button><label class="btn ghost sm" style="display:inline-block">Abrir copia<input type="file" id="fJson" accept=".json" style="display:none"></label></div></div></div>';
