@@ -442,6 +442,38 @@ header.top .sa-tit p{margin:3px 0 0;font-size:12.5px;color:var(--sa-muted);white
 #bInst.sa-inst:hover,#instBtn.sa-inst:hover{background:var(--sa-orange-2)}
 @media (max-width:640px){.stepsbar{padding:0 12px;margin-top:12px}}
 
+
+/* v4 · pendientes, guardar y filtro cítricos */
+.stepsbar{display:flex;gap:10px;align-items:stretch}
+.stepsbar .steps{flex:1;min-width:0}
+#bSave{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:92px;padding:6px 12px;border:1px solid #c5cec9;border-radius:8px;background:#fff;color:var(--green,#1f5a43);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(16,32,24,.05);transition:background .15s ease,border-color .15s ease}
+#bSave svg{width:18px;height:18px}
+#bSave .st{font-size:11px;font-weight:600;color:#5b655f;min-height:13px}
+#bSave:hover{background:#edf5f0;border-color:#a9b9b0}
+#bSave.hecho{background:#1f5a43;color:#fff;border-color:#1f5a43}#bSave.hecho .st{color:#d7e8de}
+#bSave[hidden]{display:none}
+.step{position:relative}
+.step .cnt{position:absolute;top:5px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#b3261e;color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.pend{background:#fff;border:2px solid #d9681a;border-radius:10px;margin:0 0 16px;overflow:hidden;box-shadow:0 1px 2px rgba(16,32,24,.05),0 2px 8px rgba(16,32,24,.04)}
+.pend-h{display:flex;gap:12px;align-items:center;padding:12px 16px;background:#fff6ee}
+.pend-h b{display:block;font-size:16px;color:#a24a0e}
+.pend-h span{display:block;font-size:13px;color:#5b655f}
+.pend .pend-ic,.pend-h .pend-ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#d9681a;color:#fff!important;font-weight:900;font-size:17px!important;line-height:1}
+.pend ul{list-style:none;margin:0;padding:4px 16px 10px}
+.pend li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #eef1ef;font-size:14.5px}
+.pend li span{flex:1;min-width:0}
+.pend li.grave span{color:#b3261e;font-weight:700}
+.pend li .btn{flex:none}
+.pend.ok{display:flex;gap:12px;align-items:center;padding:12px 16px;border-color:#bcd9c8;background:#edf5f0}
+.pend.ok .pend-ic{background:#1f5a43}
+.pend.ok b{display:block;color:#1f5a43}.pend.ok span{font-size:13px;color:#2d4a3c}
+.resalta{animation:resalta 2.4s ease-out 1;border-radius:6px}
+@keyframes resalta{0%,40%{box-shadow:0 0 0 4px rgba(217,104,26,.55);background:#fff6ee}100%{box-shadow:0 0 0 0 rgba(217,104,26,0)}}
+@media (prefers-reduced-motion:reduce){.resalta{animation:none;outline:3px solid #d9681a}}
+a.bar-pend{color:#a24a0e;font-weight:800;text-decoration:none}a.bar-pend:hover{text-decoration:underline}
+.chkcit{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:#1f5a43!important;background:#edf5f0;border:1px solid #bcd9c8;border-radius:6px;padding:6px 10px;cursor:pointer}
+.chkcit input{width:17px;height:17px;accent-color:#1f5a43}
+@media (max-width:640px){ #bSave{min-width:0;padding:4px 8px} #bSave .tx{display:none} #bSave .st{display:none} .step .cnt{top:2px;right:2px} .pend li{flex-wrap:wrap} .pend li .btn{margin-left:auto} }
 </style>
 </head>
 <body>
@@ -459,7 +491,7 @@ header.top .sa-tit p{margin:3px 0 0;font-size:12.5px;color:var(--sa-muted);white
     </div>
   </div>
 </header>
-<div class="stepsbar"><div class="steps" id="steps"></div></div>
+<div class="stepsbar"><div class="steps" id="steps"></div><button type="button" id="bSave" hidden title="Guardar los cambios en este dispositivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="tx">Guardar</span><span class="st"></span></button></div>
 <main id="view"></main>
 <div class="bar" id="bar" style="display:none"><div class="in" id="barIn"></div></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
@@ -1205,14 +1237,65 @@ function faltasSocio(){
   S.eq.forEach(function(e,i){ if(!e.desc||!e.roma||!e.finsp) f.push("equipo "+(i+1)+": descripción, nº ROMA y fecha de última inspección"); });
   return f;
 }
+/* ---------- Pendientes de completar: cada uno con su destino (paso y campo) ---------- */
+function tareas(soloSocio){
+  var L=[], add=function(txt,paso,foco,extra){ L.push(Object.assign({txt:txt,paso:paso,foco:foco},extra||{})); };
+  if(!S||!S.dni) return L;
+  if(!S.socio.dom) add("Domicilio del titular","socio",'[data-k="s.dom"]');
+  if(!S.tit.siex&&!S.tit.regepa) add("Código SIEX o REGEPA de la explotación","socio",'[data-k="t.siex"]');
+  if(!S.apl.length) add("Persona que aplica los tratamientos (aplicador)","socio",null,{nuevo:"apl"});
+  S.apl.forEach(function(a,i){ var k=!a.nombre?"nombre":!a.dni?"dni":!a.ropo?"ropo":!a.carne?"carne":null; if(k) add("Aplicador "+(i+1)+(a.nombre?" ("+a.nombre+")":"")+": falta "+({nombre:"el nombre",dni:"el DNI",ropo:"el nº ROPO",carne:"el tipo de carné"})[k],"socio",'[data-k="a.'+i+'.'+k+'"]'); });
+  if(!S.eq.length) add("Equipo de aplicación (atomizador, cuba…)","socio",null,{nuevo:"eq"});
+  S.eq.forEach(function(e,i){ var k=!e.desc?"desc":!e.roma?"roma":!e.finsp?"finsp":null; if(k) add("Equipo "+(i+1)+(e.desc?" ("+e.desc+")":"")+": falta "+({desc:"la descripción",roma:"el nº ROMA",finsp:"la fecha de la última inspección"})[k],"socio",'[data-k="e.'+i+'.'+k+'"]'); });
+  if(!S.ase.coop) add("Cooperativa de asesoramiento","socio",".logos");
+  else if(S.ase.coop==="Propio"&&(!S.ase.entidad||!S.ase.tipo)) add("Datos del asesoramiento propio","socio",!S.ase.entidad?'[data-k="as.entidad"]':'[data-k="as.tipo"]');
+  else if(!S.ase.asesor||!S.ase.ropo) add("Técnico asesor","socio",'#selAse, [data-k="as.asesor"]');
+  if(!S.tit.riego) add("Sistema de riego","socio",'[data-k="t.riego"]');
+  if(!S.tit.capt) add("Puntos de captación de agua","socio",'[data-k="t.capt"]');
+  if(!S.tit.zonas) add("Fincas en zonas específicas (Red Natura…)","socio",'[data-k="t.zonas"]');
+  if(soloSocio) return L;
+  var sv=S.fincas.filter(function(f){return !f.var||!espF(f);}).length; if(sv) add(sv+" finca(s) sin variedad o especie","fincas",null,{sinVar:1});
+  S.trat.forEach(function(t){ var nc=0; t.prods.forEach(function(x){ nc+=comprobar(t,x).filter(function(c){return c.n==="err";}).length; }); nc+=mezcla(t).checks.filter(function(c){return c.n==="err";}).length;
+    if(nc) add("Tratamiento del "+fdate(t.fecha)+": NO CUMPLE ("+nc+")","trat",".cump",{trat:t.id,grave:1});
+    if(!t.efic) add("Tratamiento del "+fdate(t.fecha)+": falta la eficacia","trat","#tEf",{trat:t.id});
+    t.prods.forEach(function(x){ if(x.tipo==="fito"&&!x.plaga) add("Tratamiento del "+fdate(t.fecha)+": falta la plaga de "+x.nombre,"trat",null,{trat:t.id}); }); });
+  return L;
+}
+function tareasHTML(L,titulo){
+  if(!L.length) return '<div class="pend ok"><span class="pend-ic" aria-hidden="true">✓</span><div><b>Todo completo</b><span>No falta ningún dato obligatorio del cuaderno.</span></div></div>';
+  return '<div class="pend" id="pend"><div class="pend-h"><span class="pend-ic" aria-hidden="true">!</span><div><b>'+esc(titulo||"Pendiente de completar")+' · '+L.length+'</b><span>Pulse «Completar» y le llevamos al dato.</span></div></div><ul>'+
+    L.map(function(t,i){ return '<li'+(t.grave?' class="grave"':'')+'><span>'+esc(t.txt)+'</span><button type="button" class="btn sm" data-tarea="'+i+'">Completar →</button></li>'; }).join("")+'</ul></div>';
+}
+function enlazarTareas(L){ $$("[data-tarea]").forEach(function(b){ b.onclick=function(){ irTarea(L[+b.getAttribute("data-tarea")]); }; }); }
+function resaltar(el){ if(!el) return; el.scrollIntoView({behavior:"smooth",block:"center"}); var w=el.closest("label.f")||el; w.classList.add("resalta"); setTimeout(function(){ w.classList.remove("resalta"); },2600); if(el.focus&&/INPUT|SELECT|TEXTAREA/.test(el.tagName)) setTimeout(function(){ try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } },350); }
+function irTarea(t){
+  if(t.nuevo){ if(t.nuevo==="apl") S.apl.push({nombre:"",dni:"",ropo:"",carne:"",asesor:false}); else S.eq.push({desc:"",roma:"",fadq:"",finsp:"",caldo:CFG.caldo}); guardar(); ir("socio"); var i=(t.nuevo==="apl"?S.apl:S.eq).length-1; setTimeout(function(){ resaltar($('[data-k="'+(t.nuevo==="apl"?"a.":"e.")+i+(t.nuevo==="apl"?".nombre":".desc")+'"]')); },120); return; }
+  if(t.trat){ var tr=S.trat.filter(function(x){return x.id===t.trat;})[0]; if(!tr) return; T=JSON.parse(JSON.stringify(tr)); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); setTimeout(function(){ resaltar(t.foco?$(t.foco):$("#tProds")); },150); return; }
+  if(t.sinVar){ ir("fincas"); setTimeout(function(){ resaltar($("[data-var]")||$("#fList")); },150); return; }
+  ir(t.paso); setTimeout(function(){ var el=null; if(t.foco) t.foco.split(", ").some(function(q){ el=$(q); return !!el; }); resaltar(el); },120);
+}
+/* ---------- Guardar: botón fijo y guardado al cambiar de paso (incluido el tratamiento a medias) ---------- */
+function guardarTodo(manual){
+  if(!S||!S.dni) return;
+  if(T&&STEP==="trat"&&(T.prods.length||T.obs||T.efic)) S.borr=JSON.parse(JSON.stringify(T));
+  guardar(); var b=$("#bSave"); if(b){ var d=new Date(); b.querySelector(".st").textContent="Guardado "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); b.classList.add("hecho"); setTimeout(function(){ b.classList.remove("hecho"); },1200); }
+  if(manual) toast(T&&STEP==="trat"?"Guardado. El tratamiento queda como borrador hasta que pulse «Guardar tratamiento».":"Cambios guardados en este dispositivo");
+}
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") guardarTodo(false); });
+addEventListener("pagehide",function(){ guardarTodo(false); });
+function barraPend(){ var n=tareas(true).length; return n? '<a href="#" class="bar-pend" id="aPend">Faltan '+n+' dato'+(n>1?"s":"")+' del socio · ver</a>' : '<b style="color:#1E7A46">Datos del socio completos</b>'; }
+function enlazarBarraPend(){ var a=$("#aPend"); if(a) a.onclick=function(e){ e.preventDefault(); resaltar($("#pend")); }; }
 function pasoOK(k){ if(k==="socio") return true; if(!S||!S.dni) return false; return true; }
 function pintarPasos(){
   var ia=PASOS.map(function(p){return p[0];}).indexOf(STEP);
-  $("#steps").innerHTML=PASOS.map(function(p,i){ return '<button class="step'+(STEP===p[0]?" on":i<ia?" done":"")+'" data-step="'+p[0]+'"'+(pasoOK(p[0])?"":" disabled")+'><b>'+p[1]+'</b><span>'+p[2]+'</span></button>'; }).join("");
+  var TS=S&&S.dni? tareas(false) : [], nS=TS.filter(function(t){return t.paso==="socio";}).length;
+  $("#steps").innerHTML=PASOS.map(function(p,i){ var n=p[0]==="socio"?nS:p[0]==="cuaderno"?TS.length:0; return '<button class="step'+(STEP===p[0]?" on":i<ia?" done":"")+'" data-step="'+p[0]+'"'+(pasoOK(p[0])?"":" disabled")+'><b>'+p[1]+'</b><span>'+p[2]+'</span>'+(n?'<i class="cnt" title="'+n+' pendiente(s)">'+n+'</i>':'')+'</button>'; }).join("");
+  var bs=$("#bSave"); if(bs) bs.hidden=!(S&&S.dni);
   $("#hSub").textContent=S&&S.dni? (S.socio.n||"")+" · socio "+(S.socio.ns||"")+" · campaña "+S.tit.campana : "Tratamientos, fertilización y labores · sin conexión a IA";
 }
+$("#bSave").addEventListener("click",function(){ guardarTodo(true); pintarPasos(); });
 $("#steps").addEventListener("click",function(e){ var b=e.target.closest("[data-step]"); if(b&&!b.disabled) ir(b.getAttribute("data-step")); });
-function ir(k){ STEP=k; pintarPasos(); window.scrollTo(0,0); VIEWS[k](); }
+function ir(k){ guardarTodo(false); STEP=k; pintarPasos(); window.scrollTo(0,0); VIEWS[k](); }
 function barra(html){ if(!html){ $("#bar").style.display="none"; return; } $("#barIn").innerHTML=html; $("#bar").style.display="block"; }
 
 var VIEWS={};
@@ -1241,7 +1324,7 @@ VIEWS.socio=function(){
     return;
   }
   var s=S.socio, ha=S.fincas.reduce(function(a,f){return a+haF(f);},0), F=faltasSocio();
-  h+='<p class="s">Se rellenan una vez por campaña. Lo marcado con * es obligatorio en el cuaderno oficial.</p>';
+  h+='<p class="s">Se rellenan una vez por campaña. Lo marcado con * es obligatorio en el cuaderno oficial.</p><div id="pendBox">'+tareasHTML(tareas(true),"Datos del socio pendientes")+'</div>';
   h+='<div class="card"><dl class="dl"><dt>Titular</dt><dd><b>'+esc(s.n)+'</b></dd><dt>DNI/CIF</dt><dd>'+esc(S.dni)+'</dd><dt>Nº socio</dt><dd>'+esc(s.ns)+'</dd><dt>Fincas</dt><dd>'+S.fincas.length+' recintos · '+fmt(ha,2)+' ha</dd></dl><div class="row" style="margin-top:10px"><button class="btn ghost sm" id="bOtro">Cambiar de socio</button></div></div>'+cueHTML();
   h+='<div class="sec"><h3>1.1 Datos generales</h3><div class="card"><div class="form">'+
     campo("Teléfono","s.tel",s.tel)+campo("Correo","s.mail",s.mail)+'<div class="full">'+campo("Domicilio *","s.dom",s.dom)+'</div>'+
@@ -1274,7 +1357,8 @@ VIEWS.socio=function(){
   $$("[data-add]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-add"); if(k==="apl") S.apl.push({nombre:"",dni:"",ropo:"",carne:"",asesor:false}); else S.eq.push({desc:"",roma:"",fadq:"",finsp:"",caldo:CFG.caldo}); guardar(); VIEWS.socio(); }; });
   $$("[data-eqcoop]").forEach(function(b){ b.onclick=function(){ elegirEquiposCoop(b.getAttribute("data-eqcoop")); }; });
   $$("[data-del]").forEach(function(b){ b.onclick=function(){ S[b.getAttribute("data-del")].splice(+b.getAttribute("data-i"),1); guardar(); VIEWS.socio(); }; });
-  barra('<span class="grow">'+(F.length? '<b style="color:#8A5A00">Falta:</b> '+esc(F.join("; ")) : '<b style="color:#1E7A46">Datos del socio completos</b>')+'</span><button class="btn acc" id="bSig">Productos →</button>');
+  enlazarTareas(tareas(true));
+  barra('<span class="grow">'+barraPend()+'</span><button class="btn acc" id="bSig">Productos →</button>'); enlazarBarraPend();
   $("#bSig").onclick=function(){ ir("prod"); };
 };
 function elegirEquiposCoop(c){
@@ -1294,7 +1378,7 @@ function enlazarCampos(){
       var k=el.getAttribute("data-k").split("."), v=el.type==="checkbox"? el.checked : el.value;
       if(k[0]==="as") S.ase[k[1]]=v; else if(k[0]==="s") S.socio[k[1]]=v; else if(k[0]==="t") S.tit[k[1]]=v; else if(k[0]==="a") S.apl[+k[1]][k[2]]=v; else if(k[0]==="e") S.eq[+k[1]][k[2]]=v;
       guardar(); if(k[0]==="t"&&k[1]==="campana") pintarPasos();
-      if(STEP==="socio"){ var F=faltasSocio(); var g=$("#barIn .grow"); if(g) g.innerHTML=F.length? '<b style="color:#8A5A00">Falta:</b> '+esc(F.join("; ")) : '<b style="color:#1E7A46">Datos del socio completos</b>'; }
+      if(STEP==="socio"){ var g=$("#barIn .grow"); if(g){ g.innerHTML=barraPend(); enlazarBarraPend(); } var pb=$("#pendBox"); if(pb){ var L=tareas(true); pb.innerHTML=tareasHTML(L,"Datos del socio pendientes"); enlazarTareas(L); } pintarPasos(); }
     });
   });
 }
@@ -1483,14 +1567,14 @@ function revisarFacturas(){
       S.compras.push({id:uid(),fecha:F.fecha||iso(new Date()),tipo:l.r?"fito":l.tipo,r:l.r||"",nombre:l.r?PBR[l.r].n:l.nombre,cant:c,unid:l.unid,prov:F.proveedor||"",nfac:F.nfac||"",doc:F.archivo}); n++; }); });
     guardar(); cerrar(); toast(n+" producto(s) añadido(s)"+(mal?"; "+mal+" sin cantidad no se han añadido":"")); VIEWS.prod(); };
 }
-function buscadorHTML(id){ return '<div class="row"><input id="'+id+'" placeholder="Marca, materia activa o plaga" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px"><label class="mini"><input type="checkbox" id="'+id+'Pl"> por plaga</label></div><div id="'+id+'Res" class="list"></div>'; }
+function buscadorHTML(id){ return '<div class="row"><input id="'+id+'" placeholder="Marca, materia activa o plaga" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px"><label class="mini chkcit"><input type="checkbox" id="'+id+'Cit"'+(localStorage.getItem("cdc-solocit")==="0"?"":" checked")+'> Solo autorizados en cítricos</label><label class="mini"><input type="checkbox" id="'+id+'Pl"> por plaga</label></div><div id="'+id+'Res" class="list"></div>'; }
 function enlazarBuscador(id,onPick){
-  var busc=function(){ var q=$("#"+id).value, r=buscar(q,false,$("#"+id+"Pl").checked).slice(0,12), hh="";
+  var busc=function(){ var q=$("#"+id).value, cit=$("#"+id+"Cit").checked, todos=buscar(q,false,$("#"+id+"Pl").checked), r=(cit?todos.filter(function(p){return p.cit;}):todos).slice(0,12), oc=cit?todos.filter(function(p){return !p.cit;}).length:0, hh="";
     r.forEach(function(p){ hh+='<div class="it res2" data-pick="'+esc(p.r)+'"><div class="grow"><div class="t1">'+esc(p.n)+'</div><div class="t2">'+esc(p.f)+' · Nº '+esc(p.r)+'</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+estadoTag(p)+(p.cit?'':'<span class="tag t-err">No cítricos</span>')+'</div></div>'; });
-    $("#"+id+"Res").innerHTML=q&&!r.length?'<p class="hint">Sin resultados.</p>':hh;
+    $("#"+id+"Res").innerHTML=(q&&!r.length?'<p class="hint">Sin resultados'+(oc?' autorizados en cítricos ('+oc+' sin autorización en cítricos ocultos).':'.')+'</p>':hh)+(q&&r.length&&oc?'<p class="mini" style="margin:6px 2px">'+oc+' producto(s) sin autorización en cítricos ocultos.</p>':'');
     $$("#"+id+"Res [data-pick]").forEach(function(d){ d.onclick=function(){ onPick(d.getAttribute("data-pick")); }; });
   };
-  $("#"+id).oninput=busc; $("#"+id+"Pl").onchange=busc;
+  $("#"+id).oninput=busc; $("#"+id+"Pl").onchange=busc; $("#"+id+"Cit").onchange=function(){ try{ localStorage.setItem("cdc-solocit",this.checked?"1":"0"); }catch(e){} busc(); };
 }
 // hoja para indicar cantidad comprada; despues(cb) opcional
 function pedirCantidad(o,despues){
@@ -1541,10 +1625,11 @@ VIEWS.fincas=function(){
   if($("#fPrev")) $("#fPrev").onclick=function(){ SEL={}; S.trat[S.trat.length-1].fincas.forEach(function(id){ SEL[id]=1; }); pintarLista(); resumen(); };
   pintarLista(); resumen();
 };
-function nuevoTrat(){ var e=S.eq[0]; T={id:uid(),fecha:iso(new Date()),apl:S.apl.length?0:"",eq:S.eq.length?0:"",caldo:(e&&e.caldo)||CFG.caldo,fincas:Object.keys(SEL),prods:[]}; }
+function nuevoTrat(){ S.borr=null; var e=S.eq[0]; T={id:uid(),fecha:iso(new Date()),apl:S.apl.length?0:"",eq:S.eq.length?0:"",caldo:(e&&e.caldo)||CFG.caldo,fincas:Object.keys(SEL),prods:[]}; }
 
 /* ---- Paso 3: tratamiento ---- */
 VIEWS.trat=function(){
+  if(!T&&S.borr){ T=S.borr; SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); setTimeout(function(){ toast("Se ha recuperado el tratamiento que tenía a medias"); },300); }
   if(!T){ if(!Object.keys(SEL).length){ $("#view").innerHTML='<p class="hint">Primero elija las fincas tratadas.</p>'; barra('<span class="grow"></span><button class="btn acc" id="bF">← Elegir fincas</button>'); $("#bF").onclick=function(){ ir("fincas"); }; return; } nuevoTrat(); }
   var fs=fincasDe(T.fincas), ha=fs.reduce(function(a,f){return a+haF(f);},0), esp={};
   fs.forEach(function(f){ var e=espF(f); esp[e]=(esp[e]||0)+haF(f); });
@@ -1653,7 +1738,7 @@ function recomendada(p,usoIdx,cal,sinInv){
 function guardarTrat(){
   var i=S.trat.map(function(t){return t.id;}).indexOf(T.id); if(i>=0) S.trat[i]=T; else S.trat.push(T);
   S.trat.sort(function(a,b){ return a.fecha<b.fecha?-1:1; });
-  guardar(); toast("Tratamiento guardado"); T=null; SEL={}; ir("cuaderno");
+  S.borr=null; guardar(); toast("Tratamiento guardado"); T=null; SEL={}; ir("cuaderno");
 }
 /* elegir uso (plaga) al añadir un fitosanitario */
 function abrirProd(r){
@@ -1827,7 +1912,7 @@ function enlacesHTML(){ return '<div class="sec"><h3>Consultas y trámites</h3><
 /* ---- Paso 4: cuaderno ---- */
 VIEWS.cuaderno=function(){
   var F=faltasSocio(), h='<h2 class="t">Cuaderno de la campaña '+esc(S.tit.campana)+'</h2>';
-  if(F.length) h+='<div class="alert a-warn"><b>Faltan datos obligatorios del socio</b>'+esc(F.join("; "))+'. <a href="#" id="aSoc">Completar</a></div>';
+  var TL=tareas(false); h+=tareasHTML(TL,"Pendiente de completar en el cuaderno");
   h+='<div class="sec" style="margin-top:6px"><h3>Tratamientos fitosanitarios</h3></div>';
   if(!S.trat.length) h+='<p class="hint">Aún no hay tratamientos. Elija fincas y añada el primero.</p>';
   S.trat.slice().reverse().forEach(function(t){
@@ -1863,7 +1948,8 @@ VIEWS.cuaderno=function(){
     descargar("Tratamientos_"+S.dni+".csv","﻿"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c); return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\r\n"),"text/csv"); };
   $("#fJson").onchange=function(){ var f=this.files[0]; if(!f) return; f.text().then(function(t){ var o=JSON.parse(t); if(!o.dni||!o.fincas) throw new Error("archivo no válido"); S=migrar(o); guardar(); pintarPasos(); toast("Copia cargada: "+o.dni); VIEWS.cuaderno(); }).catch(function(e){ toast("No se ha podido abrir: "+e.message); }); };
   barra('<span class="grow">'+S.trat.length+' tratamiento(s)</span><button class="btn acc" id="bNuevo">+ Nuevo tratamiento</button>');
-  $("#bNuevo").onclick=function(){ T=null; SEL={}; ir("fincas"); };
+  $("#bNuevo").onclick=function(){ T=null; S.borr=null; SEL={}; ir("fincas"); };
+  enlazarTareas(TL);
 };
 function descargar(nombre,txt,tipo){
   var blob=new Blob([txt],{type:tipo+(typeof txt==="string"?";charset=utf-8":"")});
