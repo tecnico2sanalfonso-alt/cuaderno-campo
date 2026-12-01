@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1f5a43">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cuaderno de Campo">
+<meta name="apple-mobile-web-app-title" content="San Alfonso">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuaderno de campo · San Alfonso</title>
@@ -2261,6 +2261,7 @@ function exportPdf(btn){
   if(ios) b.hidden=false;
   b.onclick=function(){
     if(ev){ ev.prompt(); ev.userChoice.then(function(r){ if(r&&r.outcome==="accepted") b.hidden=true; ev=null; }); return; }
+    location.href="/?instalar=1"; return;
     var txt=ios? '<ol class="pasos"><li>Abra esta página en <b>Safari</b>.</li><li>Toque el botón <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Elija <b>Añadir a pantalla de inicio</b> y pulse <b>Añadir</b>.</li></ol>'
       : '<ol class="pasos"><li>Abra el menú del navegador (⋮ arriba a la derecha).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
     $("#panel").innerHTML='<div class="phead"><div class="top"><h2 style="flex:1">Instalar la app</h2><button class="ibtn" id="xClose">Cerrar</button></div><div class="sub">Quedará un icono en el móvil y se abrirá como una aplicación, también sin conexión.</div></div><div class="pbody"><div class="card" style="text-align:center"><img src="'+LOGOS.cuaderno+'" alt="" style="width:96px;height:auto;margin:4px auto 10px;display:block">'+txt+'</div></div>';
