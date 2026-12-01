@@ -344,6 +344,137 @@ label.btn{display:inline-flex!important;align-items:center;cursor:pointer}
 a.bar-err{text-decoration:none}a.bar-err:hover{text-decoration:underline}
 .cump{scroll-margin-top:16px}
 
+/* ===== v2 · Interfaz técnica (dic. 2026) ===== */
+:root{--ink:#17201b;--muted:#5b655f;--line:#dde3df;--line-2:#eef1ef;--bg:#f4f6f5;--card:#fff;
+  --green:#1f5a43;--green-2:#2a6e53;--green-soft:#edf5f0;--orange:#d9681a;
+  --red:#b3261e;--red-2:#8f1d17;--red-soft:#fdf0ef;--red-line:#f1c9c6;
+  --amber:#8a5300;--amber-soft:#fdf5e6;--blue:#1f4f7a;--blue-soft:#eef4fa;
+  --sh:0 1px 2px rgba(16,32,24,.05),0 2px 8px rgba(16,32,24,.04)}
+html,body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
+::selection{background:#cfe3d7}
+
+/* cabecera */
+header.top{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+header.top .wrap{padding:10px 20px;gap:16px}
+header.top .logoimg{height:46px}
+header.top h1{font-size:16.5px;font-weight:650;letter-spacing:-.005em}
+header.top p{font-size:12.5px}
+header.top .meta{font-size:11.5px}
+
+/* pasos */
+.stepsbar{margin-top:16px}
+.steps{border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:var(--sh);overflow:hidden}
+.step{padding:12px 14px;font-size:13.5px;border-right:1px solid var(--line-2);border-bottom:3px solid transparent;transition:background .15s ease}
+.step:hover:not(:disabled){background:#f8faf9}
+.step b{width:24px;height:24px;border-radius:50%;font-size:12px}
+.step.on{border-bottom-color:var(--green)}
+
+/* estructura */
+main{padding:20px 20px 120px}
+h2.t{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:2px 2px 4px}
+p.s{font-size:14px;color:var(--muted);margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:18px 20px}
+.sec h3{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:650;margin:22px 2px 10px}
+label.f{font-size:12.5px;font-weight:600;color:var(--muted)}
+label.f input,label.f select,label.f textarea{border-radius:6px;border-color:#c5cec9;background:#fff;font-variant-numeric:tabular-nums}
+.btn{border-radius:6px;font-weight:600;transition:background .15s ease,border-color .15s ease}
+.btn.ghost{border-color:#c5cec9}
+.btn.danger{background:var(--red);color:#fff}.btn.danger:hover{background:var(--red-2)}
+.btn:focus-visible,.step:focus-visible,summary:focus-visible{outline:3px solid #9cc6b0;outline-offset:2px}
+.tag{border-radius:4px;font-size:11.5px;letter-spacing:.02em;padding:3px 8px}
+.t-err{background:var(--red);color:#fff}
+.alert{border-radius:6px}
+.bar{box-shadow:0 -4px 16px rgba(16,32,24,.06)}
+.bar-err{color:var(--red);font-weight:800;letter-spacing:.02em}
+.fin{border-radius:8px;transition:border-color .15s ease,background .15s ease}
+.fin:hover{border-color:#b8c4be}
+
+/* producto dentro del tratamiento */
+.prod{border:1px solid var(--line);border-left:4px solid #c5cec9;border-radius:8px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
+.prod.s-ok{border-left-color:var(--green)}
+.prod.s-warn{border-left-color:#e0a12e}
+.prod.s-err{border-left-color:var(--red);border-color:var(--red-line);border-left-color:var(--red)}
+.prod .hd{align-items:center;gap:10px}
+.prod .pn{font-weight:700;font-size:16px}
+.chk{border-radius:6px;font-size:13.5px;padding:7px 10px;margin-top:6px}
+details.cond{margin-top:8px;font-size:13px;color:var(--muted)}
+details.cond summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details.cond p{margin:6px 0 0;padding:8px 10px;background:var(--blue-soft);border-radius:6px;color:#173f60}
+
+/* aviso de incumplimiento (rojo, muy visible) */
+.chk.err.nc{background:var(--red-soft);border:2px solid var(--red);color:#5c140f;padding:10px 12px;margin-top:8px}
+.nc-h{font-weight:850;font-size:15.5px;color:var(--red);text-transform:uppercase;letter-spacing:.01em;line-height:1.25}
+.nc-t{margin-top:3px}
+.nc-s{margin-top:8px;display:inline-block;background:#fff;border:2px solid var(--green);color:var(--green);font-weight:800;padding:6px 10px;border-radius:6px;text-transform:none}
+.chk.nc .fixb{display:flex;margin-top:8px;background:var(--green)}
+.chk.warn.nc{border:2px solid #e0a12e}
+.chk.warn.nc .nc-h{color:var(--amber)}
+
+/* panel de cumplimiento del tratamiento */
+.cump{border-radius:10px;margin:0 0 16px;overflow:hidden;box-shadow:var(--sh)}
+.cump-h{display:flex;align-items:center;gap:14px;padding:14px 18px;color:#fff}
+.cump-ic{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:900;font-size:22px}
+.cump-t{font-size:22px;font-weight:900;letter-spacing:.04em;line-height:1.1}
+.cump-st{font-size:13.5px;opacity:.95;margin-top:2px}
+.cump.bad{border:2px solid var(--red);background:#fff}
+.cump.bad .cump-h{background:var(--red);animation:pulso 1.6s ease-out 1}
+.cump.good{border:1px solid #bcd9c8}
+.cump.good .cump-h{background:var(--green)}
+@keyframes pulso{0%{box-shadow:inset 0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:inset 0 0 0 14px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.cump.bad .cump-h{animation:none}}
+.nc-it{padding:4px 16px 0}
+.nc-it:last-of-type{padding-bottom:4px}
+.nc-p{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 -2px}
+.cump.bad>.nc-it:last-child{padding-bottom:14px}
+
+/* propuesta de división */
+.split{margin:14px 16px 16px;border:2px solid var(--green);border-radius:8px;padding:14px 16px;background:var(--green-soft)}
+.split-h{font-weight:900;color:var(--green);font-size:16px;letter-spacing:.02em}
+.split-s{margin:4px 0 10px;font-size:13.5px;color:#2d4a3c}
+.split-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
+.split-c{background:#fff;border:1px solid #bcd9c8;border-radius:8px;padding:12px 14px}
+.split-n{font-weight:800;font-size:14px;color:var(--ink);margin-bottom:8px}
+.split-k{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.split-k div{background:var(--green-soft);border-radius:6px;padding:6px 8px}
+.split-k span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.split-k b{font-size:16px}
+.split-c ul{list-style:none;margin:0;padding:0}
+.split-c li{padding:6px 0;border-top:1px solid var(--line-2);font-size:13.5px}
+.split-c li b{display:block;font-size:14px}
+.split-c li span{color:var(--muted)}
+.split .btn{background:var(--green)}
+
+/* obligación del CUE */
+.cue{display:flex;gap:14px;align-items:flex-start;border-radius:10px;padding:16px 18px;margin:0 0 12px;box-shadow:var(--sh)}
+.cue-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff}
+.cue-b{flex:1;min-width:0}
+.cue-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cue-t{font-size:18px;font-weight:900;line-height:1.2;margin:3px 0 6px;letter-spacing:.01em}
+.cue-s{font-size:14px}
+.cue-n{font-size:13px;margin-top:8px;opacity:.9}
+.cue-no{background:var(--green-soft);border:2px solid var(--green);color:#173b2c}
+.cue-no .cue-ic{background:var(--green)}.cue-no .cue-k,.cue-no .cue-t{color:var(--green)}
+.cue-si{background:#fff6ee;border:2px solid var(--orange);color:#4a2a0c}
+.cue-si .cue-ic{background:var(--orange)}.cue-si .cue-k,.cue-si .cue-t{color:#a24a0e}
+.cue-btn{margin-top:12px;background:var(--orange);text-decoration:none;height:auto;min-height:42px;padding:8px 16px}
+.cue-btn:hover{background:#b9560f}
+
+@media (max-width:640px){
+  main{padding:14px 12px 120px}
+  .card{padding:14px}
+  .cump-t{font-size:19px}
+  .nc-it{padding:4px 12px 0}
+  .split{margin:12px}
+  .prod{padding:12px}
+  .prod .hd{flex-wrap:wrap}
+  .cue{padding:14px;gap:10px}
+  .cue-t{font-size:16px}
+  .bar .in .grow{font-size:13px}
+}
+label.btn{display:inline-flex!important;align-items:center;cursor:pointer}
+a.bar-err{text-decoration:none}a.bar-err:hover{text-decoration:underline}
+.cump{scroll-margin-top:16px}
+
 </style>
 </head>
 <body>
