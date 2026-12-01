@@ -475,6 +475,177 @@ label.btn{display:inline-flex!important;align-items:center;cursor:pointer}
 a.bar-err{text-decoration:none}a.bar-err:hover{text-decoration:underline}
 .cump{scroll-margin-top:16px}
 
+/* ===== v2 · Interfaz técnica (dic. 2026) ===== */
+:root{--ink:#17201b;--muted:#5b655f;--line:#dde3df;--line-2:#eef1ef;--bg:#f4f6f5;--card:#fff;
+  --green:#1f5a43;--green-2:#2a6e53;--green-soft:#edf5f0;--orange:#d9681a;
+  --red:#b3261e;--red-2:#8f1d17;--red-soft:#fdf0ef;--red-line:#f1c9c6;
+  --amber:#8a5300;--amber-soft:#fdf5e6;--blue:#1f4f7a;--blue-soft:#eef4fa;
+  --sh:0 1px 2px rgba(16,32,24,.05),0 2px 8px rgba(16,32,24,.04)}
+html,body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
+::selection{background:#cfe3d7}
+
+/* cabecera */
+header.top{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+header.top .wrap{padding:10px 20px;gap:16px}
+header.top .logoimg{height:46px}
+header.top h1{font-size:16.5px;font-weight:650;letter-spacing:-.005em}
+header.top p{font-size:12.5px}
+header.top .meta{font-size:11.5px}
+
+/* pasos */
+.stepsbar{margin-top:16px}
+.steps{border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:var(--sh);overflow:hidden}
+.step{padding:12px 14px;font-size:13.5px;border-right:1px solid var(--line-2);border-bottom:3px solid transparent;transition:background .15s ease}
+.step:hover:not(:disabled){background:#f8faf9}
+.step b{width:24px;height:24px;border-radius:50%;font-size:12px}
+.step.on{border-bottom-color:var(--green)}
+
+/* estructura */
+main{padding:20px 20px 120px}
+h2.t{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:2px 2px 4px}
+p.s{font-size:14px;color:var(--muted);margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:18px 20px}
+.sec h3{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:650;margin:22px 2px 10px}
+label.f{font-size:12.5px;font-weight:600;color:var(--muted)}
+label.f input,label.f select,label.f textarea{border-radius:6px;border-color:#c5cec9;background:#fff;font-variant-numeric:tabular-nums}
+.btn{border-radius:6px;font-weight:600;transition:background .15s ease,border-color .15s ease}
+.btn.ghost{border-color:#c5cec9}
+.btn.danger{background:var(--red);color:#fff}.btn.danger:hover{background:var(--red-2)}
+.btn:focus-visible,.step:focus-visible,summary:focus-visible{outline:3px solid #9cc6b0;outline-offset:2px}
+.tag{border-radius:4px;font-size:11.5px;letter-spacing:.02em;padding:3px 8px}
+.t-err{background:var(--red);color:#fff}
+.alert{border-radius:6px}
+.bar{box-shadow:0 -4px 16px rgba(16,32,24,.06)}
+.bar-err{color:var(--red);font-weight:800;letter-spacing:.02em}
+.fin{border-radius:8px;transition:border-color .15s ease,background .15s ease}
+.fin:hover{border-color:#b8c4be}
+
+/* producto dentro del tratamiento */
+.prod{border:1px solid var(--line);border-left:4px solid #c5cec9;border-radius:8px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
+.prod.s-ok{border-left-color:var(--green)}
+.prod.s-warn{border-left-color:#e0a12e}
+.prod.s-err{border-left-color:var(--red);border-color:var(--red-line);border-left-color:var(--red)}
+.prod .hd{align-items:center;gap:10px}
+.prod .pn{font-weight:700;font-size:16px}
+.chk{border-radius:6px;font-size:13.5px;padding:7px 10px;margin-top:6px}
+details.cond{margin-top:8px;font-size:13px;color:var(--muted)}
+details.cond summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details.cond p{margin:6px 0 0;padding:8px 10px;background:var(--blue-soft);border-radius:6px;color:#173f60}
+
+/* aviso de incumplimiento (rojo, muy visible) */
+.chk.err.nc{background:var(--red-soft);border:2px solid var(--red);color:#5c140f;padding:10px 12px;margin-top:8px}
+.nc-h{font-weight:850;font-size:15.5px;color:var(--red);text-transform:uppercase;letter-spacing:.01em;line-height:1.25}
+.nc-t{margin-top:3px}
+.nc-s{margin-top:8px;display:inline-block;background:#fff;border:2px solid var(--green);color:var(--green);font-weight:800;padding:6px 10px;border-radius:6px;text-transform:none}
+.chk.nc .fixb{display:flex;margin-top:8px;background:var(--green)}
+.chk.warn.nc{border:2px solid #e0a12e}
+.chk.warn.nc .nc-h{color:var(--amber)}
+
+/* panel de cumplimiento del tratamiento */
+.cump{border-radius:10px;margin:0 0 16px;overflow:hidden;box-shadow:var(--sh)}
+.cump-h{display:flex;align-items:center;gap:14px;padding:14px 18px;color:#fff}
+.cump-ic{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:900;font-size:22px}
+.cump-t{font-size:22px;font-weight:900;letter-spacing:.04em;line-height:1.1}
+.cump-st{font-size:13.5px;opacity:.95;margin-top:2px}
+.cump.bad{border:2px solid var(--red);background:#fff}
+.cump.bad .cump-h{background:var(--red);animation:pulso 1.6s ease-out 1}
+.cump.good{border:1px solid #bcd9c8}
+.cump.good .cump-h{background:var(--green)}
+@keyframes pulso{0%{box-shadow:inset 0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:inset 0 0 0 14px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.cump.bad .cump-h{animation:none}}
+.nc-it{padding:4px 16px 0}
+.nc-it:last-of-type{padding-bottom:4px}
+.nc-p{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 -2px}
+.cump.bad>.nc-it:last-child{padding-bottom:14px}
+
+/* propuesta de división */
+.split{margin:14px 16px 16px;border:2px solid var(--green);border-radius:8px;padding:14px 16px;background:var(--green-soft)}
+.split-h{font-weight:900;color:var(--green);font-size:16px;letter-spacing:.02em}
+.split-s{margin:4px 0 10px;font-size:13.5px;color:#2d4a3c}
+.split-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px}
+.split-c{background:#fff;border:1px solid #bcd9c8;border-radius:8px;padding:12px 14px}
+.split-n{font-weight:800;font-size:14px;color:var(--ink);margin-bottom:8px}
+.split-k{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.split-k div{background:var(--green-soft);border-radius:6px;padding:6px 8px}
+.split-k span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.split-k b{font-size:16px}
+.split-c ul{list-style:none;margin:0;padding:0}
+.split-c li{padding:6px 0;border-top:1px solid var(--line-2);font-size:13.5px}
+.split-c li b{display:block;font-size:14px}
+.split-c li span{color:var(--muted)}
+.split .btn{background:var(--green)}
+
+/* obligación del CUE */
+.cue{display:flex;gap:14px;align-items:flex-start;border-radius:10px;padding:16px 18px;margin:0 0 12px;box-shadow:var(--sh)}
+.cue-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff}
+.cue-b{flex:1;min-width:0}
+.cue-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cue-t{font-size:18px;font-weight:900;line-height:1.2;margin:3px 0 6px;letter-spacing:.01em}
+.cue-s{font-size:14px}
+.cue-n{font-size:13px;margin-top:8px;opacity:.9}
+.cue-no{background:var(--green-soft);border:2px solid var(--green);color:#173b2c}
+.cue-no .cue-ic{background:var(--green)}.cue-no .cue-k,.cue-no .cue-t{color:var(--green)}
+.cue-si{background:#fff6ee;border:2px solid var(--orange);color:#4a2a0c}
+.cue-si .cue-ic{background:var(--orange)}.cue-si .cue-k,.cue-si .cue-t{color:#a24a0e}
+.cue-btn{margin-top:12px;background:var(--orange);text-decoration:none;height:auto;min-height:42px;padding:8px 16px}
+.cue-btn:hover{background:#b9560f}
+
+@media (max-width:640px){
+  main{padding:14px 12px 120px}
+  .card{padding:14px}
+  .cump-t{font-size:19px}
+  .nc-it{padding:4px 12px 0}
+  .split{margin:12px}
+  .prod{padding:12px}
+  .prod .hd{flex-wrap:wrap}
+  .cue{padding:14px;gap:10px}
+  .cue-t{font-size:16px}
+  .bar .in .grow{font-size:13px}
+}
+label.btn{display:inline-flex!important;align-items:center;cursor:pointer}
+a.bar-err{text-decoration:none}a.bar-err:hover{text-decoration:underline}
+.cump{scroll-margin-top:16px}
+
+/* ===== v3 · fertilización, labores, CUE y enlaces ===== */
+.fsel-l{max-height:46vh;overflow:auto;padding-right:2px}
+.fsel-v{height:32px;border:1px solid #c5cec9;border-radius:6px;padding:0 8px;background:#fff;font-size:13px}
+.list .it.reg{cursor:pointer;align-items:center;border-radius:6px;padding:10px 8px;margin:0 -4px}
+.list .it.reg:hover{background:#f6f8f7}
+.chev{color:#9aa7a0;font-size:22px;line-height:1;margin-left:4px}
+.cueg-h{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.cueg-h .t1{font-weight:700;margin-bottom:6px}
+.prog{height:8px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.prog span{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .3s ease}
+details.anot{border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff}
+details.anot>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:11px 14px}
+details.anot>summary::-webkit-details-marker{display:none}
+details.anot>summary::before{content:"›";font-size:20px;line-height:1;color:var(--muted);transition:transform .15s ease;margin-right:2px}
+details.anot[open]>summary::before{transform:rotate(90deg)}
+.anot-t{font-weight:700}
+.anot-s{color:var(--muted);font-size:13.5px;flex:1;min-width:160px}
+details.anot.hecho{background:#fafbfa}
+details.anot.hecho .anot-t{color:var(--muted)}
+.anot-d{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;margin:0;padding:4px 16px 10px;font-size:14px;border-top:1px solid var(--line-2)}
+.anot-d dt{color:var(--muted);font-weight:600;padding-top:6px}
+.anot-d dd{margin:0;padding-top:6px;font-weight:600}
+.anot-d ul{margin:0;padding-left:18px;font-weight:500}
+details.anot .row{padding:0 16px 12px}
+.chkp{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.chkp input{width:18px;height:18px;accent-color:var(--green)}
+.enl{padding:6px 20px 14px}
+.enl-g{margin-top:12px}
+.enl-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.enl-a{display:flex;gap:12px;align-items:center;padding:10px 8px;margin:0 -8px;border-radius:6px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line-2)}
+.enl-a:hover{background:var(--green-soft)}
+.enl-a b{display:block;font-size:14.5px}
+.enl-a span span,.enl-a .grow>span{display:block;font-size:13px;color:var(--muted)}
+.enl-i{flex:none;color:var(--green);font-size:16px}
+.dlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dlinks .btn{text-decoration:none}
+@media (max-width:640px){ .anot-d{grid-template-columns:1fr;gap:0 0} .anot-d dt{padding-top:8px} .anot-d dd{padding-top:0} .cueg-h{flex-direction:column;align-items:stretch} .bar .in .btn.ghost{padding:0 10px} }
+.enl-a .grow{flex:1;min-width:0}
+a.btn{text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -967,8 +1138,8 @@ var CITR=["Naranjo","Mandarino","Limonero","Pomelo","Lima","Kumquat"];
 
 /* ---------- Estado del socio (en este dispositivo) ---------- */
 var S=null, STEP="socio", SEL={}, T=null; // T = tratamiento en edición
-function blank(){ return {v:2,dni:"",socio:{},tit:{regepa:"",siex:"",campana:campanaActual(),riego:"",capt:"",zonas:""},ase:{coop:""},apl:[],eq:[],fincas:[],trat:[],compras:[]}; }
-function migrar(o){ o.ase=o.ase||{coop:""}; o.tit=Object.assign({riego:"",capt:"",zonas:"",siex:""},o.tit||{}); o.compras=o.compras||[]; o.fincas=(o.fincas||[]).filter(function(f){return (f.m2||0)>0;}); return o; }
+function blank(){ return {v:2,dni:"",socio:{},tit:{regepa:"",siex:"",campana:campanaActual(),riego:"",capt:"",zonas:""},ase:{coop:""},apl:[],eq:[],fincas:[],trat:[],compras:[],abon:[],lab:[]}; }
+function migrar(o){ o.ase=o.ase||{coop:""}; o.tit=Object.assign({riego:"",capt:"",zonas:"",siex:""},o.tit||{}); o.compras=o.compras||[]; o.abon=o.abon||[]; o.lab=o.lab||[]; o.fincas=(o.fincas||[]).filter(function(f){return (f.m2||0)>0;}); return o; }
 function campanaActual(){ var d=new Date(), y=d.getFullYear(); return d.getMonth()>=8? y+"/"+(y+1) : (y-1)+"/"+y; }
 function guardar(){ if(!S||!S.dni) return; try{ localStorage.setItem("cdc-s-"+S.dni,JSON.stringify(S)); localStorage.setItem("cdc-ultimo",S.dni); }catch(e){ toast("No se ha podido guardar en este dispositivo"); } }
 function cargarLocal(dni){ try{ return JSON.parse(localStorage.getItem("cdc-s-"+dni)||"null"); }catch(e){ return null; } }
@@ -1238,7 +1409,7 @@ function pasoOK(k){ if(k==="socio") return true; if(!S||!S.dni) return false; re
 function pintarPasos(){
   var ia=PASOS.map(function(p){return p[0];}).indexOf(STEP);
   $("#steps").innerHTML=PASOS.map(function(p,i){ return '<button class="step'+(STEP===p[0]?" on":i<ia?" done":"")+'" data-step="'+p[0]+'"'+(pasoOK(p[0])?"":" disabled")+'><b>'+p[1]+'</b><span>'+p[2]+'</span></button>'; }).join("");
-  $("#hSub").textContent=S&&S.dni? (S.socio.n||"")+" · socio "+(S.socio.ns||"")+" · campaña "+S.tit.campana : "Registro de tratamientos y fertilización · sin conexión a IA";
+  $("#hSub").textContent=S&&S.dni? (S.socio.n||"")+" · socio "+(S.socio.ns||"")+" · campaña "+S.tit.campana : "Tratamientos, fertilización y labores · sin conexión a IA";
 }
 $("#steps").addEventListener("click",function(e){ var b=e.target.closest("[data-step]"); if(b&&!b.disabled) ir(b.getAttribute("data-step")); });
 function ir(k){ STEP=k; pintarPasos(); window.scrollTo(0,0); VIEWS[k](); }
@@ -1554,8 +1725,9 @@ VIEWS.fincas=function(){
   };
   var filtradas=function(){ var q=nt(FIL.q); return S.fincas.filter(function(f){ if(FIL.var&&(f.var||"(sin variedad)")!==FIL.var) return false; if(FIL.par&&f.partida!==FIL.par) return false; if(FIL.term&&f.term!==FIL.term) return false; if(q&&nt(f.nf+" "+f.sigpac).indexOf(q)<0) return false; return true; }); };
   var resumen=function(){ var ids=Object.keys(SEL), fs=fincasDe(ids), ha=fs.reduce(function(a,f){return a+haF(f);},0), sv=fs.filter(function(f){return !f.var||!espF(f);}).length;
-    barra('<span class="grow"><b>'+ids.length+'</b> fincas · <b>'+fmt(ha,4)+' ha</b>'+(sv?' · <span style="color:#8A5A00">'+sv+' sin variedad o especie</span>':'')+'</span><button class="btn acc" id="bTrat"'+(ids.length&&!sv?"":" disabled")+'>Tratamiento →</button>');
+    barra('<span class="grow"><b>'+ids.length+'</b> fincas · <b>'+fmt(ha,4)+' ha</b>'+(sv?' · <span style="color:#8A5A00">'+sv+' sin variedad o especie</span>':'')+'</span><button class="btn ghost" id="bFAb"'+(ids.length?"":" disabled")+'>+ Abonado</button><button class="btn ghost" id="bFLb"'+(ids.length?"":" disabled")+'>+ Labor</button><button class="btn acc" id="bTrat"'+(ids.length&&!sv?"":" disabled")+'>Tratamiento →</button>');
     $("#bTrat").onclick=function(){ nuevoTrat(); ir("trat"); };
+    $("#bFAb").onclick=function(){ hojaRegistro("abon",null,Object.keys(SEL)); }; $("#bFLb").onclick=function(){ hojaRegistro("lab",null,Object.keys(SEL)); };
   };
   $("#fQ").oninput=function(){ FIL.q=this.value; pintarLista(); };
   $("#fVar").onchange=function(){ FIL.var=this.value; pintarLista(); };
@@ -1717,10 +1889,142 @@ function recolCard(fs){
 function cerrar(){ $("#sheet").classList.remove("open"); }
 $("#sheet").addEventListener("click",function(e){ if(e.target.id==="sheet") cerrar(); });
 
+/* ===================== Fertilización y labores (registros propios) ===================== */
+var METODOS=["Fertirrigación","Abonado al suelo","Foliar","Enmienda orgánica"];
+var LABORES=["Riego","Poda","Siega / desbroce","Laboreo","Recolección","Otra labor"];
+function haDe(ids){ return fincasDe(ids).reduce(function(a,f){return a+haF(f);},0); }
+function npkArr(t){ var m=String(t||"").match(/\d+(?:[.,]\d+)?/g)||[]; return m.slice(0,3).map(numES); }
+// unidades fertilizantes por hectárea (solo con kg o t: en litros haría falta la densidad)
+function ufHa(r){ var ha=haDe(r.fincas), q=numES(r.cant)||0, k=r.unid==="kg"?1:r.unid==="t"?1000:0, n=npkArr(r.npk); if(!(ha>0)||!k||!n.length) return null; return n.map(function(x){ return q*k*x/100/ha; }); }
+function selFincasHTML(sel){
+  var vars={}; S.fincas.forEach(function(f){ vars[f.var||"(sin variedad)"]=1; });
+  return '<div class="fsel"><div class="row" style="margin-bottom:8px"><button type="button" class="btn ghost sm" data-fs="all">Todas</button><button type="button" class="btn ghost sm" data-fs="none">Ninguna</button>'+(S.trat.length?'<button type="button" class="btn ghost sm" data-fs="ult">Las del último tratamiento</button>':'')+'<select data-fs="var" class="fsel-v"><option value="">Marcar una variedad…</option>'+Object.keys(vars).sort().map(function(v){return '<option>'+esc(v)+'</option>';}).join("")+'</select></div><div class="fsel-l">'+
+    S.fincas.map(function(f){ var on=sel.indexOf(f.id)>=0; return '<label class="fin'+(on?" on":"")+'"><input type="checkbox" data-rf="'+f.id+'"'+(on?" checked":"")+'><div class="grow"><div class="t1">'+esc(f.nf)+' · '+esc(f.var||"Sin variedad")+'</div><div class="t2">'+esc(f.term)+(f.partida?' · '+esc(f.partida):'')+' · SIGPAC '+esc(f.sigpac)+'</div></div><div class="ha">'+fmt(haF(f),4)+' ha</div></label>'; }).join("")+'</div><p class="mini" id="fsRes" style="margin:6px 2px 0"></p></div>';
+}
+function enlazarSelFincas(R,onChange){
+  var pinta=function(){ $$("[data-rf]").forEach(function(c){ var on=R.fincas.indexOf(c.getAttribute("data-rf"))>=0; c.checked=on; c.closest(".fin").classList.toggle("on",on); }); $("#fsRes").innerHTML='<b>'+R.fincas.length+'</b> fincas · <b>'+fmt(haDe(R.fincas),4)+' ha</b>'; if(onChange) onChange(); };
+  $$("[data-rf]").forEach(function(c){ c.onchange=function(){ var id=c.getAttribute("data-rf"), i=R.fincas.indexOf(id); if(c.checked&&i<0) R.fincas.push(id); if(!c.checked&&i>=0) R.fincas.splice(i,1); pinta(); }; });
+  $$("[data-fs]").forEach(function(b){ var k=b.getAttribute("data-fs"); if(k==="var"){ b.onchange=function(){ var v=b.value; if(!v) return; S.fincas.forEach(function(f){ if((f.var||"(sin variedad)")===v&&R.fincas.indexOf(f.id)<0) R.fincas.push(f.id); }); b.value=""; pinta(); }; return; }
+    b.onclick=function(){ if(k==="all") R.fincas=S.fincas.map(function(f){return f.id;}); if(k==="none") R.fincas=[]; if(k==="ult") R.fincas=S.trat[S.trat.length-1].fincas.slice(); pinta(); }; });
+  pinta();
+}
+// hoja para crear o editar un abonado (kind="abon") o una labor (kind="lab")
+function hojaRegistro(kind,id,fincasIni){
+  var L=S[kind], R=id? JSON.parse(JSON.stringify(L.filter(function(x){return x.id===id;})[0])) : (kind==="abon"? {id:uid(),fecha:iso(new Date()),fincas:(fincasIni||[]).slice(),nombre:"",npk:"",cant:"",unid:"kg",metodo:"",obs:""} : {id:uid(),fecha:iso(new Date()),fincas:(fincasIni||[]).slice(),tipo:"",m3:"",obs:""});
+  var ab=kind==="abon", ferts={}; S.compras.forEach(function(c){ if(c.tipo==="fert") ferts[c.nombre]=c.npk||""; }); S.abon.forEach(function(a){ if(a.nombre&&!(a.nombre in ferts)) ferts[a.nombre]=a.npk||""; });
+  var h='<div class="phead"><div class="top"><div style="flex:1"><h2>'+(ab?(id?"Editar abonado":"Nuevo abonado"):(id?"Editar labor":"Nueva labor"))+'</h2><div class="sub">'+(ab?"Abonos, enmiendas y fertirrigación: fecha, parcelas, producto y cantidad.":"Riego, poda, siega y otras operaciones de cultivo.")+'</div></div><button class="ibtn" id="xClose">Cerrar</button></div></div><div class="pbody"><div class="card"><div class="form">'+
+    '<label class="f">Fecha *<input type="date" id="rFecha" value="'+esc(R.fecha)+'"></label>'+
+    (ab? '<label class="f">Método de aplicación *<select id="rMet"><option value=""></option>'+METODOS.map(function(m){return '<option'+(R.metodo===m?" selected":"")+'>'+m+'</option>';}).join("")+'</select></label>'+
+         '<label class="f">Producto (abono) *<input id="rNom" list="dlFert" value="'+esc(R.nombre)+'" placeholder="Ej. Nitrato potásico"><datalist id="dlFert">'+Object.keys(ferts).map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist></label>'+
+         '<label class="f">Riqueza N-P-K (%)<input id="rNpk" value="'+esc(R.npk)+'" placeholder="Ej. 13-0-46"></label>'+
+         '<label class="f">Cantidad total aplicada *<span class="unit"><input id="rCant" inputmode="decimal" value="'+esc(R.cant)+'"><select id="rUni">'+["kg","t","L","m3"].map(function(u){return '<option'+(R.unid===u?" selected":"")+'>'+u+'</option>';}).join("")+'</select></span></label>'+
+         '<div class="mini" id="rUF" style="align-self:end"></div>'
+       : '<label class="f">Labor *<select id="rTipo"><option value=""></option>'+LABORES.map(function(m){return '<option'+(R.tipo===m?" selected":"")+'>'+m+'</option>';}).join("")+'</select></label>'+
+         '<label class="f" id="rM3w">Volumen de riego (m³ en total)<input id="rM3" inputmode="decimal" value="'+esc(R.m3||"")+'"></label>')+
+    '<label class="f full">Observaciones'+(ab?'':' (qué se ha hecho)')+'<input id="rObs" value="'+esc(R.obs||"")+'"></label></div></div>'+
+    '<div class="sec"><h3>Parcelas *</h3>'+selFincasHTML(R.fincas)+'</div>'+
+    '<div class="row" style="margin:14px 0 6px"><button class="btn acc" id="rOk">Guardar '+(ab?"abonado":"labor")+'</button>'+(id?'<button class="btn ghost" id="rDel">Borrar</button>':'')+'<span class="mini" id="rMsg"></span></div></div>';
+  $("#panel").innerHTML=h; $("#sheet").classList.add("open"); $("#xClose").onclick=cerrar;
+  var lee=function(){ R.fecha=$("#rFecha").value; R.obs=$("#rObs").value.trim(); if(ab){ R.metodo=$("#rMet").value; R.nombre=$("#rNom").value.trim(); R.npk=$("#rNpk").value.trim(); R.cant=$("#rCant").value; R.unid=$("#rUni").value; } else { R.tipo=$("#rTipo").value; R.m3=$("#rM3").value; } };
+  var calc=function(){ lee(); if(ab){ var u=ufHa(R), ha=haDe(R.fincas), q=numES(R.cant); $("#rUF").innerHTML=(ha>0&&q>0? fmt(q/ha,2)+' '+esc(R.unid)+'/ha':'')+(u? '<br>Unidades fertilizantes: <b>'+["N","P₂O₅","K₂O"].map(function(e,i){ return u[i]!=null? fmt(u[i],1)+' '+e : ""; }).filter(Boolean).join(" · ")+'</b> kg/ha':''); } else { $("#rM3w").style.display=R.tipo==="Riego"?"":"none"; } };
+  ["#rFecha","#rObs","#rMet","#rNom","#rNpk","#rCant","#rUni","#rTipo","#rM3"].forEach(function(q){ var e=$(q); if(e) e.addEventListener(e.tagName==="SELECT"?"change":"input",calc); });
+  if(ab) $("#rNom").addEventListener("change",function(){ var n=this.value.trim(); if(ferts[n]&&!$("#rNpk").value) { $("#rNpk").value=ferts[n]; calc(); } });
+  enlazarSelFincas(R,calc);
+  $("#rOk").onclick=function(){ lee(); var falta=[]; if(!R.fecha) falta.push("fecha"); if(!R.fincas.length) falta.push("parcelas");
+    if(ab){ if(!R.nombre) falta.push("producto"); if(!(numES(R.cant)>0)) falta.push("cantidad"); if(!R.metodo) falta.push("método"); } else { if(!R.tipo) falta.push("labor"); if(R.tipo==="Otra labor"&&!R.obs) falta.push("qué labor (observaciones)"); }
+    if(falta.length){ $("#rMsg").innerHTML='<b style="color:#b3261e">Falta: '+esc(falta.join(", "))+'</b>'; return; }
+    var i=L.map(function(x){return x.id;}).indexOf(R.id); if(i>=0) L[i]=R; else L.push(R); L.sort(function(a,b){ return a.fecha<b.fecha?-1:1; });
+    guardar(); cerrar(); toast(ab?"Abonado guardado":"Labor guardada"); SEL={}; if(STEP==="cuaderno") VIEWS.cuaderno(); else ir("cuaderno"); };
+  if($("#rDel")) $("#rDel").onclick=function(){ if(this.textContent!=="Confirmar borrado"){ this.textContent="Confirmar borrado"; this.style.color="#b3261e"; return; } S[kind]=L.filter(function(x){return x.id!==R.id;}); guardar(); cerrar(); VIEWS.cuaderno(); };
+  calc();
+}
+function regFertHTML(){
+  var h='<div class="sec"><h3>Fertilización</h3>';
+  if(!S.abon.length) h+='<p class="hint">Sin abonados apuntados en esta campaña.</p>';
+  else h+='<div class="card list">'+S.abon.slice().reverse().map(function(a){ var u=ufHa(a), ha=haDe(a.fincas); return '<div class="it reg" data-ab="'+a.id+'"><div class="grow"><div class="t1">'+fdate(a.fecha)+' · '+esc(a.nombre)+(a.npk?' <span class="tag t-mut">'+esc(a.npk)+'</span>':'')+'</div><div class="t2">'+esc(a.metodo)+' · '+a.fincas.length+' fincas · '+fmt(ha,2)+' ha'+(u&&u[0]!=null?' · '+fmt(u[0],1)+' UF N/ha':'')+'</div></div><b>'+fmt(numES(a.cant),2)+' '+esc(a.unid)+'</b><span class="chev" aria-hidden="true">›</span></div>'; }).join("")+'</div>';
+  h+='<button class="btn ghost" id="bAbon">+ Nuevo abonado</button></div>';
+  h+='<div class="sec"><h3>Labores</h3>';
+  if(!S.lab.length) h+='<p class="hint">Sin labores apuntadas en esta campaña.</p>';
+  else h+='<div class="card list">'+S.lab.slice().reverse().map(function(l){ return '<div class="it reg" data-lb="'+l.id+'"><div class="grow"><div class="t1">'+fdate(l.fecha)+' · '+esc(l.tipo)+'</div><div class="t2">'+l.fincas.length+' fincas · '+fmt(haDe(l.fincas),2)+' ha'+(l.obs?' · '+esc(l.obs):'')+'</div></div>'+(l.tipo==="Riego"&&l.m3?'<b>'+fmt(numES(l.m3),0)+' m³</b>':'')+'<span class="chev" aria-hidden="true">›</span></div>'; }).join("")+'</div>';
+  h+='<button class="btn ghost" id="bLab">+ Nueva labor</button></div>';
+  return h;
+}
+function enlazarRegFert(){
+  $("#bAbon").onclick=function(){ hojaRegistro("abon"); }; $("#bLab").onclick=function(){ hojaRegistro("lab"); };
+  $$("[data-ab]").forEach(function(d){ d.onclick=function(){ hojaRegistro("abon",d.getAttribute("data-ab")); }; });
+  $$("[data-lb]").forEach(function(d){ d.onclick=function(){ hojaRegistro("lab",d.getAttribute("data-lb")); }; });
+}
+
+/* ===================== Pasar al CUE (SgaCex): cada anotación con sus campos ===================== */
+function sigTxt(f){ var g=String(f.sigpac).split(":"); return g.length>=7? "Prov "+g[0]+" · Mun "+g[1]+" · Pol "+g[4]+" · Parc "+g[5]+" · Rec "+g[6] : f.sigpac; }
+function anotaciones(){
+  var A=[];
+  S.trat.forEach(function(t){ var fs=fincasDe(t.fincas), ha=haDe(t.fincas), ap=S.apl[+t.apl]||{}, eq=S.eq[+t.eq]||{};
+    t.prods.forEach(function(x){ if(x.tipo==="agua") return; var fito=x.tipo==="fito", q=numES(x.cant)||0;
+      A.push({key:t.id+"|"+x.id,fecha:t.fecha,tipo:fito?"Tratamiento fitosanitario":"Fertilización",fs:fs,campos:fito? [
+        ["Fecha",fdate(t.fecha)],["Parcelas (SIGPAC)",null],["Cultivo",cultTxt(fs)],["Superficie tratada",fmt(ha,4)+" ha"],["Problema fitosanitario",x.plaga||""],
+        ["Producto",x.nombre],["Nº de registro",x.r],["Dosis",ha>0?fmt(q/ha,3)+" "+x.unid+"/ha":""],["Cantidad total",fmt(q,3)+" "+x.unid],["Volumen de caldo",fmt(numES(t.caldo)||0,0)+" L/ha"],
+        ["Aplicador",(ap.nombre||"")+(ap.ropo?" · ROPO "+ap.ropo:"")],["Equipo",(eq.desc||"")+(eq.roma?" · ROMA "+eq.roma:"")],["Eficacia",t.efic||"(pendiente)"],["Asesor",S.ase.asesor?(S.ase.asesor+" · ROPO "+(S.ase.ropo||"")):""],["Observaciones",t.obs||""]]
+      : [["Fecha",fdate(t.fecha)],["Parcelas (SIGPAC)",null],["Cultivo",cultTxt(fs)],["Superficie",fmt(ha,4)+" ha"],["Producto",x.nombre],["Riqueza N-P-K",x.npk||""],["Cantidad total",fmt(q,3)+" "+x.unid],["Dosis",ha>0?fmt(q/ha,3)+" "+x.unid+"/ha":""],["Método","Junto con el tratamiento (foliar)"]]}); }); });
+  S.abon.forEach(function(a){ var fs=fincasDe(a.fincas), ha=haDe(a.fincas), q=numES(a.cant)||0, u=ufHa(a);
+    A.push({key:"ab|"+a.id,fecha:a.fecha,tipo:"Fertilización",fs:fs,campos:[["Fecha",fdate(a.fecha)],["Parcelas (SIGPAC)",null],["Cultivo",cultTxt(fs)],["Superficie",fmt(ha,4)+" ha"],["Tipo de fertilizante",a.metodo==="Enmienda orgánica"?"Orgánico":"Mineral"],["Producto",a.nombre],["Riqueza N-P-K",a.npk||""],["Cantidad total",fmt(q,3)+" "+a.unid],["Dosis",ha>0?fmt(q/ha,3)+" "+a.unid+"/ha":""],["Unidades fertilizantes",u?["N","P₂O₅","K₂O"].map(function(e,i){ return u[i]!=null?fmt(u[i],1)+" "+e:""; }).filter(Boolean).join(" · ")+" kg/ha":""],["Método de aplicación",a.metodo],["Observaciones",a.obs||""]]}); });
+  S.lab.forEach(function(l){ var fs=fincasDe(l.fincas), ha=haDe(l.fincas);
+    A.push({key:"lb|"+l.id,fecha:l.fecha,tipo:"Labor: "+l.tipo,fs:fs,campos:[["Fecha",fdate(l.fecha)],["Parcelas (SIGPAC)",null],["Cultivo",cultTxt(fs)],["Superficie",fmt(ha,4)+" ha"],["Labor",l.tipo],["Volumen de riego",l.tipo==="Riego"&&l.m3?fmt(numES(l.m3),0)+" m³":""],["Observaciones",l.obs||""]]}); });
+  A.sort(function(a,b){ return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0; });
+  return A;
+}
+function cultTxt(fs){ var o={}; fs.forEach(function(f){ var k=(espF(f)||"Cítricos")+" "+(f.var||""); o[k.trim()]=1; }); return Object.keys(o).join(", "); }
+function textoAnot(a){ return a.tipo.toUpperCase()+"\n"+a.campos.filter(function(c){return c[1]!==""&&c[1]!=null||c[1]===null;}).map(function(c){ return c[1]===null? c[0]+":\n"+a.fs.map(function(f){ return "  - "+sigTxt(f)+" ("+fmt(haF(f),4)+" ha, finca "+f.nf+")"; }).join("\n") : c[0]+": "+c[1]; }).join("\n"); }
+function copiar(t,ok){ var hecho=function(){ toast(ok||"Copiado"); }; if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(hecho,function(){ alt(); }); else alt();
+  function alt(){ var x=document.createElement("textarea"); x.value=t; x.style.position="fixed"; x.style.opacity="0"; document.body.appendChild(x); x.select(); try{ document.execCommand("copy"); hecho(); }catch(e){ toast("No se ha podido copiar"); } x.remove(); } }
+var CUEVER=false;
+function cueGuiaHTML(){
+  var A=anotaciones(), pas=S.cue||{}, n=A.filter(function(a){return pas[a.key];}).length;
+  var h='<div class="sec"><h3>Pasar al CUE (SgaCex)</h3><div class="card"><div class="cueg-h"><div class="grow"><div class="t1">'+n+' de '+A.length+' anotaciones pasadas a SgaCex</div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+A.length+'" aria-valuenow="'+n+'"><span style="width:'+(A.length?Math.round(100*n/A.length):0)+'%"></span></div></div><a class="btn" href="'+CUE_URL+'" target="_blank" rel="noopener">Abrir SgaCex ↗</a></div>'+
+    '<ol class="pasos mini"><li>Abra SgaCex y entre con CIP, Cl@ve o certificado digital.</li><li>Vaya a su explotación y elija «Cuaderno de explotación».</li><li>Para cada anotación de abajo, cree el registro del mismo tipo y copie los datos en el mismo orden.</li><li>Márquela como pasada para no repetirla.</li></ol>'+
+    '<p class="mini">SgaCex no permite que el agricultor importe un archivo: los datos se meten a mano. Esta lista se los da ya ordenados.</p>';
+  if(!A.length) h+='<p class="hint">Todavía no hay anotaciones.</p>';
+  else { h+='<div class="row" style="margin:6px 0 10px"><button type="button" class="btn ghost sm" id="bCueVer">'+(CUEVER?"Ocultar las ya pasadas":"Ver también las ya pasadas")+'</button><button type="button" class="btn ghost sm" id="bCueCsv">Descargar hoja para el CUE (Excel)</button></div>';
+    A.forEach(function(a,i){ var hecho=!!pas[a.key]; if(hecho&&!CUEVER) return;
+      h+='<details class="anot'+(hecho?" hecho":"")+'"><summary><span class="anot-t">'+fdate(a.fecha)+' · '+esc(a.tipo)+'</span><span class="anot-s">'+esc(((a.campos.filter(function(c){return c[0]==="Producto"||(/^Labor/.test(a.tipo)&&c[0]==="Observaciones"&&c[1]);})[0]||["",""])[1]+" · ").replace(/^ · $/,""))+a.fs.length+' parcela'+(a.fs.length>1?"s":"")+'</span>'+(hecho?'<span class="tag t-ok">Pasada</span>':'')+'</summary><dl class="anot-d">'+
+        a.campos.filter(function(c){ return c[1]!==""; }).map(function(c){ return '<dt>'+esc(c[0])+'</dt><dd>'+(c[1]===null? '<ul>'+a.fs.map(function(f){ return '<li>'+esc(sigTxt(f))+' <span class="mini">· '+fmt(haF(f),4)+' ha · finca '+esc(f.nf)+'</span></li>'; }).join("")+'</ul>' : esc(c[1]))+'</dd>'; }).join("")+
+        '</dl><div class="row"><button type="button" class="btn ghost sm" data-cpy="'+i+'">Copiar los datos</button><label class="mini chkp"><input type="checkbox" data-pas="'+esc(a.key)+'"'+(hecho?" checked":"")+'> Ya está pasada a SgaCex</label></div></details>'; }); }
+  return h+'</div></div>';
+}
+function enlazarCueGuia(){
+  var A=anotaciones();
+  $$("[data-cpy]").forEach(function(b){ b.onclick=function(){ copiar(textoAnot(A[+b.getAttribute("data-cpy")]),"Datos copiados: péguelos o téngalos a la vista en SgaCex"); }; });
+  $$("[data-pas]").forEach(function(c){ c.onchange=function(){ S.cue=S.cue||{}; if(c.checked) S.cue[c.getAttribute("data-pas")]=1; else delete S.cue[c.getAttribute("data-pas")]; guardar(); var y=window.scrollY; VIEWS.cuaderno(); window.scrollTo(0,y); }; });
+  if($("#bCueVer")) $("#bCueVer").onclick=function(){ CUEVER=!CUEVER; var y=window.scrollY; VIEWS.cuaderno(); window.scrollTo(0,y); };
+  if($("#bCueCsv")) $("#bCueCsv").onclick=function(){ var cols=["Tipo","Fecha","Provincia","Municipio","Agregado","Zona","Polígono","Parcela","Recinto","Nº finca","Superficie recinto (ha)","Especie","Variedad","Superficie de la anotación (ha)","Producto / labor","Nº registro","Problema fitosanitario","Riqueza N-P-K","Cantidad total","Unidad","Dosis por ha","Caldo L/ha","Método","Aplicador","ROPO aplicador","Equipo","ROMA","Eficacia","Observaciones"], rows=[cols];
+    var cv=function(a,k){ var c=a.campos.filter(function(z){return z[0]===k;})[0]; return c?c[1]:""; };
+    A.forEach(function(a){ a.fs.forEach(function(f){ var g=String(f.sigpac).split(":"), tc=cv(a,"Cantidad total").split(" ");
+      rows.push([a.tipo,cv(a,"Fecha"),g[0]||"",g[1]||"",g[2]||"",g[3]||"",g[4]||"",g[5]||"",g[6]||"",f.nf,fmt(haF(f),4),espF(f),f.var,(cv(a,"Superficie tratada")||cv(a,"Superficie")).replace(" ha",""),cv(a,"Producto")||cv(a,"Labor"),cv(a,"Nº de registro"),cv(a,"Problema fitosanitario"),cv(a,"Riqueza N-P-K"),tc[0]||cv(a,"Volumen de riego").split(" ")[0]||"",tc[1]||(cv(a,"Volumen de riego")?"m3":""),cv(a,"Dosis"),cv(a,"Volumen de caldo").replace(" L/ha",""),cv(a,"Método de aplicación")||cv(a,"Método"),cv(a,"Aplicador").split(" · ROPO ")[0],cv(a,"Aplicador").split(" · ROPO ")[1]||"",cv(a,"Equipo").split(" · ROMA ")[0],cv(a,"Equipo").split(" · ROMA ")[1]||"",cv(a,"Eficacia"),cv(a,"Observaciones")]); }); });
+    descargar(nombreArchivo("Hoja_CUE")+".csv","﻿"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c); return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\r\n"),"text/csv"); };
+}
+
+/* ===================== Enlaces de consulta y trámites (comprobados el 01/12/2026) ===================== */
+var ENLACES=[
+  ["Trámites del CUE",[
+    ["SgaCex · Cuaderno digital (CUE)","Rellenar y guardar el CUE de su explotación. Entrada con CIP, Cl@ve o certificado.",CUE_URL],
+    ["Alta o cambios en el Registro de Explotaciones (REA)","Trámite 22630 de la Generalitat (incluye REGEPA).","https://sede.gva.es/es/detall-tramit?id_proc=22630"],
+    ["Consultar mi código SIEX","Portal público del FEGA: se busca con el NIF.","https://www3.sede.fega.gob.es/bdcsixpor/busqueda-nif"],
+    ["Sede electrónica de la Generalitat","Presentar escritos y documentos ante la Conselleria.","https://sede.gva.es/es/inici"]]],
+  ["Consultas",[
+    ["Dudas sobre el CUE","Correo de la Generalitat para el cuaderno digital.","mailto:cue@gva.es"],
+    ["Dudas sobre el SIEX y el REA","Correo de la Generalitat para el registro de explotaciones.","mailto:siex@gva.es"],
+    ["Acceso a REA y CUE por comunidad (FEGA)","Contactos oficiales de cada comunidad autónoma.","https://www.fega.gob.es/es/siex/acceso-a-a-rea-y-cue"],
+    ["Portal Agrari (Generalitat)","Información agraria de la Conselleria y modelo de cuaderno.","https://portalagrari.gva.es"]]],
+  ["Productos y aplicadores",[
+    ["Registro de Productos Fitosanitarios (MAPA)","Fichas, usos autorizados, dosis y estado de cada producto.","https://www.mapa.gob.es/es/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/registro-productos"],
+    ["Registro ROPO (MAPA)","Comprobar el carné y el nº ROPO de aplicadores y asesores.","https://www.mapa.gob.es/es/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/ropo"]]]];
+function enlacesHTML(){ return '<div class="sec"><h3>Consultas y trámites</h3><div class="card enl">'+ENLACES.map(function(g){ return '<div class="enl-g"><div class="enl-h">'+esc(g[0])+'</div>'+g[1].map(function(e){ var mail=/^mailto:/.test(e[2]); return '<a class="enl-a" href="'+e[2]+'"'+(mail?'':' target="_blank" rel="noopener"')+'><span class="grow"><b>'+esc(e[0])+'</b><span>'+esc(e[1])+(mail?' · '+esc(e[2].slice(7)):'')+'</span></span><span class="enl-i" aria-hidden="true">'+(mail?'✉':'↗')+'</span></a>'; }).join("")+'</div>'; }).join("")+'</div></div>'; }
+
 /* ---- Paso 4: cuaderno ---- */
 VIEWS.cuaderno=function(){
   var F=faltasSocio(), h='<h2 class="t">Cuaderno de la campaña '+esc(S.tit.campana)+'</h2>';
   if(F.length) h+='<div class="alert a-warn"><b>Faltan datos obligatorios del socio</b>'+esc(F.join("; "))+'. <a href="#" id="aSoc">Completar</a></div>';
+  h+='<div class="sec" style="margin-top:6px"><h3>Tratamientos fitosanitarios</h3></div>';
   if(!S.trat.length) h+='<p class="hint">Aún no hay tratamientos. Elija fincas y añada el primero.</p>';
   S.trat.slice().reverse().forEach(function(t){
     var fs=fincasDe(t.fincas), ha=fs.reduce(function(a,f){return a+haF(f);},0), chs=[];
@@ -1731,14 +2035,17 @@ VIEWS.cuaderno=function(){
       t.prods.map(function(x){ return '<div class="it"><div class="grow"><div class="t1">'+esc(x.nombre)+'</div><div class="t2">'+(x.tipo==="fito"?"Nº "+esc(x.r)+" · "+esc(x.plaga||""):({fert:"Fertilizante",agua:"Agua de riego",otro:"Otro"})[x.tipo])+'</div></div><b>'+fmt(numES(x.cant),2)+' '+esc(x.unid)+'</b></div>'; }).join("")+
       '</div>'+(nv==="err"?chkHTML(chs.filter(function(c){return c.n==="err";})):'')+(nv==="warn"?'<details><summary class="mini" style="cursor:pointer;margin-top:6px">Ver avisos</summary>'+chkHTML(chs.filter(function(c){return c.n==="warn";}))+'</details>':'')+'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-ed="'+t.id+'">Editar</button><button class="btn ghost sm" data-rep="'+t.id+'">Repetir en otra fecha</button><span style="flex:1"></span><button class="btn ghost sm" data-bor="'+t.id+'">Borrar</button></div></div>';
   });
+  h+=regFertHTML();
   var inv=inventario(), ks=Object.keys(inv).filter(function(k){return inv[k].comprado>0;});
   if(ks.length) h+='<div class="sec"><h3>Inventario del socio</h3><div class="card list">'+ks.map(function(k){ var x=inv[k], q=x.comprado-x.aplicado; return '<div class="it"><div class="grow"><div class="t1">'+esc(x.nombre)+'</div><div class="t2">Comprado '+fmt(x.comprado,2)+' · aplicado '+fmt(x.aplicado,2)+'</div></div><b style="color:'+(q<0?"#B3261E":"inherit")+'">'+fmt(q,2)+' '+esc(x.unid)+'</b></div>'; }).join("")+'</div></div>';
   var PE=pendientes();
-  h+='<div class="sec"><h3>Obligación del CUE</h3>'+cueHTML()+'</div>';
+  h+='<div class="sec"><h3>Obligación del CUE</h3>'+cueHTML()+'</div>'+cueGuiaHTML();
   h+='<div class="sec"><h3>Descargar el cuaderno</h3><div class="card">'+(PE.length?'<div class="alert a-warn" style="margin-top:0"><b>'+PE.length+' dato(s) obligatorio(s) sin rellenar</b>Saldrán en amarillo como PENDIENTE en el Word y en el PDF: '+esc(PE.slice(0,8).join("; "))+(PE.length>8?"…":"")+'</div>':'<div class="alert a-ok" style="margin-top:0"><b>Datos obligatorios completos</b></div>')+
-    '<div class="row"><button class="btn acc" id="bWord">Cuaderno oficial (Word)</button><button class="btn" id="bPdf">Copia en PDF</button><button class="btn ghost" id="bCsv">Tratamientos en Excel</button></div></div></div>';
+    '<div class="row"><button class="btn acc" id="bWord">Cuaderno oficial (Word)</button><button class="btn" id="bPdf">Copia en PDF</button><button class="btn ghost" id="bCsv">Todo en Excel</button></div></div></div>';
   h+='<div class="sec"><h3>Copia de seguridad</h3><div class="card"><p class="mini" style="margin-top:0">Los datos se guardan en este móvil u ordenador. La copia de seguridad es un archivo con todo lo que ha rellenado: sirve para pasarlo a otro dispositivo o enviárselo al técnico, que lo abre aquí con «Abrir copia».</p><div class="row"><button class="btn ghost sm" id="bJson">Guardar copia de seguridad</button><label class="btn ghost sm" style="display:inline-block">Abrir copia<input type="file" id="fJson" accept=".json" style="display:none"></label></div></div></div>';
+  h+=enlacesHTML();
   $("#view").innerHTML=h;
+  enlazarRegFert(); enlazarCueGuia();
   if($("#aSoc")) $("#aSoc").onclick=function(e){ e.preventDefault(); ir("socio"); };
   $$("[data-ed]").forEach(function(b){ b.onclick=function(){ var t=S.trat.filter(function(x){return x.id===b.getAttribute("data-ed");})[0]; T=JSON.parse(JSON.stringify(t)); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); }; });
   $$("[data-rep]").forEach(function(b){ b.onclick=function(){ var t=S.trat.filter(function(x){return x.id===b.getAttribute("data-rep");})[0]; T=JSON.parse(JSON.stringify(t)); T.id=uid(); T.fecha=iso(new Date()); T.prods.forEach(function(x){x.id=uid(); x.compra="";}); SEL={}; T.fincas.forEach(function(id){SEL[id]=1;}); ir("trat"); }; });
@@ -1747,6 +2054,8 @@ VIEWS.cuaderno=function(){
   $("#bWord").onclick=function(){ exportWord(this); }; $("#bPdf").onclick=function(){ exportPdf(this); };
   $("#bCsv").onclick=function(){ var rows=[["Fecha","Nº finca","Término","SIGPAC","Variedad","Superficie ha","Tipo","Producto","Nº registro","Plaga","Cantidad","Unidad","Caldo L/ha","Aplicador","Equipo"]];
     S.trat.forEach(function(t){ fincasDe(t.fincas).forEach(function(f){ t.prods.forEach(function(x){ rows.push([fdate(t.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),x.tipo,x.nombre,x.r||"",x.plaga||"",fmt(numES(x.cant),3),x.unid,t.caldo,(S.apl[+t.apl]||{}).nombre||"",(S.eq[+t.eq]||{}).desc||""]); }); }); });
+    S.abon.forEach(function(a){ fincasDe(a.fincas).forEach(function(f){ rows.push([fdate(a.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),"abonado · "+a.metodo,a.nombre+(a.npk?" ("+a.npk+")":""),"","",fmt(numES(a.cant),3),a.unid,"","",""]); }); });
+    S.lab.forEach(function(l){ fincasDe(l.fincas).forEach(function(f){ rows.push([fdate(l.fecha),f.nf,f.term,f.sigpac,f.var,fmt(haF(f),4),"labor",l.tipo+(l.obs?" · "+l.obs:""),"","",l.m3?fmt(numES(l.m3),0):"",l.m3?"m3":"","","",""]); }); });
     descargar("Tratamientos_"+S.dni+".csv","﻿"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c); return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\r\n"),"text/csv"); };
   $("#fJson").onchange=function(){ var f=this.files[0]; if(!f) return; f.text().then(function(t){ var o=JSON.parse(t); if(!o.dni||!o.fincas) throw new Error("archivo no válido"); S=migrar(o); guardar(); pintarPasos(); toast("Copia cargada: "+o.dni); VIEWS.cuaderno(); }).catch(function(e){ toast("No se ha podido abrir: "+e.message); }); };
   barra('<span class="grow">'+S.trat.length+' tratamiento(s)</span><button class="btn acc" id="bNuevo">+ Nuevo tratamiento</button>');
@@ -1790,6 +2099,10 @@ function filasOficiales(){
         O.trat.push([idsTxt(g.map(function(f){return f.id;})),espF(g[0]),g[0].var,fdate(tr.fecha),fmt(sup,4),String(x.plaga||"").split(/,|\s{2,}/)[0].trim(),tr.apl!==""&&tr.apl!=null?(+tr.apl+1):"",tr.eq!==""&&tr.eq!=null?(+tr.eq+1):"",x.nombre,x.r||"",dh?fmt(dh,3)+" "+x.unid+"/ha":"",tr.efic||"",tr.obs||""]); });
     });
   });
+  (S.abon||[]).forEach(function(a){ var ha=haDe(a.fincas), q=numES(a.cant)||0; O.fert.push([fdate(a.fecha),idsTxt(a.fincas),fmt(ha,4),"Fertilizante · "+a.metodo,a.nombre,a.npk||"",fmt(q,3)+" "+a.unid,ha>0?fmt(q/ha,3)+" "+a.unid+"/ha":""]); });
+  (S.lab||[]).forEach(function(l){ if(l.tipo==="Riego"&&l.m3){ var ha=haDe(l.fincas), q=numES(l.m3)||0; O.fert.push([fdate(l.fecha),idsTxt(l.fincas),fmt(ha,4),"Agua de riego","Riego","",fmt(q,0)+" m3",ha>0?fmt(q/ha,1)+" m3/ha":""]); } });
+  O.fert.sort(function(a,b){ var f=function(d){ return d.split("/").reverse().join(""); }; return f(a[0])<f(b[0])?-1:1; });
+  O.lab=(S.lab||[]).map(function(l){ return [fdate(l.fecha),idsTxt(l.fincas),fmt(haDe(l.fincas),4),l.tipo,l.tipo==="Riego"&&l.m3?fmt(numES(l.m3),0):"",l.obs||""]; });
   return {t:t,O:O};
 }
 function pendientes(){
@@ -1929,6 +2242,7 @@ function exportPdf(btn){
     d.addPage(); y=14; titulo("3.1 Registro de actuaciones fitosanitarias en la parcela");
     tabla(["Parcelas","Especie","Variedad","Fecha","Sup. tratada (ha)","Problemática / plaga","Aplicador","Equipo","Producto","Nº registro","Dosis","Eficacia","Observaciones"],O.trat,req([3,4,5,6,7,8,9,10,11]),1);
     if(O.fert.length){ titulo("Fertilización y riego"); tabla(["Fecha","Parcelas","Sup. (ha)","Tipo","Producto","Riqueza N-P-K","Cantidad","Por ha"],O.fert,null,0); }
+    if(O.lab.length){ titulo("Labores"); tabla(["Fecha","Parcelas","Sup. (ha)","Labor","Riego (m³)","Observaciones"],O.lab,null,0); }
     titulo("5. Registro de cosecha comercializada"); tabla(["Fecha","Producto","Cantidad (kg)","Parcelas","Nº albarán","Nº lote","Cliente","NIF cliente","Dirección"],[],req([0,1,2,3,6,7,8],true),1);
     var PE=pendientes(); if(PE.length){ titulo("Datos obligatorios pendientes"); tabla(["Pendiente"],PE.map(function(x){return [x];}),null,0); }
     pie();
@@ -1982,7 +2296,7 @@ var FAQ=[
 {p:"socio",q:"Pongo mi DNI y no me encuentra",k:"dni no encuentra no sale error buscar nif letra",a:"Escríbalo con la letra final y sin puntos ni guiones, por ejemplo 12345678Z. Tiene que ser el DNI del titular de la explotación, que es como figura en la cooperativa. Si aun así no sale, puede que no esté en el parcelario de este año: avise al técnico.",ir:"socio"},
 {p:"socio",q:"La explotación está a nombre de una sociedad",k:"sociedad empresa cif sl cb comunidad bienes",a:"Escriba el CIF de la sociedad en lugar del DNI, igual: letras y números juntos, sin guiones."},
 {p:"socio",q:"Mis datos de teléfono o domicilio están mal",k:"datos mal telefono domicilio direccion correo corregir cambiar",a:"En el paso 1 puede cambiarlos directamente encima. Se guardan solos. Si quiere que también se corrijan en la cooperativa, avise en la oficina.",ir:"socio"},
-{p:"socio",q:"¿Qué es el SIEX o el REGEPA y dónde lo encuentro?",k:"siex regepa rea registro explotacion numero codigo",a:"Es el número de registro de su explotación agraria. Lo tiene en los papeles de la PAC o se lo pueden decir en la cooperativa. Si no lo sabe, déjelo en blanco: saldrá en amarillo como PENDIENTE en el cuaderno y el técnico lo completa."},
+{p:"socio",q:"¿Qué es el SIEX o el REGEPA y dónde lo encuentro?",k:"siex regepa rea registro explotacion numero codigo",a:"Es el número de registro de su explotación agraria. Puede consultarlo usted mismo con su NIF en el portal del FEGA (enlace abajo). Si no lo encuentra, déjelo en blanco: saldrá en amarillo como PENDIENTE y lo puede completar después.",links:[["Consultar mi código SIEX", "https://www3.sede.fega.gob.es/bdcsixpor/busqueda-nif"], ["Trámite del Registro de Explotaciones (22630)", "https://sede.gva.es/es/detall-tramit?id_proc=22630"]]},
 {p:"socio",q:"¿Qué pongo en «personas que aplican»?",k:"aplicador personas aplican quien trata tratador",a:"Ponga a quien echa los tratamientos: usted mismo, un familiar o un trabajador. De cada uno hace falta el nombre, el DNI, el número de su carné de fitosanitarios (ROPO) y qué tipo de carné tiene."},
 {p:"socio",q:"¿Qué es el ROPO o el carné de fitosanitarios?",k:"ropo carne carnet fitosanitarios aplicador basico cualificado numero se encuentro",a:"Es el carné que le dieron tras hacer el curso de aplicador de fitosanitarios. El número viene en el propio carné. Si no lo encuentra, se puede consultar en la web del ROPO del Ministerio, o pregunte en la cooperativa."},
 {p:"socio",q:"No tengo carné de fitosanitarios",k:"no tengo carne sin carne caducado",a:"Para echar productos fitosanitarios hace falta el carné. Si los tratamientos se los hace la cooperativa o una empresa, ponga los datos de esa empresa o persona como aplicador. Consulte con el técnico cómo sacarse el carné."},
@@ -2007,7 +2321,7 @@ var FAQ=[
 {p:"prod",q:"¿Dónde está el número de registro?",k:"numero registro donde envase etiqueta es-",a:"En la etiqueta del envase pone «Nº de registro» o «Inscrito en el Registro Oficial de Productos Fitosanitarios con el nº…». Son 5 cifras o «ES-» y cifras."},
 {p:"prod",q:"Me sale «No cítricos» o en rojo",k:"no citricos rojo no autorizado prohibido",a:"Quiere decir que ese producto no está autorizado para cítricos. No lo use en sus naranjos o mandarinos. Si lo compró para otro cultivo, puede ignorarlo."},
 {p:"prod",q:"Me sale «Cancelado»",k:"cancelado retirado caducado anulado plazo gracia",a:"El producto ha sido retirado del Registro. Si sale con fecha, aún se puede usar hasta ese día. Pasado ese día, no se puede aplicar."},
-{p:"prod",q:"¿Cómo pongo un abono?",k:"abono fertilizante nitrato quelato abonado",a:"Pulse «+ Fertilizante», escriba el nombre y la cantidad. Los abonos también van al cuaderno.",ir:"prod"},
+{p:"prod",q:"¿Cómo pongo un abono?",k:"abono fertilizante nitrato quelato abonado",a:"Si el abono lo echó solo (fertirrigación, al suelo o foliar), pulse «+ Abonado» en el paso 3 (Fincas) o en el paso 5 (Cuaderno): fecha, parcelas, producto, riqueza N-P-K, cantidad y método. La app calcula las unidades de N, P y K por hectárea. Si lo echó mezclado en la cuba con un tratamiento, añádalo dentro del tratamiento con «+ Fertilizante».",ir:"prod"},
 {p:"prod",q:"¿En qué unidades pongo la cantidad?",k:"unidades kilos litros kg l gramos cantidad",a:"En kilos (kg) si es polvo o granulado y en litros (L) si es líquido. Ponga lo que compró en total, por ejemplo 2 envases de 5 litros = 10 L."},
 {p:"prod",q:"Me he equivocado al añadir una compra",k:"borrar compra quitar equivocado eliminar producto",a:"Abajo del paso 2 toque «Ver o borrar compras» y quite la que esté mal. Después vuelva a añadirla bien.",ir:"prod"},
 {p:"prod",q:"Tengo producto de la campaña pasada",k:"sobrante campaña pasada año anterior quedaba almacen",a:"Añádalo como si fuera una compra, con la cantidad que le queda. Si no tiene la factura, use el buscador."},
@@ -2029,25 +2343,25 @@ var FAQ=[
 {p:"trat",q:"Se me olvidó apuntarlo y ya han pasado días",k:"olvide olvidado pasado dias tarde atrasado",a:"Póngalo ahora con la fecha real en que lo hizo. No ponga otra fecha: el cuaderno tiene que reflejar lo que pasó de verdad. Si al poner la fecha real sale algún aviso, coméntelo con el técnico."},
 {p:"trat",q:"¿Qué es el «volumen de caldo»?",k:"caldo volumen agua litros hectarea cuba mojar",a:"Son los litros de agua con el producto que echa por hectárea. Si no lo sabe: cuántas cubas ha echado × litros de la cuba, dividido entre las hectáreas tratadas. Viene puesto el que tiene su máquina."},
 {p:"trat",q:"¿Cómo añado un producto al tratamiento?",k:"añadir producto tratamiento elegir lista",a:"En «Añadir un producto disponible» elija el producto. Si tiene varios usos, elija la plaga que quería combatir. La app le propone la cantidad.",ir:"trat"},
-{p:"trat",q:"He echado dos productos juntos en la cuba",k:"mezcla dos productos juntos cuba mezclar varios",a:"Añada los dos en el mismo tratamiento, uno detrás de otro. Cada uno con su cantidad."},
+{p:"trat",q:"He echado dos productos juntos en la cuba",k:"mezcla dos productos juntos cuba mezclar varios",a:"Añada los dos en el mismo tratamiento. La app comprueba en las fichas si se pueden mezclar y si hay un volumen de caldo que valga para los dos. Si no se pueden juntar, sale en rojo y le propone hacer dos tratamientos con la cantidad y el caldo de cada uno."},
 {p:"trat",q:"¿Qué cantidad pongo?",k:"cantidad cuanto poner kilos litros gastado dosis recomendada",a:"Los kilos o litros de producto que gastó en total en esas fincas. La app le pone una cantidad recomendada según la etiqueta y las hectáreas, pero cámbiela si echó otra."},
 {p:"trat",q:"¿De dónde sale la «dosis recomendada»?",k:"dosis recomendada sale calcula de donde",a:"De la etiqueta oficial del producto: coge la dosis media autorizada para esa plaga y la multiplica por las hectáreas marcadas. Si tiene menos producto en su inventario, se lo avisa."},
-{p:"trat",q:"¿Qué significan los colores de los avisos?",k:"colores verde amarillo rojo aviso significa",a:"Verde: todo correcto según la etiqueta. Amarillo: algo a revisar (por ejemplo, dosis por debajo de la mínima). Rojo: algo que no cumple (dosis por encima de la máxima, producto no autorizado o plazo de seguridad que no se cumple). Con avisos en rojo, consulte con el técnico."},
+{p:"trat",q:"¿Qué significan los colores de los avisos?",k:"colores verde amarillo rojo aviso significa",a:"Verde (CUMPLE): todo dentro de la etiqueta. Amarillo: algo a revisar, por ejemplo dosis por debajo de la mínima. Rojo (NO CUMPLE): algo que la etiqueta no permite: dosis o caldo por encima del máximo, productos que no se pueden mezclar, producto no autorizado, demasiadas aplicaciones o poco intervalo. Debajo de cada aviso rojo tiene el valor correcto y un botón para corregirlo."},
 {p:"trat",q:"¿Qué es el plazo de seguridad?",k:"plazo seguridad dias recolectar coger fruta",a:"Son los días que tienen que pasar desde que trata hasta que se puede coger la fruta. La app le dice hasta qué día no puede recolectar."},
 {p:"trat",q:"¿Para qué me pide el inicio de recolección?",k:"inicio recoleccion cosecha fecha variedad coger",a:"Para avisarle si el plazo de seguridad de un producto llega a la cosecha. Viene puesta la fecha normal de cada variedad; cámbiela si en sus fincas se coge antes."},
 {p:"trat",q:"Me dice que he pasado el número de aplicaciones",k:"numero aplicaciones maximo veces intervalo",a:"La etiqueta solo permite echar ese producto un número de veces por campaña, o dejar unos días entre una vez y otra. Si se pasa, el aviso sale en rojo: hable con el técnico antes de volver a usarlo."},
 {p:"trat",q:"No me sale en la lista el producto que he echado",k:"no sale producto lista falta",a:"Solo salen los productos del paso 2. Vuelva al paso 2 y añádalo, o pulse «+ Otro producto que no está en la lista»."},
-{p:"trat",q:"¿Cómo apunto un riego o un abonado?",k:"riego agua abonado fertirrigacion abono",a:"En el tratamiento, añada el abono de su lista de productos, o pulse «+ Agua de riego» si solo quiere apuntar el riego."},
+{p:"trat",q:"¿Cómo apunto un riego o un abonado?",k:"riego agua abonado fertirrigacion abono",a:"Pulse «+ Labor» y elija «Riego» (puede poner los m³), o «+ Abonado» para un abonado. Están en el paso 3 (Fincas), con las fincas que tenga marcadas, y en el paso 5 (Cuaderno)."},
 {p:"trat",q:"¿Qué pongo en «Eficacia»?",k:"eficacia buena regular mala resultado",a:"Cómo le ha ido el tratamiento: Buena, Regular o Mala. Si no lo sabe aún, puede ponerlo más tarde con «Editar» en el paso 5."},
 {p:"trat",q:"¿Qué pongo en «Observaciones»?",k:"observaciones notas comentario",a:"Lo que quiera aclarar: que trató solo una parte, que llovió después, que lo hizo en dos días… No es obligatorio."},
-{p:"trat",q:"No me deja guardar el tratamiento",k:"no deja guardar boton gris falta",a:"Abajo le dice qué falta: normalmente la fecha, el aplicador, el equipo o la cantidad de algún producto. Rellénelo y el botón «Guardar tratamiento» se activará."},
+{p:"trat",q:"No me deja guardar el tratamiento",k:"no deja guardar boton gris falta",a:"Abajo le dice qué falta: normalmente la fecha, el aplicador, el equipo o la cantidad de algún producto. Si el tratamiento tiene avisos en rojo, el botón pasa a «Guardar con incumplimientos» y hay que pulsarlo dos veces: lo correcto es corregir antes con los botones de cada aviso."},
 
 /* ===== Paso 5 · Cuaderno ===== */
 {p:"cuaderno",q:"¿Cómo cambio un tratamiento ya guardado?",k:"cambiar editar modificar tratamiento guardado",a:"En el paso 5, en ese tratamiento, pulse «Editar». Haga el cambio y vuelva a guardar.",ir:"cuaderno"},
 {p:"cuaderno",q:"He hecho el mismo tratamiento otro día",k:"repetir mismo tratamiento otro dia copiar igual",a:"Pulse «Repetir en otra fecha» en ese tratamiento: se copian las fincas y los productos y solo tiene que cambiar la fecha y las cantidades."},
 {p:"cuaderno",q:"¿Cómo borro un tratamiento?",k:"borrar eliminar tratamiento quitar",a:"En el paso 5, pulse «Borrar» en ese tratamiento. Los productos vuelven a su inventario."},
 {p:"cuaderno",q:"¿Cómo saco el cuaderno para imprimirlo o firmarlo?",k:"sacar imprimir firmar descargar word cuaderno oficial",a:"En el paso 5, pulse «Cuaderno oficial (Word)». Se descarga el modelo oficial ya rellenado. Puede imprimirlo y firmarlo, o llevárselo al técnico.",ir:"cuaderno"},
-{p:"cuaderno",q:"¿Qué diferencia hay entre el Word, el PDF y el Excel?",k:"word pdf excel diferencia cual",a:"El Word es el cuaderno oficial y se puede corregir. El PDF es una copia para ver o imprimir, que no se cambia. El Excel es una lista de los tratamientos, por si la quiere ordenar o sumar."},
+{p:"cuaderno",q:"¿Qué diferencia hay entre el Word, el PDF y el Excel?",k:"word pdf excel diferencia cual",a:"El Word es el cuaderno oficial y se puede corregir. El PDF es una copia para ver o imprimir. «Todo en Excel» lista tratamientos, abonados y labores parcela por parcela. La «Hoja para el CUE» tiene los datos en el orden de SgaCex."},
 {p:"cuaderno",q:"No encuentro el archivo que he descargado",k:"no encuentro archivo descargado descargas donde",a:"Está en la carpeta «Descargas» de su móvil u ordenador. En el móvil, abra la aplicación «Archivos» o «Mis archivos» y entre en «Descargas»."},
 {p:"cuaderno",q:"Me sale algo en amarillo que pone PENDIENTE",k:"amarillo pendiente falta obligatorio",a:"Es un dato obligatorio que no ha rellenado. Arriba de los botones de descarga le dice cuál es. Puede rellenarlo en su paso, o dejarlo y que lo complete el técnico."},
 {p:"cuaderno",q:"¿Qué es la «copia de seguridad»?",k:"copia seguridad json archivo guardar",a:"Es un archivo con todo lo que ha rellenado. Sirve para no perderlo, para pasarlo a otro móvil o para enviárselo al técnico. Guárdela de vez en cuando con «Guardar copia de seguridad»."},
@@ -2056,13 +2370,24 @@ var FAQ=[
 {p:"cuaderno",q:"En el inventario me sale un número en rojo",k:"inventario rojo negativo menos queda",a:"Quiere decir que ha apuntado más producto gastado del que tenía comprado. Falta por añadir alguna compra en el paso 2 o hay una cantidad mal en un tratamiento."},
 
 /* ===== Normativa ===== */
-{p:"norma",q:"¿Es obligatorio llevar el cuaderno de campo?",k:"obligatorio ley normativa tengo que",a:"Sí. Todo agricultor que use productos fitosanitarios tiene que apuntar los tratamientos en el cuaderno de explotación, y desde el 1 de enero de 2027 en formato digital."},
+{p:"norma",q:"¿Es obligatorio llevar el cuaderno de campo?",k:"obligatorio ley normativa tengo que",a:"Sí. Todo agricultor que use productos fitosanitarios tiene que apuntar los tratamientos, y desde el 1 de enero de 2027 en formato electrónico. El CUE digital completo solo es obligatorio para quien tenga más de 5 ha de cítricos; la app se lo indica en el paso 1."},
 {p:"norma",q:"¿Cuánto tiempo tengo que guardar el cuaderno?",k:"cuanto tiempo guardar años conservar",a:"Al menos 3 años. Guarde el Word o el PDF de cada campaña y la copia de seguridad."},
 {p:"norma",q:"¿Y si viene una inspección?",k:"inspeccion inspector control conselleria guardia civil seprona",a:"Enseñe el cuaderno (el Word impreso o en el móvil) y las facturas de los productos. Lo importante es que lo apuntado sea cierto y coincida con lo que ha comprado."},
-{p:"norma",q:"¿Tengo que apuntar también los abonos?",k:"apuntar abonos fertilizantes obligatorio",a:"Sí, conviene apuntarlos: el cuaderno oficial tiene un apartado para la fertilización. Hágalo igual que un tratamiento."},
-{p:"norma",q:"¿Esto sustituye a lo que me pide la cooperativa?",k:"sustituye cooperativa papel otro cuaderno",a:"Este cuaderno es el oficial del Ministerio. Si la cooperativa o una certificación de calidad le piden otros papeles, pregunte al técnico si le sirve este."}
+{p:"norma",q:"¿Tengo que apuntar también los abonos?",k:"apuntar abonos fertilizantes obligatorio",a:"Sí: la fertilización tiene su apartado en el cuaderno oficial y en el CUE. Apúntela con «+ Abonado» (fecha, parcelas, producto, riqueza y cantidad)."},
+{p:"norma",q:"¿Esto sustituye a lo que me pide la cooperativa?",k:"sustituye cooperativa papel otro cuaderno",a:"Este cuaderno es el oficial del Ministerio. Si la cooperativa o una certificación de calidad le piden otros papeles, pregunte al técnico si le sirve este."},
+{p:"trat",q:"Me sale «NO CUMPLE» en rojo",k:"no cumple rojo incumplimiento error aviso grande",a:"Algo del tratamiento no está permitido por la etiqueta. Arriba tiene la lista: qué falla, el valor correcto en verde y un botón para corregirlo. Si dos productos no se pueden mezclar, le propone dividir en dos tratamientos ya calculados."},
+{p:"trat",q:"¿Qué es el «caldo de cultivo máximo»?",k:"caldo maximo minimo cultivo litros hectarea agua volumen",a:"Es el volumen de agua por hectárea que permite la etiqueta del producto. Si echa más caldo con una dosis en %, también echa más producto por hectárea. La app le dice el máximo (y el mínimo) y lo corrige con un botón."},
+{p:"trat",q:"Me dice que dos productos no se pueden mezclar",k:"incompatible mezclar no se pueden juntos cuba dividir dos tratamientos",a:"Lo dice la ficha oficial de uno de los productos (por ejemplo, «no se usará en combinación con otros productos» o «no mezclar con aceites»). Pulse «Dividir en 2 tratamientos»: se queda cada producto en su tratamiento, con su caldo y su cantidad. Con azufre y aceite, el segundo se pone 21 días después.",ir:"trat"},
+{p:"cuaderno",q:"¿Cómo apunto una labor (riego, poda, siega)?",k:"labor labores poda siega desbroce laboreo recoleccion riego",a:"Pulse «+ Labor» en el paso 3 (Fincas) o en el paso 5 (Cuaderno). Elija la labor, la fecha y las parcelas. En el riego puede poner los m³.",ir:"cuaderno"},
+{p:"cuaderno",q:"¿Cómo paso mis datos al CUE (SgaCex)?",k:"pasar cue sgacex subir copiar volcar digital",a:"En el paso 5, apartado «Pasar al CUE», tiene cada anotación con los datos en el mismo orden que SgaCex y un botón para copiarlos. Abra SgaCex, créela igual y márquela como pasada. Así sabe en todo momento lo que le falta.",ir:"cuaderno",links:[["Abrir SgaCex (CUE)", "https://sinapa.gva.es/SgaCex"]]},
+{p:"norma",q:"¿Tengo que subir el CUE a alguna plataforma?",k:"subir cue plataforma obligatorio hectareas 5 ha",a:"Con 5 ha de cítricos o menos, no es obligatorio subir el CUE a ninguna plataforma (aunque los tratamientos fitosanitarios hay que registrarlos en formato electrónico desde 2027). Con más de 5 ha, el CUE es obligatorio y se rellena en SgaCex. La app le dice en el paso 1 en qué caso está.",links:[["Abrir SgaCex (CUE)", "https://sinapa.gva.es/SgaCex"]]},
+{p:"norma",q:"¿Dónde se sube el CUE?",k:"donde subir cue sede tramite 96327 sgacex plataforma",a:"En SgaCex, el cuaderno digital de la Generalitat. El trámite 96327 de la sede no es para subir el CUE: sirve para que una entidad (cooperativa, técnico o empresa) se habilite para rellenar el CUE de los agricultores que se lo autoricen.",links:[["Abrir SgaCex (CUE)", "https://sinapa.gva.es/SgaCex"], ["Trámite 96327 (solo entidades)", "https://sede.gva.es/es/detall-tramit?id_proc=96327"]]},
+{p:"norma",q:"¿Cómo entro en SgaCex? No tengo Cl@ve",k:"entrar sgacex clave cip certificado contraseña acceso",a:"Se entra con CIP, con Cl@ve o con certificado digital o DNI electrónico. Cl@ve se saca por internet o en una oficina (enlace abajo). Si tiene problemas para entrar, escriba a cue@gva.es.",links:[["Abrir SgaCex (CUE)", "https://sinapa.gva.es/SgaCex"], ["Darse de alta en Cl@ve", "https://clave.gob.es/registro"], ["Escribir a cue@gva.es", "mailto:cue@gva.es"]]},
+{p:"norma",q:"¿Me puede subir el CUE la cooperativa?",k:"cooperativa subir cue por mi tecnico rellenar representante autorizar",a:"No: la cooperativa no lo va a llevar. Cada socio lo rellena en SgaCex con los datos que le prepara esta app. Una entidad solo podría hacerlo si se habilitara con el trámite 96327 y usted le firmara la autorización."},
+{p:"norma",q:"¿A quién pregunto las dudas del CUE o del SIEX?",k:"dudas consulta preguntar correo cue siex conselleria",a:"A la Generalitat: cue@gva.es para el cuaderno digital y siex@gva.es para el registro de explotaciones. En el paso 5 tiene todos los enlaces de consulta y trámites.",links:[["Escribir a cue@gva.es", "mailto:cue@gva.es"], ["Escribir a siex@gva.es", "mailto:siex@gva.es"], ["Sede electrónica de la Generalitat", "https://sede.gva.es/es/inici"]]},
+{p:"norma",q:"¿Dónde compruebo si un producto o un carné está en regla?",k:"comprobar producto registro carne ropo autorizado vigente ficha",a:"Los productos, en el Registro de Productos Fitosanitarios del Ministerio. Los carnés y el nº ROPO, en el Registro ROPO.",links:[["Registro de Productos Fitosanitarios", "https://www.mapa.gob.es/es/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/registro-productos"], ["Registro ROPO", "https://www.mapa.gob.es/es/agricultura/temas/sanidad-vegetal/productos-fitosanitarios/ropo"]]}
 ];
-var FAQ_PASO={gen:"General",socio:"Paso 1 · Socio",prod:"Paso 2 · Productos",fincas:"Paso 3 · Fincas",trat:"Paso 4 · Tratamiento",cuaderno:"Paso 5 · Cuaderno",norma:"Normativa"};
+var FAQ_PASO={gen:"General",socio:"Paso 1 · Socio",prod:"Paso 2 · Productos",fincas:"Paso 3 · Fincas",trat:"Paso 4 · Tratamiento",cuaderno:"Paso 5 · Cuaderno",norma:"CUE y normativa"};
 
 (function(){
   var btn=document.createElement("button"); btn.type="button"; btn.id="bDudas"; btn.innerHTML='<span class="q">?</span><span class="t">Dudas</span>'; btn.setAttribute("aria-label","Dudas sobre la app"); document.body.appendChild(btn);
@@ -2079,10 +2404,11 @@ var FAQ_PASO={gen:"General",socio:"Paso 1 · Socio",prod:"Paso 2 · Productos",f
   }
   function chips(L){ return '<div class="dchips">'+L.map(function(f){ return '<button type="button" class="dchip" data-fq="'+f.i+'">'+esc(f.q)+'</button>'; }).join("")+'</div>'; }
   function burbuja(quien,html){ var d=document.createElement("div"); d.className="dmsg "+quien; d.innerHTML=html; $("#dLog").appendChild(d); if(quien==="yo"||$("#dLog").children.length===1) d.scrollIntoView({block:"start"}); return d; }
+  function linksF(f){ return f.links?'<div class="dlinks">'+f.links.map(function(l){ var m=/^mailto:/.test(l[1]); return '<a class="btn ghost sm" href="'+esc(l[1])+'"'+(m?'':' target="_blank" rel="noopener"')+'>'+esc(l[0])+(m?'':' ↗')+'</a>'; }).join("")+'</div>':''; }
   function responde(f){
     burbuja("yo",esc(f.q));
     var pasoN={socio:1,prod:2,fincas:3,trat:4,cuaderno:5}[f.ir];
-    var h=esc(f.a)+(f.ir&&f.ir!==STEP&&S&&S.dni?'<div><button type="button" class="btn sm" data-dir="'+f.ir+'">Ir al paso '+pasoN+'</button></div>':"");
+    var h=esc(f.a)+linksF(f)+(f.ir&&f.ir!==STEP&&S&&S.dni?'<div><button type="button" class="btn sm" data-dir="'+f.ir+'">Ir al paso '+pasoN+'</button></div>':"");
     burbuja("app",h); enlazar();
   }
   function pregunta(txt){
@@ -2091,7 +2417,7 @@ var FAQ_PASO={gen:"General",socio:"Paso 1 · Socio",prod:"Paso 2 · Productos",f
     if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches)\b/.test(nt0)&&toks(txt).length<=3){ burbuja("yo",esc(txt)); burbuja("app","Buenas. Dígame su duda sobre la app, por ejemplo «cómo meto una factura», y le contesto."); return; }
     if(/^(gracias|muchas gracias|vale|ok|perfecto|de acuerdo)\b/.test(nt0)&&toks(txt).length<=3){ burbuja("yo",esc(txt)); burbuja("app","De nada. Si tiene otra duda, escríbala aquí."); return; }
     var R=puntua(txt);
-    if(R.length&&R[0].s>=0.55&&(!R[1]||R[0].s>R[1].s*1.12)){ var f=R[0].f; burbuja("yo",esc(txt)); var pasoN={socio:1,prod:2,fincas:3,trat:4,cuaderno:5}[f.ir]; burbuja("app",'<b>'+esc(f.q)+'</b><br>'+esc(f.a)+(f.ir&&f.ir!==STEP&&S&&S.dni?'<div><button type="button" class="btn sm" data-dir="'+f.ir+'">Ir al paso '+pasoN+'</button></div>':"")); enlazar(); return; }
+    if(R.length&&R[0].s>=0.55&&(!R[1]||R[0].s>R[1].s*1.12)){ var f=R[0].f; burbuja("yo",esc(txt)); var pasoN={socio:1,prod:2,fincas:3,trat:4,cuaderno:5}[f.ir]; burbuja("app",'<b>'+esc(f.q)+'</b><br>'+esc(f.a)+linksF(f)+(f.ir&&f.ir!==STEP&&S&&S.dni?'<div><button type="button" class="btn sm" data-dir="'+f.ir+'">Ir al paso '+pasoN+'</button></div>':"")); enlazar(); return; }
     burbuja("yo",esc(txt));
     if(R.length&&R[0].s>=0.3) burbuja("app",'¿Se refiere a alguna de estas?'+chips(R.slice(0,4).map(function(x){return x.f;})));
     else burbuja("app",'No he encontrado una respuesta para eso. Pruebe a escribirlo con otras palabras, toque «Ver todas las preguntas» o llame al técnico de su cooperativa.');
