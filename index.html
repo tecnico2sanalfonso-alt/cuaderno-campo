@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* captura temprana del permiso de instalación del navegador */window.__bip=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;try{document.dispatchEvent(new Event("sa-bip"));}catch(x){}});addEventListener("appinstalled",function(){window.__bip=null;});
+/* Android: dentro de WhatsApp, Facebook, Instagram… se abre en Chrome, que sí permite instalar */window.__saIntent=function(u){var ua=navigator.userAgent;if(!/Android/i.test(ua)||!/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\//i.test(ua))return false;var x=new URL(u||"/?instalar=1",location.href);location.href="intent://"+x.host+x.pathname+x.search+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(x.href)+";end";return true;};</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1f5a43">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -2057,7 +2059,9 @@ function exportPdf(btn){
   window.addEventListener("appinstalled",function(){ b.hidden=true; ev=null; toast("App instalada"); });
   b.hidden=false;
   b.onclick=function(){
-    if(ev){ ev.prompt(); ev.userChoice.then(function(r){ if(r&&r.outcome==="accepted") b.hidden=true; ev=null; }); return; }
+    ev=ev||window.__bip;
+    if(ev){ var e2=ev; ev=null; window.__bip=null; e2.prompt(); e2.userChoice.then(function(r){ if(r&&r.outcome==="accepted") b.hidden=true; }); return; }
+    if(window.__saIntent&&window.__saIntent("/?instalar=1")) return;
     location.href="/?instalar=1"; return;
     var txt=ios? '<ol class="pasos"><li>Abra esta página en <b>Safari</b>.</li><li>Toque el botón <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Elija <b>Añadir a pantalla de inicio</b> y pulse <b>Añadir</b>.</li></ol>'
       : '<ol class="pasos"><li>Abra el menú del navegador (⋮ arriba a la derecha).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
